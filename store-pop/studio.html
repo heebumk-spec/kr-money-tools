@@ -103,11 +103,13 @@
           <div class="grid2">
             <label class="field"><span class="field__label">와이파이 이름 (SSID) *</span>
               <input type="text" id="wifiSsid" data-bind="wifi.ssid" autocomplete="off" placeholder="예: HARU_CAFE"></label>
-            <label class="field"><span class="field__label">비밀번호</span>
+            <div class="field">
+              <label class="field__label" for="wifiPass">비밀번호</label>
               <span class="field__row">
                 <input type="password" id="wifiPass" data-bind="wifi.pass" autocomplete="off" placeholder="예: haru2026">
                 <button type="button" class="btn btn--ghost btn--sm" id="btnTogglePass" aria-pressed="false">보기</button>
-              </span></label>
+              </span>
+            </div>
           </div>
           <div class="grid2">
             <label class="field"><span class="field__label">보안 방식</span>
