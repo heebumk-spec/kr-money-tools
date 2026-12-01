@@ -46,13 +46,15 @@ for i in $(seq 1 20); do
 done
 
 echo "== 5) 실제 응답 확인"
-for path in "" "robots.txt" "sitemap.xml" "og-image.png"; do
+for path in "" "dividend-tax.html" "seller-margin.html" "robots.txt" "sitemap.xml" "og-image.png"; do
   CODE=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "$URL$path")
   echo "  $URL$path → HTTP $CODE"
 done
 
 echo "== 6) 본문 확인 (제목·계산기 요소)"
-curl -s -L --max-time 30 "$URL" | grep -o '<title>[^<]*' | head -1
-curl -s -L --max-time 30 "$URL" | grep -c '월세 세액공제' || true
+for path in "" "dividend-tax.html" "seller-margin.html"; do
+  printf '  %-24s ' "${path:-index.html}"
+  curl -s -L --max-time 30 "$URL$path" | grep -o '<title>[^<]*' | head -1
+ done
 
 echo "완료: $URL"

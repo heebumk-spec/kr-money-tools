@@ -108,6 +108,15 @@ body{
 a{color:var(--brand-2);text-decoration:none}
 a:hover{text-decoration:underline}
 
+/* site nav */
+.sitenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 0;flex-wrap:wrap}
+.sitenav-brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.sitenav-brand span{font-weight:600;color:var(--ink-3);font-size:11.5px;margin-left:4px}
+.sitenav-links{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.sitenav-links a{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.sitenav-links a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sitenav-links a:hover{text-decoration:none;border-color:#cbd5e1}
+
 /* header */
 header{padding:28px 0 18px}
 .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin:0 0 8px}
@@ -236,6 +245,8 @@ details.more[open] summary::before{content:"－ "}
 
 footer{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.7}
 footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.footlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.footlinks a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none}
 .disclaimer{font-size:12px;color:var(--ink-3);margin:10px 0 0}
 
 @media (max-width:420px){
@@ -250,6 +261,15 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 </head>
 <body>
 <div class="wrap">
+
+<nav class="sitenav" aria-label="무료 계산기 이동">
+  <a class="sitenav-brand" href="./">AI Rich Lab <span>무료 계산기</span></a>
+  <div class="sitenav-links">
+    <a href="./" aria-current="page">월세·N잡</a>
+    <a href="dividend-tax.html">배당·양도세</a>
+    <a href="seller-margin.html">셀러 마진</a>
+  </div>
+</nav>
 
 <header>
   <p class="eyebrow">2027 연말정산 미리보기 · 무료 계산기</p>
@@ -518,6 +538,10 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 </div>
 
 <footer>
+  <div class="footlinks">
+    <a href="dividend-tax.html">💵 배당 실수령·해외주식 양도세</a>
+    <a href="seller-margin.html">🛒 셀러 순수익·부가세</a>
+  </div>
   <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
   <p class="disclaimer">이 계산기는 공개된 세법과 고시 요율로 만든 참고용 시뮬레이터입니다. 부양가족·카드·의료비·교육비 등 개인별 공제 내역, 기준소득월액 상한, 소득 귀속연도에 따라 실제 금액은 달라질 수 있으며, 계산 결과에 대한 법적 책임을 지지 않습니다. 신고 전 홈택스 또는 세무사 확인을 권합니다. 입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
   <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>

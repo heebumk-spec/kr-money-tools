@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>배당금 실수령액 계산기(2027) · 해외주식 양도세 22%·금융소득종합과세 2,000만 | 무료</title>
+<meta name="description" content="배당금 15.4% 원천징수 후 실수령액과 금융소득종합과세(이자+배당 2,000만원 초과) 추가 세금을 계산합니다. 2027년 배당가산 11%·배당세액공제·비교과세, 고배당기업 분리과세(14~30%) 비교와 해외주식 양도세 250만원 공제·22%까지 한 화면에서. 회원가입 없이 무료.">
+<meta name="keywords" content="배당금 실수령액 계산기, 금융소득종합과세 계산기, 배당세액공제, 배당가산 11%, 고배당기업 분리과세, 해외주식 양도소득세 계산기, 해외주식 250만원 공제, 2027 종합소득세">
+<meta name="author" content="AI Rich Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/dividend-tax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Rich Lab 무료 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/dividend-tax.html">
+<meta property="og:title" content="배당금 실수령액·해외주식 양도세 계산기 (2027) | 무료">
+<meta property="og:description" content="배당 2,000만원을 넘으면 5월에 얼마 더 낼까? 원천징수 15.4%, 배당가산 11%, 배당세액공제, 해외주식 양도세 22%까지 30초 안에 계산합니다.">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배당 실수령액·해외주식 양도세 계산기 (2027)">
+<meta name="twitter:description" content="금융소득종합과세 2,000만원, 배당세액공제, 해외주식 250만원 공제를 실제 계산 순서대로 확인하세요.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext y='72' x='50' font-size='58' text-anchor='middle'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "배당 실수령액·해외주식 양도세 계산기",
+      "url": "https://heebumk-spec.github.io/kr-money-tools/dividend-tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "description": "배당금과 이자를 합산한 금융소득 2,000만원 초과 여부, 배당가산·배당세액공제·비교과세를 반영한 5월 추가납부액과 배당 실수령액, 해외주식 양도소득세(기본공제 250만원·22%)를 계산하는 무료 웹 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "AI Rich Lab", "url": "https://blog.naver.com/heebumk" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "무료 계산기", "item": "https://heebumk-spec.github.io/kr-money-tools/" },
+        { "@type": "ListItem", "position": 2, "name": "배당 실수령액·해외주식 양도세", "item": "https://heebumk-spec.github.io/kr-money-tools/dividend-tax.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "배당금이 2,000만원 이하면 5월에 신고해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국내에서 15.4% 원천징수된 이자·배당의 합계가 연 2,000만원 이하라면 원천징수로 과세가 끝나고 종합소득세 신고에 넣지 않습니다. 다만 외국에서 받아 국내에서 원천징수되지 않은 배당은 2,000만원 이하여도 신고 대상입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당가산(Gross-up)이 뭔가요? 2027년에는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국내 법인 배당은 법인세를 낸 이익에서 나오므로, 종합과세할 때 배당의 일정 비율을 소득에 더해 잡고 더한 만큼을 배당세액공제로 돌려주는 제도입니다. 2026년 12월 31일까지 받은 배당은 10%, 2027년 1월 1일 이후 받는 배당부터는 11%입니다. 가산은 2,000만원을 넘는 배당 부분에만 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "금융소득 2,000만원을 넘으면 세금이 갑자기 확 늘어나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 소득세법 제62조의 비교과세 때문에 2,000만원까지는 14%로 계산하고 넘는 부분만 다른 소득과 합산하며, 종합과세방식과 분리과세방식 중 큰 금액으로 결정되므로 원천징수 수준보다 세 부담이 오히려 줄어들지는 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "고배당기업 배당 분리과세는 어떻게 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일 이후 받은 고배당 상장법인의 현금배당을 다음 해 5월 종합소득세 신고 때 분리과세신청서를 내면 다른 소득과 합산하지 않고 14~30% 별도 세율로 과세됩니다. 자동 적용이 아니고, 신청한 배당은 2,000만원 판정에서도 빠집니다. 2026~2028 사업연도 배당까지 한시 적용입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "해외주식 양도세 250만원 공제는 종목마다 받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 국내 과세대상 주식과 해외주식을 합쳐 1년에 한 번 250만원만 공제합니다. 같은 해 안에서 이익과 손실을 통산한 뒤 공제하며, 손실이 남아도 다음 해로 이월되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "해외주식 양도세는 언제 어떻게 신고하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "예정신고 없이 다음 해 5월 1일부터 31일까지 홈택스에서 확정신고·납부합니다. 미국 주식은 T+1 결제라 12월 마지막 거래일 매도분이 다음 해로 넘어갈 수 있으니 증권사 연말 마감 공지를 확인해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "해외주식에서 받은 배당도 배당가산이 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 외국법인 배당은 배당소득으로 금융소득종합과세 대상이지만 배당가산·배당세액공제 대상은 아닙니다. 현지에서 원천징수된 세금은 외국납부세액공제로 조정하고, 국내에서 원천징수되지 않았으므로 2,000만원 이하여도 5월에 신고해야 합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --ink:#111827;
+  --ink-2:#4b5563;
+  --ink-3:#6b7280;
+  --line:#e5e7eb;
+  --brand:#0f172a;
+  --brand-2:#1d4ed8;
+  --accent:#0e7490;
+  --green:#047857;
+  --green-bg:#ecfdf5;
+  --amber:#b45309;
+  --amber-bg:#fffbeb;
+  --red:#b91c1c;
+  --red-bg:#fef2f2;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* site nav */
+.sitenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 0;flex-wrap:wrap}
+.sitenav-brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.sitenav-brand span{font-weight:600;color:var(--ink-3);font-size:11.5px;margin-left:4px}
+.sitenav-links{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.sitenav-links a{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.sitenav-links a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sitenav-links a:hover{text-decoration:none;border-color:#cbd5e1}
+
+/* header */
+header{padding:24px 0 18px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin:0 0 8px}
+h1{font-size:clamp(24px,6.4vw,31px);line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:-0.035em}
+.lead{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.badge{font-size:12px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.badge.live{color:var(--green);border-color:#a7f3d0;background:var(--green-bg)}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px 0;background:linear-gradient(var(--bg) 72%,rgba(246,247,249,0));}
+.tab{
+  flex:1;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font:inherit;font-weight:700;font-size:14.5px;padding:13px 6px;border-radius:12px;cursor:pointer;
+  transition:.15s;min-height:48px;
+}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px -8px rgba(15,23,42,.6)}
+
+/* card */
+.panel{display:none}
+.panel.active{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:800;letter-spacing:-0.02em}
+.card .sub{margin:0 0 16px;color:var(--ink-3);font-size:13.5px}
+
+/* fields */
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.field label,.field .label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.field .hint{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:-3px;margin-bottom:7px}
+.inputwrap{position:relative;display:flex;align-items:center}
+.inputwrap input{
+  width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--ink);
+  padding:13px 54px 13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+  min-height:52px;text-align:right;
+}
+.inputwrap select{
+  width:100%;font:inherit;font-size:16px;font-weight:600;padding:13px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:#fff;min-height:52px;appearance:none;
+}
+.inputwrap input:focus,.inputwrap select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.unit{position:absolute;right:14px;font-size:14px;font-weight:700;color:var(--ink-3);pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#f3f4f6;border:1px solid transparent;border-radius:999px;padding:7px 11px;cursor:pointer}
+.chip:hover{background:#e5e7eb}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;margin:0 0 10px}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:0 0 auto}
+.check span small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;line-height:1.45}
+details.more{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+details.more summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink-2);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ ";color:var(--ink-3)}
+details.more[open] summary::before{content:"－ "}
+
+/* results */
+.result{background:linear-gradient(165deg,#0f172a,#1e293b);color:#fff;border-radius:var(--radius);padding:20px;margin:14px 0}
+.result .rlabel{font-size:13px;font-weight:600;color:#cbd5e1;margin:0 0 6px}
+.result .rnum{font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.result .rnum small{font-size:18px;font-weight:700;margin-left:2px}
+.result .rsub{font-size:13.5px;color:#cbd5e1;margin:0}
+.result.warn{background:linear-gradient(165deg,#7f1d1d,#991b1b)}
+.result.ok{background:linear-gradient(165deg,#065f46,#047857)}
+.break{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.break li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.break li:last-child{border-bottom:0}
+.break .k{color:var(--ink-2)}
+.break .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.break .v.pos{color:var(--green)}
+.break .v.neg{color:var(--red)}
+.break li.total{border-top:2px solid var(--ink);border-bottom:0;margin-top:2px;padding-top:13px;font-size:15px}
+.break li.total .k{color:var(--ink);font-weight:800}
+.break li.total .v{font-size:17px}
+.break li.sub .k{padding-left:10px;color:var(--ink-3);font-size:13px}
+.break li.sub .v{color:var(--ink-2);font-size:13px}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.metric .mk{font-size:12.5px;color:var(--ink-3);font-weight:600;margin:0 0 5px}
+.metric .mv{font-size:19px;font-weight:800;letter-spacing:-0.03em;margin:0;font-variant-numeric:tabular-nums}
+.metric .ms{font-size:12px;color:var(--ink-3);margin:3px 0 0}
+.metric.ok{background:var(--green-bg);border-color:#bbf7d0}
+.metric.ok .mv{color:var(--green)}
+.metric.hit{background:var(--amber-bg);border-color:#fde68a}
+.metric.hit .mv{color:var(--amber)}
+.metric.bad{background:var(--red-bg);border-color:#fecaca}
+.metric.bad .mv{color:var(--red)}
+
+.gauge{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:10px 0 6px}
+.gauge i{display:block;height:100%;background:var(--brand-2);border-radius:999px}
+.gauge i.hit{background:var(--amber)}
+.gauge i.bad{background:var(--red)}
+.gaugecap{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+.note{font-size:13px;color:var(--ink-2);background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.note strong{color:var(--ink)}
+.note.amber{background:var(--amber-bg);border-color:#fde68a}
+.note.red{background:var(--red-bg);border-color:#fecaca;color:#7f1d1d}
+.note.green{background:var(--green-bg);border-color:#bbf7d0;color:#065f46}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin:3px 0}
+
+.cmp{border:1.5px dashed #c7d2fe;background:#f5f7ff;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.cmp .tag{display:inline-block;font-size:11px;font-weight:800;color:#3730a3;background:#e0e7ff;border-radius:6px;padding:3px 7px;margin-bottom:7px}
+.cmp p{margin:0;font-size:14px;color:#1e293b}
+.cmp b{font-variant-numeric:tabular-nums}
+
+.actions{display:flex;gap:8px;margin:12px 0 0}
+.btn{flex:1;appearance:none;font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:13px 10px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn:active{transform:translateY(1px)}
+
+/* cta */
+.cta{background:#0f172a;color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.cta .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#a5b4fc;letter-spacing:.02em;margin-bottom:8px}
+.cta h2{font-size:19px;margin:0 0 8px;font-weight:800;letter-spacing:-0.03em;color:#fff}
+.cta p{margin:0 0 14px;font-size:14px;color:#cbd5e1}
+.cta .buy{display:block;background:#facc15;color:#1c1917;text-align:center;font-weight:800;font-size:15.5px;border-radius:12px;padding:15px 12px;min-height:52px;transition:.15s}
+.cta .buy:hover{background:#fde047;text-decoration:none}
+.cta .alt{display:block;text-align:center;color:#cbd5e1;font-size:13.5px;margin-top:11px;text-decoration:underline;text-underline-offset:3px}
+.cta .fine{font-size:11.5px;color:#94a3b8;margin:12px 0 0;line-height:1.5}
+
+/* faq */
+.faq{margin:28px 0 0}
+.faq h2{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin:0 0 12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;line-height:1.5}
+.faq p{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 0}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--ink-3);font-weight:700;font-size:12.5px;background:#f9fafb}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+footer{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.7}
+footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.footlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.footlinks a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none}
+.disclaimer{font-size:12px;color:var(--ink-3);margin:10px 0 0}
+
+@media (max-width:420px){
+  .row2{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr}
+  .wrap{padding:0 14px 56px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="sitenav" aria-label="무료 계산기 이동">
+  <a class="sitenav-brand" href="./">AI Rich Lab <span>무료 계산기</span></a>
+  <div class="sitenav-links">
+    <a href="./">월세·N잡</a>
+    <a href="dividend-tax.html" aria-current="page">배당·양도세</a>
+    <a href="seller-margin.html">셀러 마진</a>
+  </div>
+</nav>
+
+<header>
+  <p class="eyebrow">2027년 귀속 종합소득세 미리보기 · 무료 계산기</p>
+  <h1>배당 실수령액 · 해외주식 양도세<br>계산기</h1>
+  <p class="lead">배당은 15.4%를 떼고 들어옵니다. 그런데 이자와 합쳐 2,000만원을 넘는 순간 5월 신고에서 세금이 더 붙습니다. 배당가산 11%·배당세액공제·비교과세까지 실제 순서대로 계산합니다.</p>
+  <div class="badges">
+    <span class="badge live">계산은 내 브라우저에서만</span>
+    <span class="badge">회원가입 없음</span>
+    <span class="badge">2026년 세법 · 2027년 귀속 기준</span>
+  </div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="계산기 선택">
+  <button class="tab" id="tab-div" role="tab" aria-selected="true" aria-controls="panel-div" onclick="switchTab('div')">💵 배당 실수령·종합과세</button>
+  <button class="tab" id="tab-over" role="tab" aria-selected="false" aria-controls="panel-over" onclick="switchTab('over')">🌎 해외주식 양도세</button>
+</div>
+
+<!-- ================= 배당 ================= -->
+<section class="panel active" id="panel-div" role="tabpanel" aria-labelledby="tab-div">
+  <div class="card">
+    <h2>금융소득 입력</h2>
+    <p class="sub">증권사 배당 내역·은행 이자 내역의 <b>세전 금액</b>을 넣어 주세요. 원천징수된 금액이 아닙니다.</p>
+
+    <div class="field">
+      <label for="dInterest">이자소득 (연, 세전)</label>
+      <span class="hint">예·적금 이자, 채권 이자. 배당과 합쳐 2,000만원 기준을 판정합니다.</span>
+      <div class="inputwrap">
+        <input id="dInterest" type="text" inputmode="decimal" autocomplete="off" value="500">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="setVal('dInterest',0)">0</button>
+        <button class="chip" onclick="setVal('dInterest',300)">300만</button>
+        <button class="chip" onclick="setVal('dInterest',500)">500만</button>
+        <button class="chip" onclick="setVal('dInterest',1000)">1,000만</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="dDividend">국내 배당금 (연, 세전)</label>
+      <span class="hint">국내 상장법인에서 받은 현금배당 합계. 배당가산·배당세액공제 대상입니다.</span>
+      <div class="inputwrap">
+        <input id="dDividend" type="text" inputmode="decimal" autocomplete="off" value="2000">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="setVal('dDividend',500)">500만</button>
+        <button class="chip" onclick="setVal('dDividend',1000)">1,000만</button>
+        <button class="chip" onclick="setVal('dDividend',2000)">2,000만</button>
+        <button class="chip" onclick="setVal('dDividend',3000)">3,000만</button>
+        <button class="chip" onclick="setVal('dDividend',5000)">5,000만</button>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="dSalary">본업 총급여 (연)</label>
+        <span class="hint">없으면 0. 근로소득공제와 기본공제만 반영합니다.</span>
+        <div class="inputwrap">
+          <input id="dSalary" type="text" inputmode="decimal" autocomplete="off" value="6000">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="dDependents">부양가족 수</label>
+        <span class="hint">본인 제외</span>
+        <div class="inputwrap">
+          <select id="dDependents">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="dYear">귀속연도 (배당가산율)</label>
+      <span class="hint">2027년 1월 1일 이후 받는 배당부터 배당가산이 11%로 오릅니다.</span>
+      <div class="inputwrap">
+        <select id="dYear">
+          <option value="2027" selected>2027년 귀속 — 배당가산 11%</option>
+          <option value="2026">2026년 귀속 — 배당가산 10%</option>
+        </select>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>고배당기업 배당이 있다면 (분리과세 비교)</summary>
+      <div style="margin-top:12px">
+        <div class="field">
+          <label for="dHighDiv">그중 고배당기업 배당금</label>
+          <span class="hint">배당성향 40% 이상(또는 25% 이상 + 배당 10% 증가) 고배당 상장법인의 현금배당</span>
+          <div class="inputwrap">
+            <input id="dHighDiv" type="text" inputmode="decimal" autocomplete="off" value="0">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <label class="check" style="margin-bottom:0">
+          <input type="checkbox" id="dUseSep">
+          <span>분리과세를 신청합니다 (14~30% 별도 세율)
+            <small>자동 적용이 아닙니다. 신청하면 그 배당은 2,000만원 판정에서 빠지고 다른 소득과 합산되지 않습니다. 아래에서 두 방식을 비교해 보여드립니다.</small>
+          </span>
+        </label>
+      </div>
+    </details>
+  </div>
+
+  <div id="dOut"></div>
+
+  <div class="actions">
+    <button class="btn" onclick="copyDiv()">결과 복사</button>
+    <button class="btn" onclick="switchTab('over')">해외주식 계산도 해보기 →</button>
+  </div>
+</section>
+
+<!-- ================= 해외주식 ================= -->
+<section class="panel" id="panel-over" role="tabpanel" aria-labelledby="tab-over">
+  <div class="card">
+    <h2>해외주식 양도손익 입력</h2>
+    <p class="sub">1월 1일~12월 31일 <b>결제분</b>을 원화로 합산합니다. 손실이면 마이너스로 넣으면 자동으로 통산됩니다.</p>
+
+    <div class="field">
+      <label for="oProceeds">매도금액 (연 합계)</label>
+      <span class="hint">증권사 '해외주식 양도손익' 화면의 매도금액 합계</span>
+      <div class="inputwrap">
+        <input id="oProceeds" type="text" inputmode="decimal" autocomplete="off" value="4000">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="setVal('oProceeds',1000)">1,000만</button>
+        <button class="chip" onclick="setVal('oProceeds',3000)">3,000만</button>
+        <button class="chip" onclick="setVal('oProceeds',5000)">5,000만</button>
+        <button class="chip" onclick="setVal('oProceeds',10000)">1억</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="oCost">취득가액 (연 합계)</label>
+      <span class="hint">매도한 주식의 취득가액. 이동평균법 또는 선입선출법</span>
+      <div class="inputwrap">
+        <input id="oCost" type="text" inputmode="decimal" autocomplete="off" value="3000">
+        <span class="unit">만원</span>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="oExpense">필요경비</label>
+        <span class="hint">수수료 등 양도비</span>
+        <div class="inputwrap">
+          <input id="oExpense" type="text" inputmode="decimal" autocomplete="off" value="0">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="oOther">다른 종목 손익 통산</label>
+        <span class="hint">이익 +, 손실 −</span>
+        <div class="inputwrap">
+          <input id="oOther" type="text" inputmode="decimal" autocomplete="off" value="0">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="oOut"></div>
+
+  <div class="actions">
+    <button class="btn" onclick="copyOver()">결과 복사</button>
+    <button class="btn" onclick="switchTab('div')">배당 계산도 해보기 →</button>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<div class="cta">
+  <span class="tag">배당 현금흐름을 숫자로 굴리는 시트</span>
+  <h2>월배당 현금흐름 시뮬레이터</h2>
+  <p>종목별 배당수익률·배당성장률·환율을 넣으면 월별 배당 캘린더와 10년 뒤 월 현금흐름, 세후 실수령액까지 한 화면에 나오는 구글 시트입니다.</p>
+  <a class="buy" href="https://heebumk.gumroad.com/l/monthly-dividend-cashflow-simulator" target="_blank" rel="noopener">구글 시트 + 엑셀로 받기 →</a>
+  <a class="alt" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">배당·절세 계산 글 더 보기 (AI Rich Lab 블로그)</a>
+  <p class="fine">※ 본 계산기와 시트는 교육·참고용 시뮬레이션이며 세무·투자 자문이 아닙니다. 실제 세액은 홈택스·세무사 확인이 필요합니다.</p>
+</div>
+
+<!-- ================= FAQ ================= -->
+<div class="faq">
+  <h2>자주 묻는 질문</h2>
+
+  <details>
+    <summary>배당금이 2,000만원 이하면 5월에 신고해야 하나요?</summary>
+    <p>국내에서 <b>15.4% 원천징수된</b> 이자·배당의 합계가 연 2,000만원 이하라면 원천징수로 과세가 끝나고 종합소득세 신고에 넣지 않습니다. 다만 외국에서 받아 국내에서 원천징수되지 않은 배당은 2,000만원 이하여도 신고 대상입니다.</p>
+  </details>
+
+  <details>
+    <summary>배당가산(Gross-up)이 뭔가요? 2027년에는 얼마인가요?</summary>
+    <p>국내 법인 배당은 법인세를 낸 이익에서 나오므로, 종합과세할 때 배당의 일정 비율을 소득에 더해 잡고 더한 만큼을 배당세액공제로 돌려주는 제도입니다. 2026년 12월 31일까지 받은 배당은 10%, <b>2027년 1월 1일 이후 받는 배당부터는 11%</b>입니다. 가산은 2,000만원을 넘는 배당 부분에만 적용됩니다.</p>
+  </details>
+
+  <details>
+    <summary>금융소득 2,000만원을 넘으면 세금이 갑자기 확 늘어나나요?</summary>
+    <p>아닙니다. 소득세법 제62조의 <b>비교과세</b> 때문에 2,000만원까지는 14%로 계산하고 넘는 부분만 다른 소득과 합산합니다. 종합과세방식과 분리과세방식 중 큰 금액으로 결정되므로 원천징수 수준보다 오히려 줄어들지는 않습니다.</p>
+  </details>
+
+  <details>
+    <summary>고배당기업 배당 분리과세는 어떻게 받나요?</summary>
+    <p>2026년 1월 1일 이후 받은 고배당 상장법인의 현금배당을 다음 해 5월 종합소득세 신고 때 <b>분리과세신청서</b>를 내면 다른 소득과 합산하지 않고 14~30% 별도 세율로 과세됩니다. 자동 적용이 아니고, 신청한 배당은 2,000만원 판정에서도 빠집니다. 2026~2028 사업연도 배당까지 한시 적용입니다.</p>
+  </details>
+
+  <details>
+    <summary>해외주식 양도세 250만원 공제는 종목마다 받나요?</summary>
+    <p>아닙니다. 국내 과세대상 주식과 해외주식을 합쳐 <b>1년에 한 번 250만원</b>만 공제합니다. 같은 해 안에서 이익과 손실을 통산한 뒤 공제하며, 손실이 남아도 다음 해로 이월되지 않습니다.</p>
+  </details>
+
+  <details>
+    <summary>해외주식 양도세는 언제 어떻게 신고하나요?</summary>
+    <p>예정신고 없이 <b>다음 해 5월 1일~31일</b> 홈택스에서 확정신고·납부합니다. 미국 주식은 T+1 결제라 12월 마지막 거래일 매도분이 다음 해로 넘어갈 수 있으니 증권사 연말 마감 공지를 확인해야 합니다.</p>
+  </details>
+
+  <details>
+    <summary>해외주식에서 받은 배당도 배당가산이 되나요?</summary>
+    <p>아닙니다. 외국법인 배당은 배당소득으로 금융소득종합과세 대상이지만 <b>배당가산·배당세액공제 대상은 아닙니다</b>. 현지에서 원천징수된 세금은 외국납부세액공제로 조정하고, 국내에서 원천징수되지 않았으므로 2,000만원 이하여도 5월에 신고해야 합니다.</p>
+  </details>
+</div>
+
+<!-- ================= 기준 ================= -->
+<div class="faq">
+  <h2>계산에 쓴 기준값</h2>
+  <table class="tbl">
+    <thead><tr><th>항목</th><th>적용값</th></tr></thead>
+    <tbody>
+      <tr><td>이자·배당 원천징수</td><td>소득세 14% + 지방소득세 1.4%</td></tr>
+      <tr><td>금융소득종합과세 기준</td><td>이자+배당 연 2,000만원 초과</td></tr>
+      <tr><td>2,000만원 이하분 세율</td><td>14% (지방소득세 별도)</td></tr>
+      <tr><td>배당가산(Gross-up)</td><td>2026년 10% / 2027년 11% (초과분에만)</td></tr>
+      <tr><td>배당세액공제</td><td>가산액과 (산출세액−분리과세방식 세액) 중 작은 금액</td></tr>
+      <tr><td>비교과세</td><td>종합과세방식·분리과세방식 중 큰 금액</td></tr>
+      <tr><td>고배당 분리과세</td><td>2천만↓14% / 2천만~3억 20% / 3억~50억 25% / 50억↑ 30%</td></tr>
+      <tr><td>종합소득세율</td><td>6% ~ 45% (8단계 누진)</td></tr>
+      <tr><td>해외주식 양도 기본공제</td><td>연 250만원 (국내 과세대상 주식과 합산 1회)</td></tr>
+      <tr><td>해외주식 양도세율</td><td>20% + 지방소득세 2% = 22%</td></tr>
+      <tr><td>해외주식 신고</td><td>다음 해 5월 1일~31일 확정신고</td></tr>
+    </tbody>
+  </table>
+  <p class="disclaimer">기준일 2026년 12월 1일. 근거: 소득세법 제14조제3항·제17조제3항·제55조·제56조·제62조·제94조·제103조·제104조, 조세특례제한법 제104조의27(고배당기업 배당 분리과세), 국세청 「2026년 신고안내 해외주식과 세금」, 국세청 보도참고자료(2026-03-09) 및 「금융소득 종합과세 해설」.</p>
+</div>
+
+<footer>
+  <div class="footlinks">
+    <a href="./">🏠 월세 세액공제·N잡 3.3%</a>
+    <a href="seller-margin.html">🛒 셀러 순수익·부가세</a>
+  </div>
+  <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
+  <p class="disclaimer">이 계산기는 공개된 세법과 고시 요율로 만든 참고용 시뮬레이터입니다. 소득공제는 기본공제(본인 150만원 + 부양가족 1인당 150만원), 국민연금 4.75%, 건강보험 3.595%만 반영했고 카드·의료비·교육비·연금저축 공제는 넣지 않았습니다. 실제 세액은 개인별 공제·감면, 금융소득의 원천징수세율(비영업대금 25% 등), 외국납부세액에 따라 달라질 수 있으며 계산 결과에 대한 법적 책임을 지지 않습니다. 신고 전 홈택스 또는 세무사 확인을 권합니다. 입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
+  <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   계산 기준값 (2026년 세법 / 2027년 귀속 · 2026-12-01 확인)
+   ============================================================ */
+/* ===CALC-CORE-START=== */
+var POLICY = {
+  finThreshold: 20000000,        // 금융소득종합과세 기준 (이자+배당)
+  finStandardRate: 0.14,         // 2,000만원 이하분 / 원천징수 소득세율
+  localRate: 0.10,               // 지방소득세 = 소득세의 10%
+  grossUp2027: 0.11,             // 2027.1.1 이후 지급 배당
+  grossUp2026: 0.10,             // 2026.12.31까지 지급 배당
+  basicDeduction: 1500000,
+  pensionRate: 0.0475,
+  healthEmployeeRate: 0.03595,
+  capGainCredit: 2500000,        // 양도소득 기본공제
+  capGainRate: 0.20,             // 양도소득세율 (지방세 별도)
+  capGainLocal: 0.10,
+  highDivBrackets: [
+    { upTo: 20000000,   rate: 0.14, prog: 0 },
+    { upTo: 300000000,  rate: 0.20, prog: 1200000 },
+    { upTo: 5000000000, rate: 0.25, prog: 16200000 },
+    { upTo: Infinity,   rate: 0.30, prog: 266200000 }
+  ]
+};
+
+var BRACKETS = [
+  { upTo: 14000000,  rate: 0.06, prog: 0 },
+  { upTo: 50000000,  rate: 0.15, prog: 1260000 },
+  { upTo: 88000000,  rate: 0.24, prog: 5760000 },
+  { upTo: 150000000, rate: 0.35, prog: 15440000 },
+  { upTo: 300000000, rate: 0.38, prog: 19940000 },
+  { upTo: 500000000, rate: 0.40, prog: 25940000 },
+  { upTo: 1000000000, rate: 0.42, prog: 35940000 },
+  { upTo: Infinity,  rate: 0.45, prog: 65940000 }
+];
+
+/* 종합소득 산출세액 (과세표준 × 기본세율 - 누진공제) */
+function taxOnBase(base) {
+  if (!(base > 0)) return 0;
+  for (var i = 0; i < BRACKETS.length; i++) {
+    if (base <= BRACKETS[i].upTo) {
+      return Math.max(0, Math.round(base * BRACKETS[i].rate - BRACKETS[i].prog));
+    }
+  }
+  return 0;
+}
+
+/* 근로소득공제 (소득세법 §47) */
+function laborDeduction(gross) {
+  if (!(gross > 0)) return 0;
+  var d;
+  if (gross <= 5000000) d = gross * 0.70;
+  else if (gross <= 15000000) d = 3500000 + (gross - 5000000) * 0.40;
+  else if (gross <= 45000000) d = 7500000 + (gross - 15000000) * 0.15;
+  else if (gross <= 100000000) d = 12000000 + (gross - 45000000) * 0.05;
+  else d = 14750000 + (gross - 100000000) * 0.02;
+  return Math.min(Math.round(d), 20000000);
+}
+
+/* 다른 종합소득금액 - 소득공제 (근로소득 기준 근사) */
+function otherIncomeNet(gross, dependents) {
+  var g = Math.max(0, gross || 0);
+  var laborIncome = Math.max(0, g - laborDeduction(g));
+  var basic = POLICY.basicDeduction * (1 + Math.max(0, dependents || 0));
+  var pension = Math.round(g * POLICY.pensionRate);
+  var health = Math.round(g * POLICY.healthEmployeeRate);
+  var deduct = basic + pension + health;
+  return {
+    laborIncome: laborIncome,
+    deduction: deduct,
+    net: Math.max(0, laborIncome - deduct)
+  };
+}
+
+/* 고배당기업 배당 분리과세 (조특법 §104의27) - 국세 */
+function separateDividendTax(amount) {
+  if (!(amount > 0)) return 0;
+  var b = POLICY.highDivBrackets;
+  for (var i = 0; i < b.length; i++) {
+    if (amount <= b[i].upTo) {
+      return Math.max(0, Math.round(amount * b[i].rate - b[i].prog));
+    }
+  }
+  return 0;
+}
+
+/* 금융소득(이자+배당) 세금 계산
+   o = { year:'2027'|'2026', interest, dividend, highDiv, useSeparate, salary, dependents } */
+function finCalc(o) {
+  o = o || {};
+  var year = o.year === '2026' ? '2026' : '2027';
+  var grossUpRate = year === '2026' ? POLICY.grossUp2026 : POLICY.grossUp2027;
+  var interest = Math.max(0, o.interest || 0);
+  var dividend = Math.max(0, o.dividend || 0);
+  var highDiv = Math.min(Math.max(0, o.highDiv || 0), dividend);
+  var splitBase = o.useSeparate ? highDiv : 0;
+
+  var finTotal = interest + dividend;
+  var finAssess = finTotal - splitBase;              // 2,000만원 판정 대상 금융소득
+  var over = Math.max(0, finAssess - POLICY.finThreshold);
+  var other = otherIncomeNet(o.salary, o.dependents);
+
+  /* 2,000만원은 이자 → 배당 순서로 채우고, 넘는 배당만 배당가산 */
+  var normalDiv = dividend - splitBase;
+  var interestFill = Math.min(interest, POLICY.finThreshold);
+  var remain = Math.max(0, POLICY.finThreshold - interestFill);
+  var divInBase = Math.max(0, Math.min(normalDiv - remain, over));
+  var grossUpAmt = Math.round(divInBase * grossUpRate);
+
+  var taxed = over > 0;
+  var base1 = 0, tax1 = 0, tax2 = 0, assessed = 0;
+  var otherTax = taxOnBase(other.net);   // 본업(다른 소득)분 산출세액 — 이미 연말정산으로 정산됨
+
+  if (taxed) {
+    /* ① 종합과세방식: (2,000만 초과분 + 배당가산 + 다른 소득 - 공제) × 기본세율 + 2,000만 × 14% */
+    base1 = Math.max(0, over + grossUpAmt + other.net);
+    tax1 = taxOnBase(base1) + Math.round(POLICY.finThreshold * POLICY.finStandardRate);
+    /* ② 분리과세방식: 금융소득 전체 × 14% + 다른 소득 산출세액 */
+    tax2 = Math.round(finAssess * POLICY.finStandardRate) + otherTax;
+    assessed = Math.max(tax1, tax2);
+  }
+
+  var divCredit = taxed ? Math.min(grossUpAmt, Math.max(0, assessed - tax2)) : 0;
+  /* 금융소득분만 남긴다: 본업분 세액은 이미 원천징수·연말정산으로 끝났으므로 빼야 한다 */
+  var finIncomeTax = taxed ? Math.max(0, assessed - divCredit - otherTax)
+                           : Math.round(finAssess * POLICY.finStandardRate);
+  var sepTax = splitBase > 0 ? separateDividendTax(splitBase) : 0;
+
+  var incomeTax = finIncomeTax + sepTax;
+  var localTax = Math.round(incomeTax * POLICY.localRate);
+  var totalTax = incomeTax + localTax;
+
+  var withheldIncome = Math.round(finTotal * POLICY.finStandardRate);
+  var withheldLocal = Math.round(withheldIncome * POLICY.localRate);
+  var withheldTotal = withheldIncome + withheldLocal;
+
+  var extra = totalTax - withheldTotal;              // +추가납부 / -환급
+  var netTotal = finTotal - totalTax;                // 세후 실수령 합계
+
+  return {
+    year: year,
+    grossUpRate: grossUpRate,
+    interest: interest,
+    dividend: dividend,
+    highDiv: highDiv,
+    splitBase: splitBase,
+    finTotal: finTotal,
+    finAssess: finAssess,
+    over: over,
+    taxed: taxed,
+    normalDiv: normalDiv,
+    divInBase: divInBase,
+    grossUpAmt: grossUpAmt,
+    other: other,
+    base1: base1,
+    tax1: tax1,
+    tax2: tax2,
+    assessed: assessed,
+    divCredit: divCredit,
+    otherTax: otherTax,
+    finIncomeTax: finIncomeTax,
+    sepTax: sepTax,
+    incomeTax: incomeTax,
+    localTax: localTax,
+    totalTax: totalTax,
+    withheldIncome: withheldIncome,
+    withheldLocal: withheldLocal,
+    withheldTotal: withheldTotal,
+    extra: extra,
+    netTotal: netTotal,
+    effRate: finTotal > 0 ? totalTax / finTotal : 0
+  };
+}
+
+/* 해외주식 양도소득세
+   o = { proceeds, cost, expense, other } */
+function overseasCalc(o) {
+  o = o || {};
+  var proceeds = Math.max(0, o.proceeds || 0);
+  var cost = Math.max(0, o.cost || 0);
+  var expense = Math.max(0, o.expense || 0);
+  var other = o.other || 0;
+
+  var gain = proceeds - cost - expense + other;      // 양도소득금액 (손익통산 반영)
+  var taxable = Math.max(0, gain - POLICY.capGainCredit);
+  var incomeTax = Math.round(taxable * POLICY.capGainRate);
+  var localTax = Math.round(incomeTax * POLICY.capGainLocal);
+  var totalTax = incomeTax + localTax;
+
+  return {
+    proceeds: proceeds,
+    cost: cost,
+    expense: expense,
+    other: other,
+    gain: gain,
+    credit: Math.max(0, Math.min(gain, POLICY.capGainCredit)),
+    taxable: taxable,
+    incomeTax: incomeTax,
+    localTax: localTax,
+    totalTax: totalTax,
+    netGain: gain - totalTax,
+    effRate: gain > 0 ? totalTax / gain : 0
+  };
+}
+/* ===CALC-CORE-END=== */
+
+/* ============================================================
+   화면
+   ============================================================ */
+function won(n) {
+  var v = Math.round(n || 0);
+  return v.toLocaleString('ko-KR');
+}
+function wonUnit(n) {
+  var v = Math.round(n || 0);
+  var sign = v < 0 ? '-' : '';
+  v = Math.abs(v);
+  if (v === 0) return '0원';
+  var man = Math.floor(v / 10000), rest = v % 10000;
+  if (man === 0) return sign + won(rest) + '원';
+  return sign + won(man) + '만' + (rest ? ' ' + won(rest) : '') + '원';
+}
+function pct(x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%'; }
+
+var TAB_KEYS = ['div', 'over'];
+function switchTab(which) {
+  for (var i = 0; i < TAB_KEYS.length; i++) {
+    var k = TAB_KEYS[i];
+    var p = document.getElementById('panel-' + k);
+    var t = document.getElementById('tab-' + k);
+    var on = k === which;
+    if (p) p.classList.toggle('active', on);
+    if (t) t.setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  if (history.replaceState) history.replaceState(null, '', which === 'div' ? '#dividend' : '#overseas');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* 만원 단위 입력: 콤마 자동 포맷 / 소수점 1자리 / 마이너스 허용 */
+function sanitize(raw, allowNeg) {
+  var src = String(raw == null ? '' : raw).trim();
+  var sign = (allowNeg && src.charAt(0) === '-') ? '-' : '';
+  var s = src.replace(/[^\d.]/g, '');
+  var first = s.indexOf('.');
+  if (first !== -1) {
+    s = s.slice(0, first + 1) + s.slice(first + 1).replace(/\./g, '');
+    var parts = s.split('.');
+    s = parts[0] + '.' + (parts[1] || '').slice(0, 1);
+  }
+  if (s.length > 12) s = s.slice(0, 12);
+  if (s === '' || s === '.') return sign;
+  return sign + s;
+}
+function formatMan(s) {
+  if (!s) return '';
+  var neg = s.charAt(0) === '-';
+  var body = neg ? s.slice(1) : s;
+  var parts = body.split('.');
+  var intPart = parts[0] ? Number(parts[0]).toLocaleString('ko-KR') : '0';
+  var out = parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+  return (neg ? '-' : '') + out;
+}
+function manValue(s) { return (Number(s) || 0) * 10000; }
+
+function bindManInput(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', function () {
+    var caretEnd = el.selectionStart === el.value.length;
+    var s = sanitize(el.value, el.dataset.neg === 'true');
+    el.value = formatMan(s);
+    el.dataset.raw = s;
+    if (caretEnd) { try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+    recompute();
+  });
+  el.addEventListener('blur', function () {
+    var s = sanitize(el.value, el.dataset.neg === 'true');
+    if (s.slice(-1) === '.') s = s.slice(0, -1);
+    el.value = formatMan(s);
+    el.dataset.raw = s;
+    recompute();
+  });
+}
+function setVal(id, man) {
+  var el = document.getElementById(id);
+  el.dataset.raw = String(man);
+  el.value = Number(man).toLocaleString('ko-KR');
+  recompute();
+}
+function getMan(id) {
+  var el = document.getElementById(id);
+  if (el.dataset.raw === undefined) el.dataset.raw = sanitize(el.value, el.dataset.neg === 'true');
+  return manValue(el.dataset.raw);
+}
+
+/* ---------- 배당 결과 ---------- */
+function renderDiv() {
+  var out = document.getElementById('dOut');
+  var interest = getMan('dInterest');
+  var dividend = getMan('dDividend');
+  var highDiv = getMan('dHighDiv');
+  var salary = getMan('dSalary');
+  var dependents = Number(document.getElementById('dDependents').value);
+  var year = document.getElementById('dYear').value;
+  var useSeparate = document.getElementById('dUseSep').checked;
+
+  if (!(interest > 0) && !(dividend > 0)) {
+    out.innerHTML = '<div class="card"><p class="note">이자나 배당금을 입력하면 실수령액과 5월 추가납부액이 계산됩니다.</p></div>';
+    return;
+  }
+
+  var base = { year: year, interest: interest, dividend: dividend, highDiv: highDiv,
+               useSeparate: false, salary: salary, dependents: dependents };
+  var cur = finCalc({ year: year, interest: interest, dividend: dividend, highDiv: highDiv,
+                      useSeparate: useSeparate, salary: salary, dependents: dependents });
+
+  /* 배당에 붙는 세금 = 배당이 있을 때 총세금 - 배당이 없을 때 총세금 */
+  var noDiv = finCalc({ year: year, interest: interest, dividend: 0, highDiv: 0,
+                        useSeparate: false, salary: salary, dependents: dependents });
+  var divTax = cur.totalTax - noDiv.totalTax;
+  var divNet = dividend - divTax;
+  var divEffRate = dividend > 0 ? divTax / dividend : 0;
+
+  var html = '';
+
+  html += '<div class="result' + (divTax > dividend ? ' warn' : '') + '">' +
+    '<p class="rlabel">배당 실수령액 (추정, 지방소득세 포함)</p>' +
+    '<p class="rnum">' + won(divNet) + '<small>원</small></p>' +
+    '<p class="rsub">배당 ' + won(dividend) + '원 − 세금 ' + won(divTax) + '원 · 배당에 붙는 실효세율 <b>' + pct(divEffRate) + '</b></p>' +
+    '</div>';
+
+  html += '<div class="metrics">' +
+    '<div class="metric' + (cur.taxed ? ' hit' : ' ok') + '">' +
+      '<p class="mk">금융소득 합계 (이자+배당)</p>' +
+      '<p class="mv">' + wonUnit(cur.finTotal) + '</p>' +
+      '<p class="ms">기준 ' + wonUnit(POLICY.finThreshold) + ' · ' + (cur.taxed ? '종합과세 대상' : '원천징수로 종결') + '</p>' +
+    '</div>' +
+    '<div class="metric">' +
+      '<p class="mk">5월 추가납부 (국세+지방)</p>' +
+      '<p class="mv">' + (cur.extra >= 0 ? '' : '−') + won(Math.abs(cur.extra)) + '원</p>' +
+      '<p class="ms">' + (Math.abs(cur.extra) < 1 ? '추가 납부 없음 (원천징수로 종결)' : (cur.extra > 0 ? '추가 납부 예상' : '환급 예상')) + ' · 원천징수 ' + won(cur.withheldTotal) + '원</p>' +
+    '</div>' +
+    '<div class="metric">' +
+      '<p class="mk">총 세부담 (이자+배당)</p>' +
+      '<p class="mv">' + won(cur.totalTax) + '원</p>' +
+      '<p class="ms">실효세율 ' + pct(cur.effRate) + '</p>' +
+    '</div>' +
+    '<div class="metric">' +
+      '<p class="mk">배당가산율</p>' +
+      '<p class="mv">' + pct(cur.grossUpRate) + '</p>' +
+      '<p class="ms">' + cur.year + '년 귀속 · 가산액 ' + won(cur.grossUpAmt) + '원</p>' +
+    '</div>' +
+    '</div>';
+
+  /* 기준선 게이지 */
+  var ratio = cur.finAssess / POLICY.finThreshold;
+  var gw = Math.min(100, Math.round(ratio * 100));
+  html += '<div class="card" style="margin-top:12px">' +
+    '<h2>2,000만원 기준선</h2>' +
+    '<p class="sub">이자+배당이 <b>세전</b> 2,000만원을 넘으면 넘는 순간 종합과세로 넘어갑니다.</p>' +
+    '<div class="gauge"><i class="' + (cur.taxed ? 'hit' : '') + '" style="width:' + gw + '%"></i></div>' +
+    '<div class="gaugecap"><span>' + wonUnit(cur.finAssess) + '</span><span>기준 ' + wonUnit(POLICY.finThreshold) + '</span></div>';
+
+  if (cur.taxed) {
+    html += '<ul class="break">' +
+      '<li><span class="k">금융소득 합계</span><span class="v">' + won(cur.finAssess) + '원</span></li>' +
+      '<li><span class="k">− 2,000만원 (14% 분리과세)</span><span class="v">−' + won(POLICY.finThreshold) + '원</span></li>' +
+      '<li class="total"><span class="k">2,000만원 초과분</span><span class="v">' + won(cur.over) + '원</span></li>' +
+      '<li class="sub"><span class="k">+ 배당가산 (' + pct(cur.grossUpRate) + ', 초과분 중 배당 ' + won(cur.divInBase) + '원)</span><span class="v">+' + won(cur.grossUpAmt) + '원</span></li>' +
+      '<li class="sub"><span class="k">+ 다른 종합소득금액 − 소득공제</span><span class="v">' + won(cur.other.net) + '원</span></li>' +
+      '<li class="sub"><span class="k">= 종합과세 과세표준</span><span class="v">' + won(cur.base1) + '원</span></li>' +
+      '<li class="sub"><span class="k">산출세액 ① (종합과세방식)</span><span class="v">' + won(cur.tax1) + '원</span></li>' +
+      '<li class="sub"><span class="k">산출세액 ② (분리과세방식)</span><span class="v">' + won(cur.tax2) + '원</span></li>' +
+      '<li class="sub"><span class="k">적용 산출세액 (①·② 중 큰 금액)</span><span class="v">' + won(cur.assessed) + '원</span></li>' +
+      '<li class="sub"><span class="k">− 배당세액공제</span><span class="v pos">−' + won(cur.divCredit) + '원</span></li>' +
+      '<li class="sub"><span class="k">− 본업분 세액 (연말정산으로 기납부)</span><span class="v pos">−' + won(cur.otherTax) + '원</span></li>' +
+      (cur.sepTax > 0 ? '<li class="sub"><span class="k">+ 고배당 분리과세 세액</span><span class="v">+' + won(cur.sepTax) + '원</span></li>' : '') +
+      '<li class="sub"><span class="k">= 금융소득분 결정세액 (국세)</span><span class="v">' + won(cur.finIncomeTax + cur.sepTax) + '원</span></li>' +
+      '<li class="sub"><span class="k">+ 지방소득세 (10%)</span><span class="v">+' + won(cur.localTax) + '원</span></li>' +
+      '<li class="total"><span class="k">금융소득에 붙는 총 세금</span><span class="v">' + won(cur.totalTax) + '원</span></li>' +
+      '<li><span class="k">− 원천징수 15.4% (기납부)</span><span class="v pos">−' + won(cur.withheldTotal) + '원</span></li>' +
+      '<li class="total"><span class="k">' + (cur.extra >= 0 ? '5월 추가납부' : '5월 환급') + '</span><span class="v ' + (cur.extra >= 0 ? 'neg' : 'pos') + '">' + won(Math.abs(cur.extra)) + '원</span></li>' +
+      '</ul>' +
+      '<div class="note"><strong>배당가산과 배당세액공제</strong> — 배당은 이미 법인세를 낸 이익이라, 종합과세할 때 초과분 배당의 ' + pct(cur.grossUpRate) + '를 소득에 더하고 같은 금액을 세액에서 빼줍니다. 이 계산기에서는 가산액 ' + won(cur.grossUpAmt) + '원 중 ' + won(cur.divCredit) + '원이 공제됐습니다.</div>' +
+      '</div>';
+  } else {
+    html += '<div class="note green" style="margin-top:12px"><strong>2,000만원 이하 — 원천징수로 종결됩니다.</strong> 국내에서 15.4%가 떼인 이자·배당은 5월 종합소득세 신고에 넣지 않아도 됩니다. 추가로 낼 세금이 없고, 배당 실수령액은 원천징수 후 금액 그대로입니다.</div>' +
+      '</div>';
+  }
+
+  /* 고배당 분리과세 비교 */
+  if (highDiv > 0) {
+    var onCase = finCalc({ year: year, interest: interest, dividend: dividend, highDiv: highDiv,
+                           useSeparate: false, salary: salary, dependents: dependents });
+    var sepCase = finCalc({ year: year, interest: interest, dividend: dividend, highDiv: highDiv,
+                            useSeparate: true, salary: salary, dependents: dependents });
+    var diff = onCase.totalTax - sepCase.totalTax;
+    var better = diff > 0 ? '분리과세' : (diff < 0 ? '종합과세' : '동일');
+    html += '<div class="cmp">' +
+      '<span class="tag">고배당기업 배당 ' + wonUnit(highDiv) + ' · 분리과세 비교</span>' +
+      '<p>분리과세 신청 시 총 세금 <b>' + won(sepCase.totalTax) + '원</b>, 종합과세로 두면 <b>' + won(onCase.totalTax) + '원</b>입니다. ' +
+      (diff === 0 ? '두 방식의 세금이 같습니다.' : '<b>' + better + '가 ' + won(Math.abs(diff)) + '원 유리</b>합니다.') + '</p>' +
+      '<p style="margin-top:8px;font-size:12.5px;color:#475569">분리과세는 신청서를 내야만 적용됩니다(자동 아님). 신청한 배당은 2,000만원 판정에서 빠지고, 2026~2028 사업연도 배당까지 한시 적용됩니다.</p>' +
+      '</div>';
+  }
+
+  if (dividend > 0 && cur.taxed && divEffRate > 0.1545) {
+    html += '<div class="note amber"><strong>배당에 붙는 세금은 이자보다 무겁습니다.</strong> 배당은 배당가산으로 소득이 ' + pct(cur.grossUpRate) + ' 불어난 뒤 최고세율 구간에 얹히기 때문입니다. 이자와 배당을 같은 1,000만원 받아도 배당 쪽 실효세율이 더 높게 나오는 이유입니다.</div>';
+  }
+
+  out.innerHTML = html;
+}
+
+/* ---------- 해외주식 결과 ---------- */
+function renderOver() {
+  var out = document.getElementById('oOut');
+  var proceeds = getMan('oProceeds');
+  var cost = getMan('oCost');
+  var expense = getMan('oExpense');
+  var other = getMan('oOther');
+
+  if (!(proceeds > 0) && !(cost > 0)) {
+    out.innerHTML = '<div class="card"><p class="note">매도금액과 취득가액을 입력하면 양도소득세가 계산됩니다.</p></div>';
+    return;
+  }
+
+  var r = overseasCalc({ proceeds: proceeds, cost: cost, expense: expense, other: other });
+  var html = '';
+
+  if (r.taxable <= 0) {
+    html += '<div class="result ok">' +
+      '<p class="rlabel">낼 양도소득세</p>' +
+      '<p class="rnum">0<small>원</small></p>' +
+      '<p class="rsub">양도소득금액 ' + wonUnit(r.gain) + ' — 기본공제 250만원 이하입니다</p>' +
+      '</div>';
+  } else {
+    html += '<div class="result">' +
+      '<p class="rlabel">낼 양도소득세 (국세 + 지방세)</p>' +
+      '<p class="rnum">' + won(r.totalTax) + '<small>원</small></p>' +
+      '<p class="rsub">과세표준 ' + wonUnit(r.taxable) + ' × 22% · 양도소득 대비 ' + pct(r.effRate) + '</p>' +
+      '</div>';
+  }
+
+  html += '<div class="metrics">' +
+    '<div class="metric"><p class="mk">양도소득금액</p><p class="mv">' + wonUnit(r.gain) + '</p><p class="ms">매도 − 취득 − 필요경비 + 통산</p></div>' +
+    '<div class="metric"><p class="mk">기본공제</p><p class="mv">' + wonUnit(r.credit) + '</p><p class="ms">연 250만원 · 1회만</p></div>' +
+    '<div class="metric"><p class="mk">세후 양도소득</p><p class="mv">' + wonUnit(r.netGain) + '</p><p class="ms">세금 ' + won(r.totalTax) + '원 차감</p></div>' +
+    '<div class="metric"><p class="mk">신고 기한</p><p class="mv">5월 31일</p><p class="ms">다음 해 확정신고</p></div>' +
+    '</div>';
+
+  html += '<div class="card" style="margin-top:12px">' +
+    '<h2>계산 내역</h2>' +
+    '<ul class="break">' +
+    '<li><span class="k">매도금액</span><span class="v">' + won(r.proceeds) + '원</span></li>' +
+    '<li><span class="k">− 취득가액</span><span class="v">−' + won(r.cost) + '원</span></li>' +
+    '<li><span class="k">− 필요경비</span><span class="v">−' + won(r.expense) + '원</span></li>' +
+    (r.other !== 0 ? '<li><span class="k">' + (r.other > 0 ? '+ ' : '− ') + '다른 종목 손익 통산</span><span class="v ' + (r.other > 0 ? 'pos' : 'neg') + '">' + (r.other > 0 ? '+' : '−') + won(Math.abs(r.other)) + '원</span></li>' : '') +
+    '<li class="total"><span class="k">양도소득금액</span><span class="v">' + won(r.gain) + '원</span></li>' +
+    '<li><span class="k">− 양도소득 기본공제</span><span class="v pos">−' + won(r.credit) + '원</span></li>' +
+    '<li class="total"><span class="k">과세표준</span><span class="v">' + won(r.taxable) + '원</span></li>' +
+    '<li><span class="k">소득세 (20%)</span><span class="v">' + won(r.incomeTax) + '원</span></li>' +
+    '<li><span class="k">지방소득세 (2%)</span><span class="v">' + won(r.localTax) + '원</span></li>' +
+    '<li class="total"><span class="k">낼 세액</span><span class="v">' + won(r.totalTax) + '원</span></li>' +
+    '</ul>' +
+    '<div class="note"><strong>손익통산은 같은 해 안에서만</strong> 됩니다. 연말 전에 손실 종목을 정리하면 그해 이익과 상계돼 세금이 줄지만, 손실이 남아도 다음 해로 넘어가지 않습니다(이월결손금 없음).</div>' +
+    '<div class="note amber"><strong>국내 과세대상 주식과 합산 신고</strong> — 대주주·비상장주식 등 국내 과세대상 주식을 함께 팔았다면 국내·해외 손익을 통산해 기본공제 250만원을 한 번만 적용합니다. 이 계산기의 통산 입력란을 쓰면 됩니다.</div>' +
+    '</div>';
+
+  out.innerHTML = html;
+}
+
+/* ---------- 복사 ---------- */
+function toast(msg) {
+  var t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:99;box-shadow:0 8px 24px -6px rgba(0,0,0,.4)';
+  document.body.appendChild(t);
+  setTimeout(function () { t.remove(); }, 1600);
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했어요'); })
+      .catch(function () { alert(text); });
+  } else { alert(text); }
+}
+
+function copyDiv() {
+  var interest = getMan('dInterest');
+  var dividend = getMan('dDividend');
+  var highDiv = getMan('dHighDiv');
+  var salary = getMan('dSalary');
+  var dependents = Number(document.getElementById('dDependents').value);
+  var year = document.getElementById('dYear').value;
+  var useSeparate = document.getElementById('dUseSep').checked;
+  var cur = finCalc({ year: year, interest: interest, dividend: dividend, highDiv: highDiv,
+                      useSeparate: useSeparate, salary: salary, dependents: dependents });
+  var noDiv = finCalc({ year: year, interest: interest, dividend: 0, highDiv: 0,
+                        useSeparate: false, salary: salary, dependents: dependents });
+  var divTax = cur.totalTax - noDiv.totalTax;
+  var text = '[배당 실수령·금융소득종합과세 계산]\n' +
+    '이자 ' + wonUnit(interest) + ' + 배당 ' + wonUnit(dividend) + ' = 금융소득 ' + wonUnit(cur.finTotal) + '\n' +
+    '배당 실수령 ' + won(dividend - divTax) + '원 (배당 세금 ' + won(divTax) + '원, 실효 ' + pct(dividend > 0 ? divTax / dividend : 0) + ')\n' +
+    '5월 ' + (cur.extra >= 0 ? '추가납부 ' : '환급 ') + won(Math.abs(cur.extra)) + '원 · 총 세부담 ' + won(cur.totalTax) + '원\n' +
+    '* ' + year + '년 귀속(배당가산 ' + pct(cur.grossUpRate) + ') · 2026년 세법 기준 · heebumk-spec.github.io/kr-money-tools';
+  copyText(text);
+}
+
+function copyOver() {
+  var r = overseasCalc({
+    proceeds: getMan('oProceeds'), cost: getMan('oCost'),
+    expense: getMan('oExpense'), other: getMan('oOther')
+  });
+  var text = '[해외주식 양도세 계산]\n' +
+    '양도소득금액 ' + won(r.gain) + '원 (기본공제 ' + won(r.credit) + '원)\n' +
+    '과세표준 ' + won(r.taxable) + '원 → 낼 세액 ' + won(r.totalTax) + '원 (22%)\n' +
+    '* 2026년 세법 기준 · heebumk-spec.github.io/kr-money-tools';
+  copyText(text);
+}
+
+/* ---------- 초기화 ---------- */
+function recompute() { renderDiv(); renderOver(); }
+
+(function init() {
+  var negFields = { oOther: true };
+  ['dInterest', 'dDividend', 'dHighDiv', 'dSalary', 'oProceeds', 'oCost', 'oExpense', 'oOther'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (negFields[id]) el.dataset.neg = 'true';
+    bindManInput(id);
+  });
+  ['dDependents', 'dYear', 'dUseSep'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('change', recompute);
+  });
+  if (location.hash === '#overseas') switchTab('over');
+  recompute();
+})();
+</script>
+</body>
+</html>
