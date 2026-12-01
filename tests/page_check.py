@@ -135,5 +135,16 @@ check("sitemap URL 일치", "richdad80.github.io/kr-money-tools" in (ROOT / "sit
 from PIL import Image
 check("og-image 1200×630", Image.open(ROOT / "og-image.png").size == (1200, 630))
 
+print("\n[9] JS 문법")
+try:
+    import esprima
+    try:
+        esprima.parseScript(script)
+        check(f"스크립트 파싱 성공 ({len(script)}자)", True)
+    except Exception as e:  # noqa: BLE001
+        check("스크립트 파싱 성공", False, str(e))
+except ImportError:
+    print("  - esprima 미설치로 건너뜀 (pip install esprima)")
+
 print(f"\n결과: {passed} 통과 / {failed} 실패")
 raise SystemExit(0 if failed == 0 else 1)

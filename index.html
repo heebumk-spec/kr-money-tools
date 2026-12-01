@@ -507,7 +507,7 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 </div>
 
 <footer>
-  <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a></p>
+  <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/richdad80/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
   <p class="disclaimer">이 계산기는 공개된 세법과 고시 요율로 만든 참고용 시뮬레이터입니다. 부양가족·카드·의료비·교육비 등 개인별 공제 내역, 기준소득월액 상한, 소득 귀속연도에 따라 실제 금액은 달라질 수 있으며, 계산 결과에 대한 법적 책임을 지지 않습니다. 신고 전 홈택스 또는 세무사 확인을 권합니다. 입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
   <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>
 </footer>
@@ -817,6 +817,8 @@ function renderRent() {
         '</p>' +
         '<p style="margin-top:8px;font-size:12.5px;color:#475569">2026년 11월 30일 국회 재정경제기획위원회 통과 · 본회의 의결·공포 전이라 아직 확정된 법이 아닙니다. 2027년 1월 1일 이후 지급분부터 적용 예정입니다.</p>' +
         '</div>';
+    } else {
+      html += '<div class="note">한도가 연 1,400만원으로 오르는 세법개정안이 2026년 11월 30일 국회 재정경제기획위원회를 통과했습니다. 다만 <b>본회의 의결·공포 전</b>이라 아직 확정된 법이 아니고, 지금 낸 월세가 1,000만원 한도 안이라면 금액 차이도 없습니다.</div>';
     }
   }
 
@@ -872,7 +874,7 @@ function renderNJob() {
   if (n.healthExcess > 0) {
     html += '<div class="card" style="margin-top:12px">' +
       '<h2>건강보험료 추가 부과</h2>' +
-      '<p class="sub">보수외소득이 연 2,000만원을 넘어 피부양자·직장가입자 보험료가 추가됩니다.</p>' +
+      '<p class="sub">보수외소득이 연 2,000만원을 넘으면 직장가입자 소득월액보험료가 추가됩니다.</p>' +
       '<ul class="break">' +
       '<li><span class="k">건강보험료 (월, 전액 본인)</span><span class="v">' + won(n.monthlyHealth) + '원</span></li>' +
       '<li><span class="k">장기요양보험료 (월)</span><span class="v">' + won(n.monthlyLtc) + '원</span></li>' +
