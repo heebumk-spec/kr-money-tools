@@ -45,7 +45,7 @@
         {
           "@type": "Question",
           "name": "월세 세액공제는 연말정산 때 자동으로 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "자동이 아닙니다. 근로자가 국세청 간소화 자료에서 월세액을 확인한 뒤 회사에 제출하거나 홈택스에서 직접 신청해야 공제됩니다. 임대차계약서, 전입신고, 확정일자는 필수 요건입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "자동이 아닙니다. 국세청 간소화 자료에서 월세액을 확인한 뒤 회사에 제출하거나 홈택스에서 직접 신청해야 공제됩니다. 필요한 서류는 임대차계약서 사본, 월세 이체 내역, 주민등록등본 세 가지이고, 임대차계약서 주소와 주민등록 주소가 같아야 합니다." }
         },
         {
           "@type": "Question",
@@ -61,6 +61,11 @@
           "@type": "Question",
           "name": "부업 소득이 2,000만원을 넘으면 건강보험료가 얼마나 오르나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "직장가입자는 보수외소득 평가액이 연 2,000만원을 넘을 때 초과분에 대해 (초과분÷12)×7.19%의 소득월액보험료를 전액 본인이 부담합니다. 여기에 건강보험료의 13.14%에 해당하는 장기요양보험료가 함께 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "확정일자를 안 받았는데 공제받을 수 있나요? 집주인 동의가 필요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "둘 다 필요 없습니다. 국세청은 확정일자를 받지 않았어도 주민등록 전입신고가 되어 있으면 공제 대상이라고 안내합니다. 집주인 동의·서명도 요건이 아니며, 계약서에 세액공제 금지 특약을 넣어도 효력이 없습니다. 필요한 것은 임대차계약서 사본, 월세 이체 내역, 주민등록등본입니다." }
         },
         {
           "@type": "Question",
@@ -325,8 +330,9 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
       <summary>공제 요건 4가지 확인하기 (하나라도 빠지면 공제 불가)</summary>
       <div style="margin-top:12px">
         <label class="check"><input type="checkbox" id="req1"><span>무주택 세대주(또는 세대원)입니다</span></label>
-        <label class="check"><input type="checkbox" id="req2"><span>임대차계약서를 쓰고 <b>전입신고</b>를 했습니다</span></label>
-        <label class="check"><input type="checkbox" id="req3"><span>전용 85㎡ 이하 또는 기준시가 4억원 이하 주택입니다
+        <label class="check"><input type="checkbox" id="req2"><span>임대차계약서 주소지와 주민등록 주소지가 같습니다(전입신고 완료)
+          <small>확정일자는 공제 요건이 아닙니다. 전입신고만 되어 있으면 됩니다.</small></span></label>
+        <label class="check"><input type="checkbox" id="req3"><span>전용 85㎡ 이하(수도권·도시지역 외 100㎡) 또는 기준시가 4억원 이하 주택입니다
           <small>주거용 오피스텔·고시원도 포함됩니다.</small></span></label>
         <label class="check" style="margin-bottom:0"><input type="checkbox" id="req4"><span>월세를 <b>내 이름 통장</b>에서 집주인에게 이체했습니다
           <small>부모 계좌에서 보냈다면 공제받을 수 없습니다.</small></span></label>
@@ -456,7 +462,7 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 
   <details>
     <summary>월세 세액공제는 연말정산 때 자동으로 되나요?</summary>
-    <p>자동이 아닙니다. 국세청 간소화 자료에서 월세액을 확인한 뒤 회사에 제출하거나 홈택스에서 직접 신청해야 공제됩니다. 임대차계약서, 전입신고, 확정일자는 필수 요건입니다.</p>
+    <p>자동이 아닙니다. 국세청 간소화 자료에서 월세액을 확인한 뒤 회사에 제출하거나 홈택스에서 직접 신청해야 공제됩니다. 필요한 서류는 <b>임대차계약서 사본, 월세 이체 내역, 주민등록등본</b> 세 가지이고, 임대차계약서 주소와 주민등록 주소가 같아야 합니다.</p>
   </details>
 
   <details>
@@ -477,6 +483,11 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
   <details>
     <summary>2027년부터 월세 세액공제 한도가 1,400만원으로 오르나요?</summary>
     <p>2026년 11월 30일 국회 재정경제기획위원회를 통과한 세법개정안에 2027년 1월 1일 이후 지급분부터 연 1,400만원으로 확대하는 내용이 담겼습니다. 다만 본회의 의결과 공포가 남아 있어 확정된 법은 아닙니다. 이 계산기는 현행 1,000만원 기준 결과를 먼저 보여주고, 개정안 적용 시 금액을 참고로 함께 표시합니다.</p>
+  </details>
+
+  <details>
+    <summary>확정일자를 안 받았는데 공제받을 수 있나요? 집주인 동의가 필요한가요?</summary>
+    <p>둘 다 필요 없습니다. 국세청은 확정일자를 받지 않았어도 주민등록 전입신고가 되어 있으면 공제 대상이라고 안내합니다. 집주인 동의·서명도 요건이 아니며, 계약서에 '세액공제 금지' 특약을 넣어도 효력이 없습니다. 필요한 것은 임대차계약서 사본, 월세 이체 내역, 주민등록등본입니다.</p>
   </details>
 
   <details>
