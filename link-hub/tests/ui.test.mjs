@@ -342,6 +342,7 @@ test('스튜디오: 처음 열면 예시로 채워지고 공유 주소·QR이 �
   assert.ok(doc.getElementById('qrCanvas').width > 100, 'QR 캔버스');
   assert.equal(doc.getElementById('btnQrPng').disabled, false);
   assert.match(doc.getElementById('warnList').textContent, /제휴 링크 고지|SNS 아이콘|아이디/);
+  assert.equal(doc.getElementById('saveStatus').textContent, '예시로 시작 · 자동 저장', '첫 방문 안내');
 });
 
 test('스튜디오: 이름·소개를 고치면 미리보기와 공유 주소가 따라 바뀐다', () => {

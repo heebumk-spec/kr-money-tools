@@ -7,7 +7,8 @@
 
   function $(id) { return document.getElementById(id); }
 
-  var state = { model: initialModel() };
+  var stateFirstRun = false;
+  var state = { model: initialModel(), firstRun: false };
 
   /* ------------------------------------------------------------- 초기값 */
 
@@ -22,6 +23,7 @@
         if (parsed && parsed.model) return M.normalizeModel(parsed.model);
       }
     } catch (e) { /* 저장소를 못 쓰면 예시로 시작 */ }
+    stateFirstRun = true;
     return M.sampleModel();
   }
 
@@ -605,6 +607,7 @@
   }
 
   function boot() {
+    state.firstRun = stateFirstRun;
     fillAndRenderAll();
     drawShareQr();
 
@@ -659,7 +662,7 @@
     bind('mobileEdit', function () { setMobileView('edit'); });
     bind('mobilePreview', function () { setMobileView('preview'); });
 
-    setText('saveStatus', '자동 저장 준비');
+    setText('saveStatus', state.firstRun ? '예시로 시작 · 자동 저장' : '자동 저장 준비');
   }
 
   function bind(id, fn) {
