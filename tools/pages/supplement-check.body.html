@@ -1,0 +1,117 @@
+<div class="notice aff">
+  <b>광고·제휴 고지:</b> 이 페이지에는 네이버 쇼핑커넥트 제휴 링크가 포함되어 있으며, 링크를 통해 구매하면 판매액의 일정 비율을 대가로 받을 수 있습니다. 대가는 계산 결과나 비교 순위에 영향을 주지 않습니다(계산은 입력값으로만 이루어집니다).
+</div>
+
+<div class="notice info">
+  <b>가격이 아니라 '1일 비용'과 '1,000mg당 단가'로 비교하세요.</b> 같은 콜라겐이라도 90정 3만원과 180정 5만원은 하루 비용이 2배 차이 납니다. 정·캡슐 수, 1회 섭취량, 1정당 함량만 넣으면 끝납니다.
+</div>
+
+<div class="card">
+  <p class="step">비교할 성분</p>
+  <h2>성분 고르기</h2>
+  <div class="row2">
+    <div class="field" style="margin-bottom:8px">
+      <label for="pKind">성분</label>
+      <div class="inputwrap">
+        <select id="pKind">
+          <option value="collagen" selected>콜라겐(펩타이드)</option>
+          <option value="vitaminC">비타민C</option>
+          <option value="omega3">오메가3(EPA+DHA)</option>
+          <option value="vitaminD">비타민D</option>
+          <option value="magnesium">마그네슘</option>
+          <option value="lutein">루테인</option>
+          <option value="probiotics">프로바이오틱스</option>
+          <option value="protein">단백질</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:8px">
+      <label>1정당 함량 단위</label>
+      <div class="inputwrap"><input id="pUnitLabel" type="text" value="mg" readonly style="background:#f9fafb"></div>
+    </div>
+  </div>
+  <p class="hint" style="margin:0">1정당 함량은 <b>제품 라벨의 '1정(캡슐)당 ○○mg'</b>을 넣으세요. 총 함량(예: 1,000mg × 90정)이 적힌 제품은 그대로 1정당 값을 쓰면 됩니다.</p>
+</div>
+
+<div class="compare">
+  <div class="card">
+    <h2>A 제품</h2>
+    <div class="field">
+      <label for="aPrice">가격</label>
+      <div class="inputwrap"><input id="aPrice" type="text" inputmode="numeric" value="29,900"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="aUnits">총 정·캡슐 수</label>
+      <div class="inputwrap"><input id="aUnits" type="number" min="1" value="90"><span class="unit">정</span></div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="aPer">1회 섭취</label>
+        <div class="inputwrap"><input id="aPer" type="number" min="1" value="2"><span class="unit">정</span></div>
+      </div>
+      <div class="field">
+        <label for="aTimes">1일 횟수</label>
+        <div class="inputwrap"><input id="aTimes" type="number" min="1" value="1"><span class="unit">회</span></div>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label for="aMg">1정당 함량</label>
+      <div class="inputwrap"><input id="aMg" type="number" min="0" step="0.1" value="500"><span class="unit" id="aMgUnit">mg</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>B 제품</h2>
+    <div class="field">
+      <label for="bPrice">가격</label>
+      <div class="inputwrap"><input id="bPrice" type="text" inputmode="numeric" value="45,000"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="bUnits">총 정·캡슐 수</label>
+      <div class="inputwrap"><input id="bUnits" type="number" min="1" value="180"><span class="unit">정</span></div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="bPer">1회 섭취</label>
+        <div class="inputwrap"><input id="bPer" type="number" min="1" value="2"><span class="unit">정</span></div>
+      </div>
+      <div class="field">
+        <label for="bTimes">1일 횟수</label>
+        <div class="inputwrap"><input id="bTimes" type="number" min="1" value="1"><span class="unit">회</span></div>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label for="bMg">1정당 함량</label>
+      <div class="inputwrap"><input id="bMg" type="number" min="0" step="0.1" value="500"><span class="unit" id="bMgUnit">mg</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="pOut" style="margin-top:14px"></div>
+
+<div class="cta" style="margin-top:20px">
+  <span class="tag">라벨 읽는 법을 PDF로 정리했습니다</span>
+  <h2>건강기능식품·영양제 라벨 해독 가이드 (28쪽)</h2>
+  <p>'1일 섭취량'과 '함량'을 구분하는 법, 기능성 원료별 기준량, 부형제·첨가물 확인법, 가성비 계산식을 28쪽 PDF로 정리했습니다.</p>
+  <a class="buy" href="https://heebumk.gumroad.com/l/supplement-label-decoder-2027" target="_blank" rel="noopener">$12 · PDF로 받기 →</a>
+  <a class="alt" href="https://naver.me/5PWLy0KH" target="_blank" rel="noopener">지금 많이 사는 콜라겐 제품 보기 (네이버 쇼핑커넥트)</a>
+  <p class="fine">※ 위 네이버 링크는 제휴(쇼핑커넥트) 링크로, 구매 시 일정 수익을 받을 수 있습니다. 가격·재고는 판매처 기준이며 이 페이지의 계산 결과와 무관합니다. 본 도구·PDF는 참고용 정보이며 의학적 진단·치료를 대신하지 않습니다.</p>
+</div>
+
+<div class="faq" style="margin-top:24px">
+  <h2>계산 공식</h2>
+  <ol style="font-size:14px;color:var(--ink-2);padding-left:20px;line-height:1.75">
+    <li><b>1일 섭취 정수</b> = 1회 섭취 정수 × 1일 섭취 횟수</li>
+    <li><b>총 섭취 가능일</b> = 총 정·캡슐 수 ÷ 1일 섭취 정수</li>
+    <li><b>1일 비용</b> = 제품 가격 ÷ 총 섭취 가능일</li>
+    <li><b>1,000mg당 단가</b> = 1일 비용 ÷ 1일 섭취 함량(mg) × 1,000</li>
+    <li><b>월 비용</b> = 1일 비용 × 30, <b>연 비용</b> = 1일 비용 × 365</li>
+    <li><b>1정당 가격</b> = 가격 ÷ 총 정·캡슐 수 (정당 함량이 같을 때만 의미가 있습니다)</li>
+  </ol>
+  <p class="lede-note">함량이 다르면 1일 비용만으로 비교하면 안 됩니다. 반드시 1,000mg당 단가와 1일 섭취량을 함께 보세요. 1일 섭취량이 참고 범위를 크게 넘으면 나눠 먹거나 제품을 바꾸는 편이 좋습니다.</p>
+</div>
+
+{{FAQ}}
+
+<div class="faq" style="margin-top:24px">
+{{STANDARDS}}
+</div>

@@ -90,6 +90,76 @@ PAGES = [
                 "https://kmong.com/gig/869317"],
         "min_faq": 6,
     },
+    {
+        "file": "salary.html",
+        "url": BASE + "salary.html",
+        "label": "2027 연봉 실수령액·4대보험",
+        "core_var": ["var SAL", "npHigh: 6590000", "npLow: 410000", "ltc: 0.1390", "np: 0.0500"],
+        "cta": ["https://heebumk.gumroad.com/l/tax-credit-4account-split-2027",
+                "https://kmong.com/gig/869317"],
+        "min_faq": 4,
+        "tabs": False,
+    },
+    {
+        "file": "severance.html",
+        "url": BASE + "severance.html",
+        "label": "퇴직금·퇴직소득세",
+        "core_var": ["var SEV", "minServiceDays: 365", "localTaxRate: 0.10", "45200000", "61700000"],
+        "cta": ["https://heebumk.gumroad.com/l/tax-credit-4account-split-2027",
+                "https://blog.naver.com/heebumk"],
+        "min_faq": 4,
+        "tabs": False,
+    },
+    {
+        "file": "unemployment.html",
+        "url": BASE + "unemployment.html",
+        "label": "실업급여 수급액·기간",
+        "core_var": ["var UNE", "baseCap: 113500", "dailyCap: 68100", "10320", "10700"],
+        "cta": ["https://heebumk.gumroad.com/l/tax-credit-4account-split-2027",
+                "https://blog.naver.com/heebumk"],
+        "min_faq": 4,
+        "tabs": False,
+    },
+    {
+        "file": "loan-dsr.html",
+        "url": BASE + "loan-dsr.html",
+        "label": "주담대 DSR·취득세",
+        "core_var": ["var LOAN", "metro: 0.0300", "local: 0.0075", "firstHomeCut: 2000000"],
+        "cta": ["https://heebumk.gumroad.com/l/tax-credit-4account-split-2027",
+                "https://blog.naver.com/heebumk"],
+        "min_faq": 4,
+        "tabs": False,
+    },
+    {
+        "file": "rent-vs-jeonse.html",
+        "url": BASE + "rent-vs-jeonse.html",
+        "label": "전세 vs 월세 손익분기",
+        "core_var": ["var RVJ", "rentCap: 10000000", "rentCapReform: 14000000", "rentRateLow: 0.17"],
+        "cta": ["https://heebumk.gumroad.com/l/tax-credit-4account-split-2027",
+                "https://kmong.com/gig/869317"],
+        "min_faq": 4,
+        "tabs": False,
+    },
+    {
+        "file": "supplement-check.html",
+        "url": BASE + "supplement-check.html",
+        "label": "영양제 1일 비용·가성비",
+        "core_var": ["var SUP", "collagen", "costPer1000mg"],
+        "cta": ["https://heebumk.gumroad.com/l/supplement-label-decoder-2027",
+                "https://naver.me/5PWLy0KH"],
+        "min_faq": 4,
+        "tabs": False,
+        "affiliate": True,
+    },
+    {
+        "file": "saju-2027.html",
+        "url": BASE + "saju-2027.html",
+        "label": "2027 만세력 맛보기",
+        "core_var": ["var SAJU", "dayCycleShift: 49", "stems:", "monthTerms"],
+        "cta": ["https://kmong.com/gig/869317", "https://blog.naver.com/heebumk"],
+        "min_faq": 4,
+        "tabs": False,
+    },
 ]
 
 SITEMAP = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -109,8 +179,9 @@ for page in PAGES:
     check("lang=ko", html.lstrip().startswith("<!DOCTYPE html>") and 'lang="ko"' in html[:200])
     check("닫는 </html>", html.rstrip().endswith("</html>"))
     check("h1은 1개", html.count("<h1") == 1, f"(h1 {html.count('<h1')}개)")
-    check("탭 2개·패널 2개", len([t for t in c.tags if t == "section"]) >= 2)
-    check("aria-selected 탭 1개만 선택", html.count('role="tab" aria-selected="true"') == 1)
+    if page.get("tabs", True):
+        check("탭 2개·패널 2개", len([t for t in c.tags if t == "section"]) >= 2)
+        check("aria-selected 탭 1개만 선택", html.count('role="tab" aria-selected="true"') == 1)
 
     print("\n[2] JS element id 연결")
     referenced = set(re.findall(r"getElementById\('([^']+)'\)", script + html))
@@ -127,11 +198,18 @@ for page in PAGES:
 
     print("\n[4] 계산 코어")
     check("CALC-CORE 마커 존재", "===CALC-CORE-START===" in html and "===CALC-CORE-END===" in html)
-    check("정책 상수 객체", "var POLICY" in html)
-    for item in page["policy"]:
-        key, val = item.split(": ")
-        check(f"기준값 {key} = {val}", item in html, f"({key} 불일치)")
-    check("나눗셈 0 방어 (0으로 나누는 분기 존재)", html.count("> 0 ?") >= 2)
+    if page.get("tabs", True):
+        check("정책 상수 객체", "var POLICY" in html)
+        for item in page["policy"]:
+            key, val = item.split(": ")
+            check(f"기준값 {key} = {val}", item in html, f"({key} 불일치)")
+    else:
+        for item in page["core_var"]:
+            check(f"기준값/코어 {item}", item in html)
+    if page.get("tabs", True):
+        check("나눗셈 0 방어 (0으로 나누는 분기 존재)", html.count("> 0 ?") >= 2)
+    else:
+        check("나눗셈 0 방어 (0 나눗셈 분기 존재)", ("> 0 ?" in html) or ("<= 0" in html))
 
     print("\n[5] SEO")
     for tag, pattern in [
@@ -158,8 +236,9 @@ for page in PAGES:
             check("WebApplication + FAQPage 스키마",
                   "WebApplication" in types and "FAQPage" in types, f"({types})")
             faq = [n for n in data.get("@graph", []) if n.get("@type") == "FAQPage"]
-            check("JSON-LD FAQ 5개 이상",
-                  bool(faq) and len(faq[0].get("mainEntity", [])) >= 5)
+            need = 6 if page.get("tabs", True) else 4
+            check(f"JSON-LD FAQ {need}개 이상",
+                  bool(faq) and len(faq[0].get("mainEntity", [])) >= need)
             app = [n for n in data.get("@graph", []) if n.get("@type") == "WebApplication"][0]
             check("JSON-LD url = canonical", app.get("url") == page["url"],
                   f"({app.get('url')})")
@@ -171,8 +250,11 @@ for page in PAGES:
 
     print("\n[6] 상호 연결")
     hrefs = [h for h, _ in c.links]
-    check("상단 네비게이션 3개 링크",
-          all(h in hrefs for h in ("./", "dividend-tax.html", "seller-margin.html")))
+    nav_all = ["index.html", "dividend-tax.html", "seller-margin.html", "salary.html", "severance.html",
+               "unemployment.html", "loan-dsr.html", "rent-vs-jeonse.html", "supplement-check.html",
+               "saju-2027.html"]
+    check("상단 네비게이션 10개 링크",
+          all("./" + h in hrefs for h in nav_all) and "./" in hrefs)
     check("현재 페이지 aria-current 표시", any(cur == "page" and h in hrefs for h, cur in c.links))
     canonical = re.search(r'rel="canonical" href="([^"]+)"', html)
     check("canonical = 이 페이지 URL", canonical and canonical.group(1) == page["url"],
@@ -182,7 +264,9 @@ for page in PAGES:
     print("\n[7] 수익화·신뢰")
     for link in page["cta"]:
         check(f"CTA 링크 {link.split('/')[2]}", link in html)
-    check("법적 면책 문구", "자문이 아닙니다" in html)
+    check("법적 면책 문구", "자문이 아닙니다" in html and "책임을 지지 않습니다" in html)
+    if page.get("affiliate"):
+        check("제휴 대가성 고지", html.count("제휴") >= 3 and "광고·제휴 고지" in html)
     check("브라우저 내 계산 안내", "서버로 전송되지 않고" in html)
     check("기준일 표기", "기준일 2026년 12월 1일" in html)
 
@@ -209,14 +293,16 @@ for page in PAGES:
 
 print("\n=== 파일 구성 ===")
 from PIL import Image  # noqa: E402
-for name in ["index.html", "dividend-tax.html", "seller-margin.html", "og-image.png",
-             "robots.txt", "sitemap.xml", "README.md",
-             "tests/calc_test.py", "tests/calc_test2.py", "tests/page_check.py"]:
+for name in ["index.html", "dividend-tax.html", "seller-margin.html", "salary.html", "severance.html",
+             "unemployment.html", "loan-dsr.html", "rent-vs-jeonse.html", "supplement-check.html",
+             "saju-2027.html", "og-image.png", "robots.txt", "sitemap.xml", "README.md",
+             "tests/calc_test.py", "tests/calc_test2.py", "tests/page_check.py", "tests/node/run.js",
+             "tools/build.py"]:
     check(f"{name} 존재", (ROOT / name).exists())
 check("og-image 1200×630", Image.open(ROOT / "og-image.png").size == (1200, 630))
 for page in PAGES:
     check(f"sitemap URL {page['file']}", page["url"] in SITEMAP)
-check("sitemap URL 3개", SITEMAP.count("<loc>") == 3, f"({SITEMAP.count('<loc>')}개)")
+check("sitemap URL 10개", SITEMAP.count("<loc>") == 10, f"({SITEMAP.count('<loc>')}개)")
 check("robots.txt sitemap 안내", "sitemap.xml" in (ROOT / "robots.txt").read_text())
 
 print(f"\n결과: {passed} 통과 / {failed} 실패")

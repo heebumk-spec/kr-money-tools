@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 무료 만세력 · 사주 일간 오행 맛보기 (정미년 세운) | 무료</title>
+<meta name="description" content="양력 생년월일과 출생시각을 넣으면 사주 연주·월주·일주·시주 4주와 일간 오행, 오행 분포, 2027 정미(丁未)년 세운의 재물·건강 포인트를 무료로 보여 줍니다. 60갑자 순환과 절입 계산 방식과 정확도 한계를 함께 안내합니다.">
+<meta name="keywords" content="2027 만세력, 무료 만세력, 사주 일간 오행, 2027 정미년, 사주 4주 보기, 오행 분포, 일주 계산, 절입 입춘, 2027 세운 재물운">
+<meta name="author" content="AI Rich Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/saju-2027.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Rich Lab 무료 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/saju-2027.html">
+<meta property="og:title" content="2027 무료 만세력 · 일간 오행 맛보기">
+<meta property="og:description" content="생년월일만 넣으면 사주 4주와 2027년 정미년 세운이 나옵니다. 무료.">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 무료 만세력 · 일간 오행 맛보기">
+<meta name="twitter:description" content="생년월일만 넣으면 사주 4주와 2027년 정미년 세운이 나옵니다. 무료.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext y='72' x='50' font-size='58' text-anchor='middle'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 무료 만세력·일간 오행 맛보기",
+      "url": "https://heebumk-spec.github.io/kr-money-tools/saju-2027.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "description": "양력 생년월일과 출생시각을 넣으면 사주 연주·월주·일주·시주 4주와 일간 오행, 오행 분포, 2027 정미(丁未)년 세운의 재물·건강 포인트를 무료로 보여 줍니다. 60갑자 순환과 절입 계산 방식과 정확도 한계를 함께 안내합니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Rich Lab",
+        "url": "https://blog.naver.com/heebumk"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "일주(태어난 날 간지)는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "날짜를 율리우스일(JDN)로 바꾼 뒤 60갑자 순환에 대입합니다. 60갑자는 60일마다 정확히 반복되기 때문에 하루만 어긋나도 결과가 달라집니다. 이 도구는 2026년 12월 1일이 기유(己酉)일, 1990년 5월 15일이 경진(庚辰)일이라는 공개 만세력과 대조해 계산식을 검증했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연주가 왜 1월 1일에 바뀌지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사주에서는 입춘(매년 2월 4일 전후)에 해가 바뀝니다. 그래서 2027년 1월에 태어난 사람은 아직 병오(丙午)년이고, 2027년 2월 4일 입춘 이후 출생부터 정미(丁未)년이 됩니다. 이 도구는 태양 황경이 315도가 되는 입춘 시각을 계산해 경계를 잡습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "출생시각을 모르면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "'출생시각을 모릅니다'를 체크하면 시주를 빼고 3주(6글자)로 계산합니다. 오행 분포도 6글자 기준이 되어 실제와 달라질 수 있습니다. 시각을 대략이라도 아는 경우(오전·오후)에 가까운 값을 넣는 편이 낫습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 결과를 믿어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일주·연주·월주 같은 계산 부분은 검증된 규칙을 따르지만, 절입 경계일 출생자는 수십 분 오차로 월주가 달라질 수 있습니다. 재물·건강 문구는 전통 해석을 일반화한 참고 문구이며 개인의 실제 삶을 예측하지 않습니다. 중요한 결정은 다른 근거와 함께 판단하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --ink:#111827;
+  --ink-2:#4b5563;
+  --ink-3:#6b7280;
+  --line:#e5e7eb;
+  --brand:#0f172a;
+  --brand-2:#1d4ed8;
+  --accent:#0e7490;
+  --green:#047857;
+  --green-bg:#ecfdf5;
+  --amber:#b45309;
+  --amber-bg:#fffbeb;
+  --red:#b91c1c;
+  --red-bg:#fef2f2;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* site nav */
+.sitenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 0;flex-wrap:wrap}
+.sitenav-brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.sitenav-brand span{font-weight:600;color:var(--ink-3);font-size:11.5px;margin-left:4px}
+.sitenav-links{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.sitenav-links a{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.sitenav-links a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sitenav-links a:hover{text-decoration:none;border-color:#cbd5e1}
+
+/* header */
+header{padding:28px 0 18px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin:0 0 8px}
+h1{font-size:clamp(24px,6.4vw,31px);line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:-0.035em}
+.lead{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.badge{font-size:12px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.badge.live{color:var(--green);border-color:#a7f3d0;background:var(--green-bg)}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px 0;background:linear-gradient(var(--bg) 72%,rgba(246,247,249,0));}
+.tab{
+  flex:1;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font:inherit;font-weight:700;font-size:14.5px;padding:13px 6px;border-radius:12px;cursor:pointer;
+  transition:.15s;min-height:48px;
+}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px -8px rgba(15,23,42,.6)}
+
+/* card */
+.panel{display:none}
+.panel.active{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:800;letter-spacing:-0.02em}
+.card .sub{margin:0 0 16px;color:var(--ink-3);font-size:13.5px}
+
+/* fields */
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.field label,.field .label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.field .hint{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:-3px;margin-bottom:7px}
+.inputwrap{position:relative;display:flex;align-items:center}
+.inputwrap input{
+  width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--ink);
+  padding:13px 54px 13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+  min-height:52px;text-align:right;
+}
+.inputwrap select{
+  width:100%;font:inherit;font-size:16px;font-weight:600;padding:13px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:#fff;min-height:52px;appearance:none;
+}
+.inputwrap input:focus,.inputwrap select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.unit{position:absolute;right:14px;font-size:14px;font-weight:700;color:var(--ink-3);pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#f3f4f6;border:1px solid transparent;border-radius:999px;padding:7px 11px;cursor:pointer}
+.chip:hover{background:#e5e7eb}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;margin:0 0 10px}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:0 0 auto}
+.check span small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;line-height:1.45}
+details.more{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+details.more summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink-2);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ ";color:var(--ink-3)}
+details.more[open] summary::before{content:"－ "}
+
+/* results */
+.result{background:linear-gradient(165deg,#0f172a,#1e293b);color:#fff;border-radius:var(--radius);padding:20px;margin:14px 0}
+.result .rlabel{font-size:13px;font-weight:600;color:#cbd5e1;margin:0 0 6px}
+.result .rnum{font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.result .rnum small{font-size:18px;font-weight:700;margin-left:2px}
+.result .rsub{font-size:13.5px;color:#cbd5e1;margin:0}
+.result.warn{background:linear-gradient(165deg,#7f1d1d,#991b1b)}
+.break{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.break li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.break li:last-child{border-bottom:0}
+.break .k{color:var(--ink-2)}
+.break .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.break .v.pos{color:var(--green)}
+.break .v.neg{color:var(--red)}
+.break li.total{border-top:2px solid var(--ink);border-bottom:0;margin-top:2px;padding-top:13px;font-size:15px}
+.break li.total .k{color:var(--ink);font-weight:800}
+.break li.total .v{font-size:17px}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.metric .mk{font-size:12.5px;color:var(--ink-3);font-weight:600;margin:0 0 5px}
+.metric .mv{font-size:19px;font-weight:800;letter-spacing:-0.03em;margin:0;font-variant-numeric:tabular-nums}
+.metric .ms{font-size:12px;color:var(--ink-3);margin:3px 0 0}
+.metric.ok{background:var(--green-bg);border-color:#bbf7d0}
+.metric.ok .mv{color:var(--green)}
+.metric.no{background:var(--green-bg);border-color:#bbf7d0}
+.metric.no .mv{color:var(--green)}
+.metric.hit{background:var(--amber-bg);border-color:#fde68a}
+.metric.hit .mv{color:var(--amber)}
+
+.note{font-size:13px;color:var(--ink-2);background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.note strong{color:var(--ink)}
+.note.amber{background:var(--amber-bg);border-color:#fde68a}
+.note.red{background:var(--red-bg);border-color:#fecaca;color:#7f1d1d}
+.note.green{background:var(--green-bg);border-color:#bbf7d0;color:#065f46}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin:3px 0}
+
+.reform{border:1.5px dashed #c7d2fe;background:#f5f7ff;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.reform .tag{display:inline-block;font-size:11px;font-weight:800;color:#3730a3;background:#e0e7ff;border-radius:6px;padding:3px 7px;margin-bottom:7px}
+.reform p{margin:0;font-size:14px;color:#1e293b}
+.reform b{font-size:17px;font-variant-numeric:tabular-nums}
+
+.actions{display:flex;gap:8px;margin:12px 0 0}
+.btn{flex:1;appearance:none;font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:13px 10px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn:active{transform:translateY(1px)}
+
+/* cta */
+.cta{background:#0f172a;color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.cta .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#a5b4fc;letter-spacing:.02em;margin-bottom:8px}
+.cta h2{font-size:19px;margin:0 0 8px;font-weight:800;letter-spacing:-0.03em;color:#fff}
+.cta p{margin:0 0 14px;font-size:14px;color:#cbd5e1}
+.cta .buy{display:block;background:#facc15;color:#1c1917;text-align:center;font-weight:800;font-size:15.5px;border-radius:12px;padding:15px 12px;min-height:52px;transition:.15s}
+.cta .buy:hover{background:#fde047;text-decoration:none}
+.cta .alt{display:block;text-align:center;color:#cbd5e1;font-size:13.5px;margin-top:11px;text-decoration:underline;text-underline-offset:3px}
+.cta .fine{font-size:11.5px;color:#94a3b8;margin:12px 0 0;line-height:1.5}
+
+/* faq */
+.faq{margin:28px 0 0}
+.faq h2{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin:0 0 12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;line-height:1.5}
+.faq p{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 0}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--ink-3);font-weight:700;font-size:12.5px;background:#f9fafb}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+footer{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.7}
+footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.footlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.footlinks a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none}
+.disclaimer{font-size:12px;color:var(--ink-3);margin:10px 0 0}
+
+@media (max-width:420px){
+  .row2{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr}
+  .wrap{padding:0 14px 56px}
+}
+@media (prefers-color-scheme:dark){
+  /* 계산기 특성상 인쇄·캡처 일관성을 위해 라이트 테마 유지 */
+}
+/* ===== 10-tool cluster additions (2026-12) ===== */
+.sitenav-links a{font-size:12px;padding:6px 10px;font-weight:700}
+.sitenav-links a.home{color:var(--ink)}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.toolgrid a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.35}
+.toolgrid a small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;margin-top:3px}
+.toolgrid a[aria-current="page"]{border-color:var(--brand);background:#0f172a;color:#fff}
+.toolgrid a[aria-current="page"] small{color:#cbd5e1}
+.toolgrid a:hover{border-color:#cbd5e1;text-decoration:none}
+@media (max-width:420px){.toolgrid{grid-template-columns:1fr}}
+
+.notice{border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.6;margin:0 0 14px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.notice b{color:var(--ink)}
+.notice.aff{background:#f0f9ff;border-color:#bae6fd;color:#075985}
+.notice.aff a{color:#0369a1;font-weight:700}
+.notice.warn{background:var(--amber-bg);border-color:#fde68a;color:#78350f}
+.notice.info{background:#f8fafc}
+.notice.small{font-size:12px;padding:10px 12px}
+
+.seg{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.seg button{flex:1;min-width:88px;appearance:none;font:inherit;font-weight:700;font-size:13.5px;padding:11px 8px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.compare{grid-template-columns:1fr}}
+.compare .card{margin:0}
+
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.hi td{background:#f0f9ff}
+.tbl td .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--green-bg);color:var(--green);margin-left:6px}
+
+input[type=date],input[type=time],input[type=number]{font:inherit}
+.inputwrap input[type=date],.inputwrap input[type=time]{text-align:left;padding-right:14px;font-weight:600;font-size:15.5px}
+.inputwrap input[type=number]{text-align:right}
+.big-num{font-variant-numeric:tabular-nums}
+.res2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+@media (max-width:420px){.res2{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:#eef2ff;color:#3730a3;margin-left:6px;vertical-align:middle}
+.pill.gray{background:#f3f4f6;color:#4b5563}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.green{background:var(--green-bg);color:var(--green)}
+.bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:8px 0 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#0e7490,#1d4ed8);border-radius:999px}
+.bar.redbar span{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv b{font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+.center{text-align:center}
+.lede-note{font-size:12.5px;color:var(--ink-3);margin:8px 0 0}
+.step{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em;margin:0 0 2px}
+.badge.warn{color:var(--amber);border-color:#fde68a;background:var(--amber-bg)}
+.saju-pillar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}
+@media (max-width:420px){.saju-pillar{grid-template-columns:1fr 1fr}}
+.saju-pillar div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.saju-pillar .pl{font-size:11.5px;color:var(--ink-3);font-weight:700;margin:0 0 4px}
+.saju-pillar .ph{font-size:22px;font-weight:800;letter-spacing:.04em;margin:0;line-height:1.3}
+.saju-pillar .pe{font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.elem-wood{color:#15803d}.elem-fire{color:#b91c1c}.elem-earth{color:#a16207}.elem-metal{color:#4b5563}.elem-water{color:#1d4ed8}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="sitenav" aria-label="무료 계산기 10종 이동">
+  <a class="sitenav-brand" href="./">AI Rich Lab <span>무료 계산기 10종</span></a>
+  <div class="sitenav-links">
+      <a href="./index.html" class="home">월세·N잡</a>
+      <a href="./dividend-tax.html">배당·양도세</a>
+      <a href="./seller-margin.html">셀러 마진</a>
+      <a href="./salary.html">연봉 실수령</a>
+      <a href="./severance.html">퇴직금</a>
+      <a href="./unemployment.html">실업급여</a>
+      <a href="./loan-dsr.html">DSR·취득세</a>
+      <a href="./rent-vs-jeonse.html">전세vs월세</a>
+      <a href="./supplement-check.html">영양제 가성비</a>
+      <a href="./saju-2027.html" aria-current="page">2027 만세력</a>
+  </div>
+</nav>
+
+<header>
+  <p class="eyebrow">양력 기준 · 정미년 세운 · 무료</p>
+  <h1>2027 무료 만세력<br>일간·오행 맛보기</h1>
+  <p class="lead">생년월일·출생시각만 넣으면 사주 4주와 오행 분포, 2027년 정미년의 재물·건강 포인트를 계산합니다. 대운·용신까지는 다루지 않는 맛보기입니다.</p>
+  <div class="badges">
+    <span class="badge live">계산은 내 브라우저에서만</span>
+    <span class="badge">회원가입 없음</span>
+    <span class="badge">정확도 한계 안내</span>
+  </div>
+</header>
+
+<div class="notice warn">
+  <b>정확도 안내:</b> 이 도구는 양력 생년월일·출생시각으로 사주 4주와 오행 분포를 계산하는 <b>맛보기</b>입니다. 일주는 60갑자 순환으로 정확히 계산하지만, 연·월 경계가 되는 절입 시각은 저정밀 태양황경 계산을 써서 정밀 만세력과 수십 분 차이가 날 수 있습니다. 절입일(매년 2/4, 3/6, 4/5 전후) 출생자는 결과가 달라질 수 있고, 음력 생일·진태양시 보정은 반영하지 않았습니다. 재미와 참고용으로만 봐 주세요.
+</div>
+
+<div class="card">
+  <p class="step">STEP 1</p>
+  <h2>생년월일시 입력</h2>
+  <div class="row2">
+    <div class="field">
+      <label for="sBirth">생년월일 (양력)</label>
+      <div class="inputwrap"><input id="sBirth" type="date" value="1990-05-15" min="1930-01-01" max="2026-12-31"></div>
+    </div>
+    <div class="field">
+      <label for="sTime">출생시각</label>
+      <span class="hint">모르면 체크하고 넘어가세요</span>
+      <div class="inputwrap"><input id="sTime" type="time" value="07:30"></div>
+    </div>
+  </div>
+  <label class="check" style="margin-bottom:0">
+    <input type="checkbox" id="sNoTime" onchange="renderSaju()">
+    <span>출생시각을 모릅니다 (시주 제외, 3주로 계산)
+      <small>시주가 없으면 오행 분포가 6글자 기준으로 계산됩니다.</small>
+    </span>
+  </label>
+</div>
+
+<div id="jOut"></div>
+
+<div class="faq" style="margin-top:24px">
+  <h2>계산 방식</h2>
+  <ol style="font-size:14px;color:var(--ink-2);padding-left:20px;line-height:1.75">
+    <li><b>일주(日柱)</b> = 율리우스일(JDN)로 60갑자를 순환 계산. 2026-12-01 己酉日, 1990-05-15 庚辰日 대조로 검증했습니다.</li>
+    <li><b>연주(年柱)</b> = 입춘(태양황경 315°) 전이면 전년도 간지. 2027년 입춘부터 丁未년입니다.</li>
+    <li><b>월주(月柱)</b> = 12개 절입 시각으로 월지를 정하고, 연간에 따라 월간을 배정합니다(甲己년 丙寅월 시작).</li>
+    <li><b>시주(時柱)</b> = 30분 단위로 자시를 나누고, 일간에 따라 시간을 배정합니다(甲己일 甲子시 시작).</li>
+    <li><b>오행</b> = 8글자(천간 4 + 지지 4)의 오행을 세어 분포를 냅니다.</li>
+    <li><b>2027 세운</b> = 丁未년 천간 丁이 내 일간과 어떤 십성 관계인지로 재물·건강 포인트를 정리합니다.</li>
+  </ol>
+</div>
+
+<div class="cta">
+  <span class="tag">맛보기로 부족하다면</span>
+  <h2>심층 사주 리포트 · 1:1 상담</h2>
+  <p>이 페이지는 4주와 오행 분포까지만 보여 줍니다. 대운·세운 흐름, 직업·재물·관계 분석, 2027년 월별 흐름까지 정리한 리포트가 필요하면 크몽에서 요청하세요.</p>
+  <a class="buy" href="https://kmong.com/gig/869317" target="_blank" rel="noopener">크몽에서 심층 리포트 요청하기 →</a>
+  <a class="alt" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">돈·운 관련 글 더 보기 (AI Rich Lab 블로그)</a>
+  <p class="fine">※ 사주·명리는 전통 해석이며 미래를 보장하지 않습니다. 투자·의료·법률 결정의 근거로 삼지 마세요.</p>
+</div>
+
+<div class="faq" id="faq">
+  <h2>자주 묻는 질문</h2>
+  <details>
+    <summary>일주(태어난 날 간지)는 어떻게 계산하나요?</summary>
+    <p>날짜를 율리우스일(JDN)로 바꾼 뒤 60갑자 순환에 대입합니다. 60갑자는 60일마다 정확히 반복되기 때문에 하루만 어긋나도 결과가 달라집니다. 이 도구는 2026년 12월 1일이 기유(己酉)일, 1990년 5월 15일이 경진(庚辰)일이라는 공개 만세력과 대조해 계산식을 검증했습니다.</p>
+  </details>
+  <details>
+    <summary>연주가 왜 1월 1일에 바뀌지 않나요?</summary>
+    <p>사주에서는 입춘(매년 2월 4일 전후)에 해가 바뀝니다. 그래서 2027년 1월에 태어난 사람은 아직 병오(丙午)년이고, 2027년 2월 4일 입춘 이후 출생부터 정미(丁未)년이 됩니다. 이 도구는 태양 황경이 315도가 되는 입춘 시각을 계산해 경계를 잡습니다.</p>
+  </details>
+  <details>
+    <summary>출생시각을 모르면 어떻게 하나요?</summary>
+    <p>'출생시각을 모릅니다'를 체크하면 시주를 빼고 3주(6글자)로 계산합니다. 오행 분포도 6글자 기준이 되어 실제와 달라질 수 있습니다. 시각을 대략이라도 아는 경우(오전·오후)에 가까운 값을 넣는 편이 낫습니다.</p>
+  </details>
+  <details>
+    <summary>이 결과를 믿어도 되나요?</summary>
+    <p>일주·연주·월주 같은 계산 부분은 검증된 규칙을 따르지만, 절입 경계일 출생자는 수십 분 오차로 월주가 달라질 수 있습니다. 재물·건강 문구는 전통 해석을 일반화한 참고 문구이며 개인의 실제 삶을 예측하지 않습니다. 중요한 결정은 다른 근거와 함께 판단하세요.</p>
+  </details>
+</div>
+
+<div class="faq" style="margin-top:24px">
+  <h2>계산에 쓴 기준값</h2>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>항목</th><th>적용값</th></tr></thead>
+    <tbody>
+      <tr><td>일주 계산</td><td>율리우스일(JDN) → 60갑자 순환 (2026-12-01 己酉, 1990-05-15 庚辰 대조)</td></tr>
+      <tr><td>연주 경계</td><td>입춘 = 태양 황경 315° (매년 2월 4일 전후)</td></tr>
+      <tr><td>월주 경계</td><td>입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설·소한 (황경 15° 간격)</td></tr>
+      <tr><td>월간 배정</td><td>甲己년 丙寅월, 乙庚년 戊寅월, 丙辛년 庚寅월, 丁壬년 壬寅월, 戊癸년 甲寅월</td></tr>
+      <tr><td>시주 배정</td><td>자시 23:30~01:30, 2시간 간격 / 甲己일 甲子시 시작</td></tr>
+      <tr><td>오행</td><td>천간·지지 8글자의 목·화·토·금·수 개수</td></tr>
+      <tr><td>십성</td><td>일간과 상대 천간의 오행 생극·음양 관계 (비견·겁재·식신·상관·편재·정재·편관·정관·편인·정인)</td></tr>
+      <tr><td>2027 세운</td><td>丁未년 — 천간 丁(음화), 지지 未(음토)</td></tr>
+      <tr><td>계산 정밀도</td><td>절입 시각 저정밀 태양황경(±수십 분), 음력·서머타임 미반영</td></tr>
+    </tbody>
+  </table></div>
+  <p class="disclaimer">기준일 2026년 12월 1일. 일주는 공개 만세력(2026-12-01 기유일, 1990-05-15 경진일)과 대조 검증했고, 절입은 Meeus 저정밀 태양 겉보기 황경식을 이분탐색해 구했습니다. 정밀 만세력은 진태양시·균시차 보정과 정밀 천문력(DE)을 쓰므로 경계일에는 결과가 다를 수 있습니다.</p>
+</div>
+
+
+<div class="faq" style="margin-top:28px">
+  <h2>다른 계산기도 써 보세요</h2>
+  <p class="sub" style="margin:0 0 4px">같은 기준으로 만든 무료 계산기 10종입니다. 회원가입 없이 브라우저에서만 계산합니다.</p>
+<div class="toolgrid">
+    <a href="./index.html">월세 세액공제·N잡 3.3% 건보료<small>월세 환급액과 부업 건강보험료</small></a>
+    <a href="./dividend-tax.html">배당 실수령·해외주식 양도세<small>금융소득종합과세·양도세 22%</small></a>
+    <a href="./seller-margin.html">스마트스토어·쿠팡 셀러 마진·부가세<small>수수료 떼고 남는 돈</small></a>
+    <a href="./salary.html">2027 연봉 실수령액·4대보험<small>세전 연봉 → 통장에 찍히는 월급</small></a>
+    <a href="./severance.html">퇴직금·퇴직소득세 실수령<small>평균임금·환산급여·연분연승</small></a>
+    <a href="./unemployment.html">실업급여 수급액·기간<small>소정급여일수 120~270일</small></a>
+    <a href="./loan-dsr.html">주담대 DSR·월 상환액·취득세<small>스트레스 DSR·1~3% 취득세</small></a>
+    <a href="./rent-vs-jeonse.html">전세 vs 월세 손익분기<small>전세대출 이자 vs 월세−세액공제</small></a>
+    <a href="./supplement-check.html">영양제 1일 비용·함량 가성비<small>1,000mg당 단가 비교</small></a>
+    <a href="./saju-2027.html" aria-current="page">2027 무료 만세력·일간 오행<small>사주 4주와 정미년 세운 맛보기</small></a>
+</div>
+</div>
+
+<footer>
+  <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
+  <p class="disclaimer">이 도구는 전통 명리 계산 방식을 순수 JavaScript로 구현한 참고용 도구입니다. 일주는 60갑자 순환으로 계산하지만 연·월주 경계가 되는 절입 시각은 저정밀 태양황경 계산(±수십 분)이라 정밀 만세력과 차이가 날 수 있고, 음력 생일·진태양시·서머타임은 반영하지 않았습니다. 사주 해석은 전통적 관점이며 미래를 보장하지 않습니다. 투자·의료·법률 판단의 근거로 사용할 수 없고 운세·투자 자문이 아닙니다. 계산 결과에 대한 법적 책임을 지지 않습니다.</p>
+  <p class="disclaimer">입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다(개인정보 미저장). 광고·제휴 링크가 포함된 경우 해당 표시를 페이지에 명시했습니다.</p>
+  <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>
+</footer>
+</div>
+
+<script>
+/* ===CALC-CORE-START=== */
+/* 2027 만세력 맛보기 코어 — 순수 JS 만세력 (저정밀 태양황경 기반 절기)
+   기준: 일주는 60갑자 순환(2026-12-01 己酉, 1990-05-15 庚辰 대조 확인),
+   연·월주는 태양 황경(입춘 315° 등) 절입 시각으로 경계를 잡는다.
+   정밀 만세력 대비 절입 경계 ±수십 분 오차가 있을 수 있다. */
+var SAJU = {
+  stems: ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'],
+  stemsKo: ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'],
+  branches: ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'],
+  branchesKo: ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'],
+  stemElem: ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'],
+  branchElem: ['수', '토', '목', '목', '토', '화', '화', '토', '금', '금', '토', '수'],
+  stemYinYang: [1, -1, 1, -1, 1, -1, 1, -1, 1, -1], /* 1 양, -1 음 */
+  /* 월 경계 절기: 태양황경(도) — 인월 시작은 입춘 315° */
+  monthTerms: [
+    { deg: 315, branch: 2 }, { deg: 345, branch: 3 }, { deg: 15, branch: 4 },
+    { deg: 45, branch: 5 }, { deg: 75, branch: 6 }, { deg: 105, branch: 7 },
+    { deg: 135, branch: 8 }, { deg: 165, branch: 9 }, { deg: 195, branch: 10 },
+    { deg: 225, branch: 11 }, { deg: 255, branch: 0 }, { deg: 285, branch: 1 }
+  ],
+  dayAnchorJdn: 2461376,   /* 2026-12-01 (JDN) */
+  dayAnchorIndex: 45,      /* 己酉 = 45 */
+  dayCycleShift: 49,
+  terms: {  // 2027년 주요 절입(참고 표시용, 만세력 계산값)
+    '2026-11-07': '입동', '2026-12-07': '대설'
+  }
+};
+
+function sajuJdn(y, m, d) {
+  var a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3;
+  return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) -
+    Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+}
+function sajuIndex60(jdn) { return ((jdn + SAJU.dayCycleShift) % 60 + 60) % 60; }
+
+/* 태양 겉보기 황경(도) — Meeus 저정밀 */
+function sajuSunLongitude(jd) {
+  var T = (jd - 2451545.0) / 36525;
+  var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+  var Mr = M * Math.PI / 180;
+  var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
+    + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
+    + 0.000289 * Math.sin(3 * Mr);
+  var omega = 125.04 - 1934.136 * T;
+  var lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180);
+  return ((lambda % 360) + 360) % 360;
+}
+
+/* JD(UT) → 한국시각 Date */
+function sajuJdToDate(jd) {
+  var ms = (jd + 0.5 - 2440587.5) * 86400000;
+  return new Date(Math.round(ms) + 9 * 3600000); /* KST */
+}
+
+var _sajuTermCache = {};
+/* 특정 연도에서 태양황경이 deg가 되는 시각(JD) 근사 — 이분탐색 */
+function sajuTermJd(year, deg) {
+  var key = year + ':' + deg;
+  if (_sajuTermCache[key] !== undefined) return _sajuTermCache[key];
+  var start = 2451545.0 + (year - 2000) * 365.2422 - 40;
+  var lo = start, hi = start + 400;
+  function diff(jd) {
+    var d = sajuSunLongitude(jd) - deg;
+    while (d > 180) d -= 360;
+    while (d < -180) d += 360;
+    return d;
+  }
+  /* diff가 음→양으로 바뀌는 지점 탐색 */
+  var step = 1;
+  for (var jd = lo; jd < hi; jd += step) {
+    if (diff(jd) <= 0 && diff(jd + step) > 0) {
+      var a = jd, b = jd + step;
+      for (var i = 0; i < 40; i++) {
+        var mid = (a + b) / 2;
+        if (diff(mid) <= 0) a = mid; else b = mid;
+      }
+      _sajuTermCache[key] = (a + b) / 2;
+      return _sajuTermCache[key];
+    }
+  }
+  _sajuTermCache[key] = null;
+  return null;
+}
+
+/* 연주: 입춘(315°) 이전이면 전년도 간지 */
+function sajuYearPillar(y, m, d, hh, mm) {
+  var jd = sajuJdn(y, m, d) - 0.5 + ((hh || 12) + (mm || 0) / 60) / 24;
+  var ipchun = sajuTermJd(y, 315);
+  var solarYear = (ipchun !== null && jd < ipchun) ? y - 1 : y;
+  var idx = ((solarYear - 4) % 60 + 60) % 60;
+  return { year: solarYear, index: idx, stem: idx % 10, branch: idx % 12 };
+}
+
+/* 일주 */
+function sajuDayPillar(y, m, d) {
+  var idx = sajuIndex60(sajuJdn(y, m, d));
+  return { index: idx, stem: idx % 10, branch: idx % 12 };
+}
+
+/* 월주: 절입 시각으로 월지 결정 → 연간으로 월간 결정 */
+function sajuMonthPillar(y, m, d, hh, mm, yearStem) {
+  var jd = sajuJdn(y, m, d) - 0.5 + ((hh || 12) + (mm || 0) / 60) / 24;
+  /* 올해와 작년의 12개 절입을 모아 가장 최근 절입을 찾는다 */
+  var prev = -1, prevBranch = 2;
+  for (var yy = y - 1; yy <= y + 1; yy++) {
+    for (var i = 0; i < SAJU.monthTerms.length; i++) {
+      var t = SAJU.monthTerms[i];
+      var tjd = sajuTermJd(yy, t.deg);
+      if (tjd !== null && tjd <= jd && tjd > prev) { prev = tjd; prevBranch = t.branch; }
+    }
+  }
+  /* 인월(2)을 0번째로 하는 순번 */
+  var order = ((prevBranch - 2) % 12 + 12) % 12;
+  var stem = ((yearStem % 5) * 2 + 2 + order) % 10;
+  return { branch: prevBranch, stem: stem, index: ((stem % 10) + 10) % 10 };
+}
+
+/* 시주 */
+function sajuHourPillar(hh, mm, dayStem) {
+  var h = ((hh || 0) + (mm || 0) / 60 + 0.5) % 24;
+  var branch = Math.floor(h / 2) % 12;
+  var stem = ((dayStem % 5) * 2 + branch) % 10;
+  return { branch: branch, stem: stem };
+}
+
+/* 십성 */
+var SAJU_SIPSUNG = {
+  same: ['비견', '겁재'],
+  out: ['식신', '상관'],
+  wealth: ['편재', '정재'],
+  officer: ['편관', '정관'],
+  resource: ['편인', '정인']
+};
+function sajuRelation(myStem, otherStem) {
+  var e1 = SAJU.stemElem[myStem], e2 = SAJU.stemElem[otherStem];
+  var same = SAJU.stemYinYang[myStem] === SAJU.stemYinYang[otherStem] ? 0 : 1;
+  var order = ['목', '화', '토', '금', '수'];
+  var i1 = order.indexOf(e1), i2 = order.indexOf(e2);
+  var rel = ((i2 - i1) % 5 + 5) % 5;
+  if (rel === 0) return SAJU_SIPSUNG.same[same];
+  if (rel === 1) return SAJU_SIPSUNG.out[same];
+  if (rel === 2) return SAJU_SIPSUNG.wealth[same];
+  if (rel === 3) return SAJU_SIPSUNG.officer[same];
+  return SAJU_SIPSUNG.resource[same];
+}
+
+/* 오행 분포 */
+function sajuElements(pillars) {
+  var count = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 };
+  for (var i = 0; i < pillars.length; i++) {
+    if (!pillars[i]) continue;
+    count[SAJU.stemElem[pillars[i].stem]] += 1;
+    count[SAJU.branchElem[pillars[i].branch]] += 1;
+  }
+  return count;
+}
+
+/* 전체 분석 */
+function sajuAnalyze(opt) {
+  var y = opt.y, m = opt.m, d = opt.d, hh = opt.hh, mm = opt.mm;
+  var yp = sajuYearPillar(y, m, d, hh, mm);
+  var mp = sajuMonthPillar(y, m, d, hh, mm, yp.stem);
+  var dp = sajuDayPillar(y, m, d);
+  var hp = (opt.knownTime === false) ? null : sajuHourPillar(hh, mm, dp.stem);
+  var pillars = [yp, mp, dp, hp];
+  var elems = sajuElements(pillars);
+  var dayStem = dp.stem;
+
+  /* 2027 정미년 세운 */
+  var seunStem = 3, seunBranch = 7; /* 丁未 */
+  var seunRel = sajuRelation(dayStem, seunStem);
+  var seunBranchRel = sajuRelation(dayStem, 5); /* 未의 본기 己토 */
+
+  var sorted = Object.keys(elems).sort(function (a, b) { return elems[b] - elems[a]; });
+  return {
+    year: yp, month: mp, day: dp, hour: hp,
+    dayStem: dayStem,
+    dayElem: SAJU.stemElem[dayStem],
+    elements: elems,
+    strongest: sorted[0],
+    weakest: sorted[sorted.length - 1],
+    seun: { stem: seunStem, branch: seunBranch, relation: seunRel, branchRelation: seunBranchRel },
+    zodiac: SAJU.branchesKo[yp.branch]
+  };
+}
+
+/* 2027 세운 키워드 */
+function sajuSeunText(rel, branchRel) {
+  var map = {
+    '비견': { money: '내 이름으로 시작하는 일이 돈이 되는 해. 동업·공동투자는 수익 배분을 문서로 남기세요.', health: '체력은 좋지만 무리한 운동·야근으로 근육·관절에 무리가 갈 수 있습니다.' },
+    '겁재': { money: '들어오는 만큼 새는 해. 지인 보증·공동명의·충동 투자를 특히 조심하세요.', health: '스트레스성 소화 불량과 수면 부족이 찾아오기 쉽습니다.' },
+    '식신': { money: '꾸준히 만든 콘텐츠·기술이 수익으로 바뀌는 해. 부업·강의·글쓰기에 유리합니다.', health: '식욕이 늘어 체중 관리가 과제. 규칙적인 식사 시간을 지키세요.' },
+    '상관': { money: '아이디어와 말이 돈이 되지만 구설도 함께 옵니다. 계약서·발언을 한 번 더 확인하세요.', health: '목·기관지와 잠을 해치는 야간 작업을 줄이는 게 좋습니다.' },
+    '편재': { money: '횡재·부수입의 기회가 보이는 해. 다만 한 곳에 몰빵하지 말고 분산하세요.', health: '바쁠수록 물 마시기와 허리 스트레칭을 챙기세요.' },
+    '정재': { money: '월급·고정 수익이 단단해지는 해. 적립식 투자와 저축 자동화에 가장 좋습니다.', health: '안정적이지만 움직임이 줄어듭니다. 하루 30분 걷기를 권합니다.' },
+    '편관': { money: '압박과 경쟁 속에서 성과가 나는 해. 대출·세금 일정을 미리 정리하세요.', health: '긴장성 두통·혈압·목 어깨를 살피세요. 휴식도 일정으로 잡으세요.' },
+    '정관': { money: '조직·자격·계약에서 이득이 생기는 해. 승진·시험·공모전에 유리합니다.', health: '규칙적인 생활이 약이 됩니다. 검진을 미루지 마세요.' },
+    '편인': { money: '공부·자격증이 돈으로 이어지는 해. 정보는 사되 즉흥 결제는 줄이세요.', health: '생각이 많아 잠이 얕아지기 쉽습니다. 자기 전 화면을 줄이세요.' },
+    '정인': { money: '도움과 후원이 들어오는 해. 배움에 쓴 돈이 오래 남는 자산이 됩니다.', health: '전반적으로 안정적이나 소화기 관리가 필요합니다.' }
+  };
+  return map[rel] || { money: '한 해의 흐름을 차분히 관찰하며 기록해 보세요.', health: '규칙적인 수면과 식사가 가장 좋은 대비입니다.' };
+}
+
+function sajuElemAdvice(strongest, weakest) {
+  var map = {
+    목: '시작·성장의 기운. 새 프로젝트를 여는 데 유리하지만 벌려 놓은 일을 끝내는 힘도 함께 필요합니다.',
+    화: '표현·열정의 기운. 사람을 움직이는 힘이 있지만 과열되면 지출과 말이 앞섭니다.',
+    토: '중심·저장의 기운. 부동산·저축처럼 쌓는 일에 강하지만 변화에 둔해질 수 있습니다.',
+    금: '결단·정리의 기운. 계약·정산에 유리하지만 지나치면 사람을 서늘하게 합니다.',
+    수: '지혜·유연의 기운. 정보·네트워크에 강하지만 방향을 잡지 못하면 흩어집니다.'
+  };
+  return { strongest: map[strongest] || '', weakest: map[weakest] || '' };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { SAJU: SAJU, sajuJdn: sajuJdn, sajuIndex60: sajuIndex60,
+    sajuSunLongitude: sajuSunLongitude, sajuTermJd: sajuTermJd, sajuJdToDate: sajuJdToDate,
+    sajuYearPillar: sajuYearPillar, sajuMonthPillar: sajuMonthPillar,
+    sajuDayPillar: sajuDayPillar, sajuHourPillar: sajuHourPillar,
+    sajuRelation: sajuRelation, sajuElements: sajuElements, sajuAnalyze: sajuAnalyze,
+    sajuSeunText: sajuSeunText, sajuElemAdvice: sajuElemAdvice };
+}
+/* ===CALC-CORE-END=== */
+/* ---- page UI ---- */
+/* 2027 만세력 페이지 UI */
+function renderSaju() {
+  var v = document.getElementById('sBirth').value;
+  var out = document.getElementById('jOut');
+  if (!v) {
+    out.innerHTML = '<div class="notice warn">생년월일을 입력해 주세요.</div>';
+    return;
+  }
+  var p = v.split('-');
+  var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  var noTime = document.getElementById('sNoTime').checked;
+  var t = document.getElementById('sTime').value || '12:00';
+  var tp = t.split(':');
+  var r = sajuAnalyze({ y: y, m: m, d: d, hh: Number(tp[0]), mm: Number(tp[1]), knownTime: !noTime });
+
+  var stem = function (i) { return SAJU.stems[i] + '<br><span style="font-size:13px;font-weight:600">' + SAJU.stemsKo[i] + '</span>'; };
+  var branch = function (i) { return SAJU.branches[i] + '<br><span style="font-size:13px;font-weight:600">' + SAJU.branchesKo[i] + '</span>'; };
+  var eClass = function (el) {
+    return el === '목' ? 'elem-wood' : el === '화' ? 'elem-fire' : el === '토' ? 'elem-earth' : el === '금' ? 'elem-metal' : 'elem-water';
+  };
+
+  var html = '<div class="saju-pillar">' +
+    pillarBox('연주', r.year, stem, branch) +
+    pillarBox('월주', r.month, stem, branch) +
+    pillarBox('일주 (나)', r.day, stem, branch) +
+    (r.hour ? pillarBox('시주', r.hour, stem, branch) : '<div><p class="pl">시주</p><p class="ph">—</p><p class="pe">모름</p></div>') +
+    '</div>';
+
+  html += '<div class="result" style="margin-top:14px">' +
+    '<p class="rlabel">일간(나의 중심)</p>' +
+    '<p class="rnum">' + SAJU.stems[r.dayStem] + ' <small>' + SAJU.stemsKo[r.dayStem] + ' · ' + r.dayElem + '</small></p>' +
+    '<p class="rsub">' + SAJU.branchesKo[r.year.branch] + '띠 · 태어난 해 간지 ' + SAJU.stems[r.year.stem] + SAJU.branches[r.year.branch] + '년' +
+    (r.year.year !== y ? ' (입춘 전 출생으로 ' + r.year.year + '년 간지 적용)' : '') + '</p>' +
+    '</div>';
+
+  var total = 0;
+  for (var k in r.elements) total += r.elements[k];
+  html += '<div class="card"><h2>오행 분포</h2><p class="sub">' + (r.hour ? '8글자' : '6글자') + ' 가운데 어떤 기운이 많은지 봅니다.</p>';
+  ['목', '화', '토', '금', '수'].forEach(function (el) {
+    var c = r.elements[el];
+    var pct = total > 0 ? Math.round(c / total * 100) : 0;
+    html += '<div class="kv"><span class="' + eClass(el) + '"><b>' + el + '</b></span><b>' + c + '개 · ' + pct + '%</b></div>' +
+      '<div class="bar"><span style="width:' + pct + '%"></span></div>';
+  });
+  var adv = sajuElemAdvice(r.strongest, r.weakest);
+  html += '<p class="lede-note" style="margin-top:12px"><b>가장 강한 기운(' + r.strongest + '):</b> ' + adv.strongest + '</p>' +
+    '<p class="lede-note"><b>가장 약한 기운(' + r.weakest + '):</b> ' + adv.weakest + '</p></div>';
+
+  var seun = sajuSeunText(r.seun.relation, r.seun.branchRelation);
+  html += '<div class="card"><h2>2027 정미(丁未)년 세운</h2>' +
+    '<p class="sub">2027년 천간 丁(음화)이 내 일간 ' + SAJU.stems[r.dayStem] + '(' + r.dayElem + ')과 맺는 관계는 <b>' + r.seun.relation + '</b>입니다.</p>' +
+    '<div class="metrics">' +
+    '<div class="metric"><p class="mk">2027 세운 천간</p><p class="mv">丁 ' + r.seun.relation + '</p><p class="ms">음화 · 계획과 표현의 기운</p></div>' +
+    '<div class="metric"><p class="mk">2027 세운 지지</p><p class="mv">未 ' + r.seun.branchRelation + '</p><p class="ms">음토 · 저장과 마무리의 기운</p></div>' +
+    '</div>' +
+    '<div class="notice info" style="margin-top:12px"><b>재물:</b> ' + seun.money + '</div>' +
+    '<div class="notice info" style="margin:0"><b>건강:</b> ' + seun.health + '</div></div>';
+
+  html += '<div class="card"><h2>이 결과를 저장해 두세요</h2>' +
+    '<div class="actions"><button class="btn" onclick="copySaju()">결과 복사</button>' +
+    '<button class="btn" onclick="location.href=\'salary.html\'">2027 연봉 실수령 계산 →</button></div>' +
+    '<p class="lede-note">입력한 생년월일은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 저장되지 않습니다.</p></div>';
+
+  out.innerHTML = html;
+}
+
+function pillarBox(label, p, stemFn, branchFn) {
+  return '<div><p class="pl">' + label + '</p><p class="ph">' + SAJU.stems[p.stem] + SAJU.branches[p.branch] + '</p>' +
+    '<p class="pe">' + SAJU.stemsKo[p.stem] + SAJU.branchesKo[p.branch] + '</p></div>';
+}
+
+function copySaju() {
+  var v = document.getElementById('sBirth').value;
+  var p = v.split('-');
+  var noTime = document.getElementById('sNoTime').checked;
+  var t = (document.getElementById('sTime').value || '12:00').split(':');
+  var r = sajuAnalyze({ y: +p[0], m: +p[1], d: +p[2], hh: +t[0], mm: +t[1], knownTime: !noTime });
+  var txt = '[사주 4주]\n연주 ' + SAJU.stems[r.year.stem] + SAJU.branches[r.year.branch] +
+    ' / 월주 ' + SAJU.stems[r.month.stem] + SAJU.branches[r.month.branch] +
+    ' / 일주 ' + SAJU.stems[r.day.stem] + SAJU.branches[r.day.branch] +
+    (r.hour ? ' / 시주 ' + SAJU.stems[r.hour.stem] + SAJU.branches[r.hour.branch] : '') +
+    '\n일간 ' + SAJU.stemsKo[r.dayStem] + '(' + r.dayElem + ') · 2027 세운 ' + r.seun.relation +
+    '\n출처: ' + location.href;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  alert('결과를 복사했습니다.');
+}
+
+document.getElementById('sBirth').addEventListener('change', renderSaju);
+document.getElementById('sTime').addEventListener('change', renderSaju);
+renderSaju();
+
+</script>
+</body>
+</html>

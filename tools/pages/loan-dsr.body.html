@@ -1,0 +1,140 @@
+<div class="notice info">
+  <b>2026년 하반기 스트레스 DSR 기준</b>입니다. 수도권·규제지역 주담대는 스트레스 금리 3.0%(적용비율 100%), 지방·비규제지역은 1.5% × 50% = 0.75%(2026년 12월 31일까지 유예), 신용대출은 1.5%(잔액 1억원 초과 시)를 더해 DSR을 계산합니다.
+</div>
+
+<div class="card">
+  <p class="step">STEP 1</p>
+  <h2>소득과 대출 조건</h2>
+  <div class="row2">
+    <div class="field">
+      <label for="lIncome">연소득 (세전)</label>
+      <span class="hint">DSR은 부부 합산 또는 차주 본인 소득 기준</span>
+      <div class="inputwrap"><input id="lIncome" type="text" inputmode="numeric" value="6,000"><span class="unit">만원</span></div>
+      <div class="chips">
+        <button class="chip" onclick="setL('lIncome',4000)">4,000만</button>
+        <button class="chip" onclick="setL('lIncome',6000)">6,000만</button>
+        <button class="chip" onclick="setL('lIncome',8000)">8,000만</button>
+        <button class="chip" onclick="setL('lIncome',12000)">1.2억</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="lExisting">기존 대출 연 원리금</label>
+      <span class="hint">신용대출·자동차할부 등 없으면 0</span>
+      <div class="inputwrap"><input id="lExisting" type="text" inputmode="numeric" value="0"><span class="unit">만원</span></div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label for="lPrice">주택 취득가액</label>
+      <div class="inputwrap"><input id="lPrice" type="text" inputmode="numeric" value="50,000"><span class="unit">만원</span></div>
+    </div>
+    <div class="field">
+      <label for="lPrincipal">대출금액</label>
+      <div class="inputwrap"><input id="lPrincipal" type="text" inputmode="numeric" value="25,000"><span class="unit">만원</span></div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="field">
+      <label for="lRate">금리 (연)</label>
+      <div class="inputwrap"><input id="lRate" type="number" step="0.01" min="0" max="20" value="4.10"><span class="unit">%</span></div>
+    </div>
+    <div class="field">
+      <label for="lYears">기간</label>
+      <div class="inputwrap">
+        <select id="lYears">
+          <option value="10">10년</option>
+          <option value="15">15년</option>
+          <option value="20">20년</option>
+          <option value="30" selected>30년</option>
+          <option value="40">40년</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="lMethod">상환방식</label>
+      <div class="inputwrap">
+        <select id="lMethod">
+          <option value="equal" selected>원리금균등</option>
+          <option value="principal">원금균등</option>
+          <option value="interest">만기일시</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="label">지역</span>
+    <div class="seg" id="lRegion">
+      <button type="button" data-v="metro" aria-pressed="true" onclick="pickL('lRegion','metro')">수도권·규제지역</button>
+      <button type="button" data-v="local" aria-pressed="false" onclick="pickL('lRegion','local')">지방·비규제지역</button>
+    </div>
+  </div>
+  <div class="field">
+    <span class="label">금융권</span>
+    <div class="seg" id="lSector">
+      <button type="button" data-v="bank" aria-pressed="true" onclick="pickL('lSector','bank')">은행 (DSR 40%)</button>
+      <button type="button" data-v="nonbank" aria-pressed="false" onclick="pickL('lSector','nonbank')">2금융권 (DSR 50%)</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <p class="step">STEP 2</p>
+  <h2>취득세 조건</h2>
+  <div class="row2">
+    <div class="field">
+      <label for="lHouses">취득 후 보유 주택 수</label>
+      <div class="inputwrap">
+        <select id="lHouses">
+          <option value="1" selected>1주택 (본인 1채)</option>
+          <option value="2">2주택</option>
+          <option value="3">3주택</option>
+          <option value="4">4주택 이상·법인</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="lReg">조정대상지역</label>
+      <div class="inputwrap">
+        <select id="lReg">
+          <option value="no" selected>아니오</option>
+          <option value="yes">예</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <label class="check"><input type="checkbox" id="lOver85"><span>전용면적 85㎡ 초과 <small>초과하면 농어촌특별세 0.2%가 붙습니다(1~3% 세율 구간)</small></span></label>
+  <label class="check" style="margin-bottom:0"><input type="checkbox" id="lFirst"><span>생애최초 취득 (12억원 이하) <small>취득세에서 200만원(85㎡ 이하 소형주택은 300만원) 감면, 2028-12-31까지</small></span></label>
+</div>
+
+<div id="lOut"></div>
+
+<div class="faq" style="margin-top:24px">
+  <h2>계산 공식</h2>
+  <ol style="font-size:14px;color:var(--ink-2);padding-left:20px;line-height:1.75">
+    <li><b>원리금균등 월 상환액</b> = P × r ÷ (1 − (1+r)<sup>−n</sup>) &nbsp;(r = 연금리÷12, n = 개월)</li>
+    <li><b>원금균등 첫 달</b> = P ÷ n + P × 연금리 ÷ 12 &nbsp;/&nbsp; <b>만기일시</b> = P × 연금리 ÷ 12</li>
+    <li><b>DSR</b> = (모든 대출의 연간 원리금상환액) ÷ 연소득 — 은행 40%, 2금융권 50%가 한도</li>
+    <li><b>스트레스 DSR</b> = 실제 금리에 스트레스 가산금리를 더해 같은 방식으로 계산한 DSR</li>
+    <li><b>취득세율</b> = 6억원 이하 1%, 6억~9억원 (가액×2/3억−3)%, 9억원 초과 3% · 조정대상지역 2주택·비조정 3주택 8% · 조정 3주택 이상·비조정 4주택 이상·법인 12%</li>
+    <li><b>지방교육세</b> = 취득세율의 1/10 (중과는 0.4%p) &nbsp;/&nbsp; <b>농어촌특별세</b> = 85㎡ 초과 시 0.2% (중과 0.6~1.0%)</li>
+  </ol>
+  <p class="lede-note">총 필요자금 = 취득가액 + 취득세 등 + 기타 부대비용 − 대출금액. 중개보수·등기비용·이사비는 포함하지 않았습니다.</p>
+</div>
+
+<div class="cta">
+  <span class="tag">내 집 마련 첫 계산</span>
+  <h2>2027 세액공제 환급 시뮬레이터<br>&amp; 4대 통장 자동 쪼개기</h2>
+  <p>대출 원리금이 늘어난 뒤에도 통장이 마이너스가 되지 않게, 월급을 생활비·대출·투자·비상금 4개 통장으로 자동 배분하는 구글 시트 템플릿입니다.</p>
+  <a class="buy" href="https://heebumk.gumroad.com/l/tax-credit-4account-split-2027" target="_blank" rel="noopener">$14 · 구글 시트 + 엑셀로 받기 →</a>
+  <a class="alt" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">대출·내집마련 글 더 보기 (AI Rich Lab 블로그)</a>
+  <p class="fine">※ 본 계산기는 참고용이며 금융·세무 자문이 아닙니다. 실제 한도는 은행 심사(LTV·DTI·신용점수)와 금융당국 행정지도 변경에 따라 달라집니다.</p>
+</div>
+
+{{FAQ}}
+
+<div class="faq" style="margin-top:24px">
+{{STANDARDS}}
+</div>

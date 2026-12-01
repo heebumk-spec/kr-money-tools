@@ -1,0 +1,54 @@
+<div class="notice warn">
+  <b>정확도 안내:</b> 이 도구는 양력 생년월일·출생시각으로 사주 4주와 오행 분포를 계산하는 <b>맛보기</b>입니다. 일주는 60갑자 순환으로 정확히 계산하지만, 연·월 경계가 되는 절입 시각은 저정밀 태양황경 계산을 써서 정밀 만세력과 수십 분 차이가 날 수 있습니다. 절입일(매년 2/4, 3/6, 4/5 전후) 출생자는 결과가 달라질 수 있고, 음력 생일·진태양시 보정은 반영하지 않았습니다. 재미와 참고용으로만 봐 주세요.
+</div>
+
+<div class="card">
+  <p class="step">STEP 1</p>
+  <h2>생년월일시 입력</h2>
+  <div class="row2">
+    <div class="field">
+      <label for="sBirth">생년월일 (양력)</label>
+      <div class="inputwrap"><input id="sBirth" type="date" value="1990-05-15" min="1930-01-01" max="2026-12-31"></div>
+    </div>
+    <div class="field">
+      <label for="sTime">출생시각</label>
+      <span class="hint">모르면 체크하고 넘어가세요</span>
+      <div class="inputwrap"><input id="sTime" type="time" value="07:30"></div>
+    </div>
+  </div>
+  <label class="check" style="margin-bottom:0">
+    <input type="checkbox" id="sNoTime" onchange="renderSaju()">
+    <span>출생시각을 모릅니다 (시주 제외, 3주로 계산)
+      <small>시주가 없으면 오행 분포가 6글자 기준으로 계산됩니다.</small>
+    </span>
+  </label>
+</div>
+
+<div id="jOut"></div>
+
+<div class="faq" style="margin-top:24px">
+  <h2>계산 방식</h2>
+  <ol style="font-size:14px;color:var(--ink-2);padding-left:20px;line-height:1.75">
+    <li><b>일주(日柱)</b> = 율리우스일(JDN)로 60갑자를 순환 계산. 2026-12-01 己酉日, 1990-05-15 庚辰日 대조로 검증했습니다.</li>
+    <li><b>연주(年柱)</b> = 입춘(태양황경 315°) 전이면 전년도 간지. 2027년 입춘부터 丁未년입니다.</li>
+    <li><b>월주(月柱)</b> = 12개 절입 시각으로 월지를 정하고, 연간에 따라 월간을 배정합니다(甲己년 丙寅월 시작).</li>
+    <li><b>시주(時柱)</b> = 30분 단위로 자시를 나누고, 일간에 따라 시간을 배정합니다(甲己일 甲子시 시작).</li>
+    <li><b>오행</b> = 8글자(천간 4 + 지지 4)의 오행을 세어 분포를 냅니다.</li>
+    <li><b>2027 세운</b> = 丁未년 천간 丁이 내 일간과 어떤 십성 관계인지로 재물·건강 포인트를 정리합니다.</li>
+  </ol>
+</div>
+
+<div class="cta">
+  <span class="tag">맛보기로 부족하다면</span>
+  <h2>심층 사주 리포트 · 1:1 상담</h2>
+  <p>이 페이지는 4주와 오행 분포까지만 보여 줍니다. 대운·세운 흐름, 직업·재물·관계 분석, 2027년 월별 흐름까지 정리한 리포트가 필요하면 크몽에서 요청하세요.</p>
+  <a class="buy" href="https://kmong.com/gig/869317" target="_blank" rel="noopener">크몽에서 심층 리포트 요청하기 →</a>
+  <a class="alt" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">돈·운 관련 글 더 보기 (AI Rich Lab 블로그)</a>
+  <p class="fine">※ 사주·명리는 전통 해석이며 미래를 보장하지 않습니다. 투자·의료·법률 결정의 근거로 삼지 마세요.</p>
+</div>
+
+{{FAQ}}
+
+<div class="faq" style="margin-top:24px">
+{{STANDARDS}}
+</div>

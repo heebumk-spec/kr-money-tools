@@ -257,17 +257,87 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 @media (prefers-color-scheme:dark){
   /* 계산기 특성상 인쇄·캡처 일관성을 위해 라이트 테마 유지 */
 }
+/* ===== 10-tool cluster additions (2026-12) ===== */
+.sitenav-links a{font-size:12px;padding:6px 10px;font-weight:700}
+.sitenav-links a.home{color:var(--ink)}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.toolgrid a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.35}
+.toolgrid a small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;margin-top:3px}
+.toolgrid a[aria-current="page"]{border-color:var(--brand);background:#0f172a;color:#fff}
+.toolgrid a[aria-current="page"] small{color:#cbd5e1}
+.toolgrid a:hover{border-color:#cbd5e1;text-decoration:none}
+@media (max-width:420px){.toolgrid{grid-template-columns:1fr}}
+
+.notice{border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.6;margin:0 0 14px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.notice b{color:var(--ink)}
+.notice.aff{background:#f0f9ff;border-color:#bae6fd;color:#075985}
+.notice.aff a{color:#0369a1;font-weight:700}
+.notice.warn{background:var(--amber-bg);border-color:#fde68a;color:#78350f}
+.notice.info{background:#f8fafc}
+.notice.small{font-size:12px;padding:10px 12px}
+
+.seg{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.seg button{flex:1;min-width:88px;appearance:none;font:inherit;font-weight:700;font-size:13.5px;padding:11px 8px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.compare{grid-template-columns:1fr}}
+.compare .card{margin:0}
+
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.hi td{background:#f0f9ff}
+.tbl td .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--green-bg);color:var(--green);margin-left:6px}
+
+input[type=date],input[type=time],input[type=number]{font:inherit}
+.inputwrap input[type=date],.inputwrap input[type=time]{text-align:left;padding-right:14px;font-weight:600;font-size:15.5px}
+.inputwrap input[type=number]{text-align:right}
+.big-num{font-variant-numeric:tabular-nums}
+.res2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+@media (max-width:420px){.res2{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:#eef2ff;color:#3730a3;margin-left:6px;vertical-align:middle}
+.pill.gray{background:#f3f4f6;color:#4b5563}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.green{background:var(--green-bg);color:var(--green)}
+.bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:8px 0 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#0e7490,#1d4ed8);border-radius:999px}
+.bar.redbar span{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv b{font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+.center{text-align:center}
+.lede-note{font-size:12.5px;color:var(--ink-3);margin:8px 0 0}
+.step{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em;margin:0 0 2px}
+.badge.warn{color:var(--amber);border-color:#fde68a;background:var(--amber-bg)}
+.saju-pillar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}
+@media (max-width:420px){.saju-pillar{grid-template-columns:1fr 1fr}}
+.saju-pillar div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.saju-pillar .pl{font-size:11.5px;color:var(--ink-3);font-weight:700;margin:0 0 4px}
+.saju-pillar .ph{font-size:22px;font-weight:800;letter-spacing:.04em;margin:0;line-height:1.3}
+.saju-pillar .pe{font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.elem-wood{color:#15803d}.elem-fire{color:#b91c1c}.elem-earth{color:#a16207}.elem-metal{color:#4b5563}.elem-water{color:#1d4ed8}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<nav class="sitenav" aria-label="무료 계산기 이동">
-  <a class="sitenav-brand" href="./">AI Rich Lab <span>무료 계산기</span></a>
+<nav class="sitenav" aria-label="무료 계산기 10종 이동">
+  <a class="sitenav-brand" href="./">AI Rich Lab <span>무료 계산기 10종</span></a>
   <div class="sitenav-links">
-    <a href="./" aria-current="page">월세·N잡</a>
-    <a href="dividend-tax.html">배당·양도세</a>
-    <a href="seller-margin.html">셀러 마진</a>
+      <a href="./index.html" class="home" aria-current="page">월세·N잡</a>
+      <a href="./dividend-tax.html">배당·양도세</a>
+      <a href="./seller-margin.html">셀러 마진</a>
+      <a href="./salary.html">연봉 실수령</a>
+      <a href="./severance.html">퇴직금</a>
+      <a href="./unemployment.html">실업급여</a>
+      <a href="./loan-dsr.html">DSR·취득세</a>
+      <a href="./rent-vs-jeonse.html">전세vs월세</a>
+      <a href="./supplement-check.html">영양제 가성비</a>
+      <a href="./saju-2027.html">2027 만세력</a>
   </div>
 </nav>
 
@@ -538,10 +608,20 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 </div>
 
 <footer>
-  <div class="footlinks">
-    <a href="dividend-tax.html">💵 배당 실수령·해외주식 양도세</a>
-    <a href="seller-margin.html">🛒 셀러 순수익·부가세</a>
-  </div>
+  <div class="footlinks" style="display:block">
+<div class="toolgrid">
+    <a href="./index.html" aria-current="page">월세 세액공제·N잡 3.3% 건보료<small>월세 환급액과 부업 건강보험료</small></a>
+    <a href="./dividend-tax.html">배당 실수령·해외주식 양도세<small>금융소득종합과세·양도세 22%</small></a>
+    <a href="./seller-margin.html">스마트스토어·쿠팡 셀러 마진·부가세<small>수수료 떼고 남는 돈</small></a>
+    <a href="./salary.html">2027 연봉 실수령액·4대보험<small>세전 연봉 → 통장에 찍히는 월급</small></a>
+    <a href="./severance.html">퇴직금·퇴직소득세 실수령<small>평균임금·환산급여·연분연승</small></a>
+    <a href="./unemployment.html">실업급여 수급액·기간<small>소정급여일수 120~270일</small></a>
+    <a href="./loan-dsr.html">주담대 DSR·월 상환액·취득세<small>스트레스 DSR·1~3% 취득세</small></a>
+    <a href="./rent-vs-jeonse.html">전세 vs 월세 손익분기<small>전세대출 이자 vs 월세−세액공제</small></a>
+    <a href="./supplement-check.html">영양제 1일 비용·함량 가성비<small>1,000mg당 단가 비교</small></a>
+    <a href="./saju-2027.html">2027 무료 만세력·일간 오행<small>사주 4주와 정미년 세운 맛보기</small></a>
+</div>
+</div>
   <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
   <p class="disclaimer">이 계산기는 공개된 세법과 고시 요율로 만든 참고용 시뮬레이터입니다. 부양가족·카드·의료비·교육비 등 개인별 공제 내역, 기준소득월액 상한, 소득 귀속연도에 따라 실제 금액은 달라질 수 있으며, 계산 결과에 대한 법적 책임을 지지 않습니다. 신고 전 홈택스 또는 세무사 확인을 권합니다. 입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
   <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>

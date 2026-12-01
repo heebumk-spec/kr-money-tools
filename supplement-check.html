@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영양제 1일 비용·함량 가성비 체커 (콜라겐 1,000mg당 단가)</title>
+<meta name="description" content="제품 가격·총 정/캡슐 수·1회 섭취량·1정당 함량만 넣으면 1일 비용, 1,000mg당 단가, 월·연 비용을 두 제품으로 비교합니다. 콜라겐·비타민C·오메가3·마그네슘 등 성분별 참고 섭취량 대비 과부족까지 표시. 무료.">
+<meta name="keywords" content="영양제 가성비, 콜라겐 1일 비용, 1000mg당 단가, 영양제 함량 비교, 콜라겐 가격 비교, 비타민C 가성비, 오메가3 가성비, 건강기능식품 라벨 읽기, 네이버 쇼핑커넥트">
+<meta name="author" content="AI Rich Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/supplement-check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Rich Lab 무료 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/supplement-check.html">
+<meta property="og:title" content="영양제 1일 비용·함량 가성비 체커">
+<meta property="og:description" content="29,900원 90정과 45,000원 180정, 하루 비용은 어느 쪽이 쌀까?">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="영양제 1일 비용·함량 가성비 체커">
+<meta name="twitter:description" content="29,900원 90정과 45,000원 180정, 하루 비용은 어느 쪽이 쌀까?">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext y='72' x='50' font-size='58' text-anchor='middle'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "영양제 1일 비용·함량 가성비 체커",
+      "url": "https://heebumk-spec.github.io/kr-money-tools/supplement-check.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "description": "제품 가격·총 정/캡슐 수·1회 섭취량·1정당 함량만 넣으면 1일 비용, 1,000mg당 단가, 월·연 비용을 두 제품으로 비교합니다. 콜라겐·비타민C·오메가3·마그네슘 등 성분별 참고 섭취량 대비 과부족까지 표시. 무료.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Rich Lab",
+        "url": "https://blog.naver.com/heebumk"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1일 비용은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총 정·캡슐 수를 1일 섭취 정수(1회 섭취량 × 1일 횟수)로 나눠 총 섭취일을 구하고, 제품 가격을 그 일수로 나눕니다. 예를 들어 90정을 하루 2정 먹으면 45일이고, 29,900원이면 1일 664원입니다. 180정을 하루 2정 먹는 45,000원 제품은 90일이라 1일 500원으로, 총 가격은 더 비싸도 하루 비용은 더 쌉니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1,000mg당 단가는 왜 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "제품마다 1정당 함량이 달라서 1일 비용만 비교하면 함량이 적은 제품이 싸 보입니다. 1일 섭취 함량으로 나눠 1,000mg당 단가를 내면 '같은 양을 먹는 데 드는 돈'을 비교할 수 있습니다. 콜라겐처럼 1일 1,000~3,000mg을 먹는 성분은 이 값이 실질 가성비를 가장 잘 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "함량이 높으면 무조건 좋은가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 비타민D·마그네슘처럼 상한 섭취량이 정해진 성분은 과잉 섭취가 문제가 됩니다. 이 계산기는 성분별 참고 범위 대비 1일 섭취량을 막대로 보여 주니, 최대치를 크게 넘으면 나눠 먹거나 제품을 바꾸세요. 질환이 있거나 약을 복용 중이면 전문가 확인이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 페이지 링크로 사면 계산 결과가 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 계산은 입력값만으로 브라우저에서 이루어지며 제휴 여부와 무관합니다. 이 페이지에는 네이버 쇼핑커넥트 제휴 링크가 있고, 구매 시 일정 수익을 받을 수 있다는 사실을 상단과 버튼 옆에 표시했습니다(표시광고법에 따른 대가성 고지)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --ink:#111827;
+  --ink-2:#4b5563;
+  --ink-3:#6b7280;
+  --line:#e5e7eb;
+  --brand:#0f172a;
+  --brand-2:#1d4ed8;
+  --accent:#0e7490;
+  --green:#047857;
+  --green-bg:#ecfdf5;
+  --amber:#b45309;
+  --amber-bg:#fffbeb;
+  --red:#b91c1c;
+  --red-bg:#fef2f2;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* site nav */
+.sitenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 0;flex-wrap:wrap}
+.sitenav-brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.sitenav-brand span{font-weight:600;color:var(--ink-3);font-size:11.5px;margin-left:4px}
+.sitenav-links{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.sitenav-links a{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.sitenav-links a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sitenav-links a:hover{text-decoration:none;border-color:#cbd5e1}
+
+/* header */
+header{padding:28px 0 18px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin:0 0 8px}
+h1{font-size:clamp(24px,6.4vw,31px);line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:-0.035em}
+.lead{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.badge{font-size:12px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.badge.live{color:var(--green);border-color:#a7f3d0;background:var(--green-bg)}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px 0;background:linear-gradient(var(--bg) 72%,rgba(246,247,249,0));}
+.tab{
+  flex:1;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font:inherit;font-weight:700;font-size:14.5px;padding:13px 6px;border-radius:12px;cursor:pointer;
+  transition:.15s;min-height:48px;
+}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px -8px rgba(15,23,42,.6)}
+
+/* card */
+.panel{display:none}
+.panel.active{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:800;letter-spacing:-0.02em}
+.card .sub{margin:0 0 16px;color:var(--ink-3);font-size:13.5px}
+
+/* fields */
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.field label,.field .label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.field .hint{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:-3px;margin-bottom:7px}
+.inputwrap{position:relative;display:flex;align-items:center}
+.inputwrap input{
+  width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--ink);
+  padding:13px 54px 13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+  min-height:52px;text-align:right;
+}
+.inputwrap select{
+  width:100%;font:inherit;font-size:16px;font-weight:600;padding:13px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:#fff;min-height:52px;appearance:none;
+}
+.inputwrap input:focus,.inputwrap select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.unit{position:absolute;right:14px;font-size:14px;font-weight:700;color:var(--ink-3);pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#f3f4f6;border:1px solid transparent;border-radius:999px;padding:7px 11px;cursor:pointer}
+.chip:hover{background:#e5e7eb}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;margin:0 0 10px}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:0 0 auto}
+.check span small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;line-height:1.45}
+details.more{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+details.more summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink-2);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ ";color:var(--ink-3)}
+details.more[open] summary::before{content:"－ "}
+
+/* results */
+.result{background:linear-gradient(165deg,#0f172a,#1e293b);color:#fff;border-radius:var(--radius);padding:20px;margin:14px 0}
+.result .rlabel{font-size:13px;font-weight:600;color:#cbd5e1;margin:0 0 6px}
+.result .rnum{font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.result .rnum small{font-size:18px;font-weight:700;margin-left:2px}
+.result .rsub{font-size:13.5px;color:#cbd5e1;margin:0}
+.result.warn{background:linear-gradient(165deg,#7f1d1d,#991b1b)}
+.break{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.break li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.break li:last-child{border-bottom:0}
+.break .k{color:var(--ink-2)}
+.break .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.break .v.pos{color:var(--green)}
+.break .v.neg{color:var(--red)}
+.break li.total{border-top:2px solid var(--ink);border-bottom:0;margin-top:2px;padding-top:13px;font-size:15px}
+.break li.total .k{color:var(--ink);font-weight:800}
+.break li.total .v{font-size:17px}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.metric .mk{font-size:12.5px;color:var(--ink-3);font-weight:600;margin:0 0 5px}
+.metric .mv{font-size:19px;font-weight:800;letter-spacing:-0.03em;margin:0;font-variant-numeric:tabular-nums}
+.metric .ms{font-size:12px;color:var(--ink-3);margin:3px 0 0}
+.metric.ok{background:var(--green-bg);border-color:#bbf7d0}
+.metric.ok .mv{color:var(--green)}
+.metric.no{background:var(--green-bg);border-color:#bbf7d0}
+.metric.no .mv{color:var(--green)}
+.metric.hit{background:var(--amber-bg);border-color:#fde68a}
+.metric.hit .mv{color:var(--amber)}
+
+.note{font-size:13px;color:var(--ink-2);background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.note strong{color:var(--ink)}
+.note.amber{background:var(--amber-bg);border-color:#fde68a}
+.note.red{background:var(--red-bg);border-color:#fecaca;color:#7f1d1d}
+.note.green{background:var(--green-bg);border-color:#bbf7d0;color:#065f46}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin:3px 0}
+
+.reform{border:1.5px dashed #c7d2fe;background:#f5f7ff;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.reform .tag{display:inline-block;font-size:11px;font-weight:800;color:#3730a3;background:#e0e7ff;border-radius:6px;padding:3px 7px;margin-bottom:7px}
+.reform p{margin:0;font-size:14px;color:#1e293b}
+.reform b{font-size:17px;font-variant-numeric:tabular-nums}
+
+.actions{display:flex;gap:8px;margin:12px 0 0}
+.btn{flex:1;appearance:none;font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:13px 10px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn:active{transform:translateY(1px)}
+
+/* cta */
+.cta{background:#0f172a;color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.cta .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#a5b4fc;letter-spacing:.02em;margin-bottom:8px}
+.cta h2{font-size:19px;margin:0 0 8px;font-weight:800;letter-spacing:-0.03em;color:#fff}
+.cta p{margin:0 0 14px;font-size:14px;color:#cbd5e1}
+.cta .buy{display:block;background:#facc15;color:#1c1917;text-align:center;font-weight:800;font-size:15.5px;border-radius:12px;padding:15px 12px;min-height:52px;transition:.15s}
+.cta .buy:hover{background:#fde047;text-decoration:none}
+.cta .alt{display:block;text-align:center;color:#cbd5e1;font-size:13.5px;margin-top:11px;text-decoration:underline;text-underline-offset:3px}
+.cta .fine{font-size:11.5px;color:#94a3b8;margin:12px 0 0;line-height:1.5}
+
+/* faq */
+.faq{margin:28px 0 0}
+.faq h2{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin:0 0 12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;line-height:1.5}
+.faq p{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 0}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--ink-3);font-weight:700;font-size:12.5px;background:#f9fafb}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+footer{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.7}
+footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.footlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.footlinks a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none}
+.disclaimer{font-size:12px;color:var(--ink-3);margin:10px 0 0}
+
+@media (max-width:420px){
+  .row2{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr}
+  .wrap{padding:0 14px 56px}
+}
+@media (prefers-color-scheme:dark){
+  /* 계산기 특성상 인쇄·캡처 일관성을 위해 라이트 테마 유지 */
+}
+/* ===== 10-tool cluster additions (2026-12) ===== */
+.sitenav-links a{font-size:12px;padding:6px 10px;font-weight:700}
+.sitenav-links a.home{color:var(--ink)}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.toolgrid a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.35}
+.toolgrid a small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;margin-top:3px}
+.toolgrid a[aria-current="page"]{border-color:var(--brand);background:#0f172a;color:#fff}
+.toolgrid a[aria-current="page"] small{color:#cbd5e1}
+.toolgrid a:hover{border-color:#cbd5e1;text-decoration:none}
+@media (max-width:420px){.toolgrid{grid-template-columns:1fr}}
+
+.notice{border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.6;margin:0 0 14px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.notice b{color:var(--ink)}
+.notice.aff{background:#f0f9ff;border-color:#bae6fd;color:#075985}
+.notice.aff a{color:#0369a1;font-weight:700}
+.notice.warn{background:var(--amber-bg);border-color:#fde68a;color:#78350f}
+.notice.info{background:#f8fafc}
+.notice.small{font-size:12px;padding:10px 12px}
+
+.seg{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.seg button{flex:1;min-width:88px;appearance:none;font:inherit;font-weight:700;font-size:13.5px;padding:11px 8px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.compare{grid-template-columns:1fr}}
+.compare .card{margin:0}
+
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.hi td{background:#f0f9ff}
+.tbl td .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--green-bg);color:var(--green);margin-left:6px}
+
+input[type=date],input[type=time],input[type=number]{font:inherit}
+.inputwrap input[type=date],.inputwrap input[type=time]{text-align:left;padding-right:14px;font-weight:600;font-size:15.5px}
+.inputwrap input[type=number]{text-align:right}
+.big-num{font-variant-numeric:tabular-nums}
+.res2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+@media (max-width:420px){.res2{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:#eef2ff;color:#3730a3;margin-left:6px;vertical-align:middle}
+.pill.gray{background:#f3f4f6;color:#4b5563}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.green{background:var(--green-bg);color:var(--green)}
+.bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:8px 0 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#0e7490,#1d4ed8);border-radius:999px}
+.bar.redbar span{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv b{font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+.center{text-align:center}
+.lede-note{font-size:12.5px;color:var(--ink-3);margin:8px 0 0}
+.step{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em;margin:0 0 2px}
+.badge.warn{color:var(--amber);border-color:#fde68a;background:var(--amber-bg)}
+.saju-pillar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}
+@media (max-width:420px){.saju-pillar{grid-template-columns:1fr 1fr}}
+.saju-pillar div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.saju-pillar .pl{font-size:11.5px;color:var(--ink-3);font-weight:700;margin:0 0 4px}
+.saju-pillar .ph{font-size:22px;font-weight:800;letter-spacing:.04em;margin:0;line-height:1.3}
+.saju-pillar .pe{font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.elem-wood{color:#15803d}.elem-fire{color:#b91c1c}.elem-earth{color:#a16207}.elem-metal{color:#4b5563}.elem-water{color:#1d4ed8}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="sitenav" aria-label="무료 계산기 10종 이동">
+  <a class="sitenav-brand" href="./">AI Rich Lab <span>무료 계산기 10종</span></a>
+  <div class="sitenav-links">
+      <a href="./index.html" class="home">월세·N잡</a>
+      <a href="./dividend-tax.html">배당·양도세</a>
+      <a href="./seller-margin.html">셀러 마진</a>
+      <a href="./salary.html">연봉 실수령</a>
+      <a href="./severance.html">퇴직금</a>
+      <a href="./unemployment.html">실업급여</a>
+      <a href="./loan-dsr.html">DSR·취득세</a>
+      <a href="./rent-vs-jeonse.html">전세vs월세</a>
+      <a href="./supplement-check.html" aria-current="page">영양제 가성비</a>
+      <a href="./saju-2027.html">2027 만세력</a>
+  </div>
+</nav>
+
+<header>
+  <p class="eyebrow">광고·제휴 포함 · 무료 계산기</p>
+  <h1>영양제 1일 비용 ·<br>함량 가성비 체커</h1>
+  <p class="lead">가격표만 보면 속습니다. 1일 비용과 1,000mg당 단가로 두 제품을 같은 자리에 놓고 비교하세요.</p>
+  <div class="badges">
+    <span class="badge live">계산은 내 브라우저에서만</span>
+    <span class="badge">회원가입 없음</span>
+    <span class="badge">제휴 링크 고지 표시</span>
+  </div>
+</header>
+
+<div class="notice aff">
+  <b>광고·제휴 고지:</b> 이 페이지에는 네이버 쇼핑커넥트 제휴 링크가 포함되어 있으며, 링크를 통해 구매하면 판매액의 일정 비율을 대가로 받을 수 있습니다. 대가는 계산 결과나 비교 순위에 영향을 주지 않습니다(계산은 입력값으로만 이루어집니다).
+</div>
+
+<div class="notice info">
+  <b>가격이 아니라 '1일 비용'과 '1,000mg당 단가'로 비교하세요.</b> 같은 콜라겐이라도 90정 3만원과 180정 5만원은 하루 비용이 2배 차이 납니다. 정·캡슐 수, 1회 섭취량, 1정당 함량만 넣으면 끝납니다.
+</div>
+
+<div class="card">
+  <p class="step">비교할 성분</p>
+  <h2>성분 고르기</h2>
+  <div class="row2">
+    <div class="field" style="margin-bottom:8px">
+      <label for="pKind">성분</label>
+      <div class="inputwrap">
+        <select id="pKind">
+          <option value="collagen" selected>콜라겐(펩타이드)</option>
+          <option value="vitaminC">비타민C</option>
+          <option value="omega3">오메가3(EPA+DHA)</option>
+          <option value="vitaminD">비타민D</option>
+          <option value="magnesium">마그네슘</option>
+          <option value="lutein">루테인</option>
+          <option value="probiotics">프로바이오틱스</option>
+          <option value="protein">단백질</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:8px">
+      <label>1정당 함량 단위</label>
+      <div class="inputwrap"><input id="pUnitLabel" type="text" value="mg" readonly style="background:#f9fafb"></div>
+    </div>
+  </div>
+  <p class="hint" style="margin:0">1정당 함량은 <b>제품 라벨의 '1정(캡슐)당 ○○mg'</b>을 넣으세요. 총 함량(예: 1,000mg × 90정)이 적힌 제품은 그대로 1정당 값을 쓰면 됩니다.</p>
+</div>
+
+<div class="compare">
+  <div class="card">
+    <h2>A 제품</h2>
+    <div class="field">
+      <label for="aPrice">가격</label>
+      <div class="inputwrap"><input id="aPrice" type="text" inputmode="numeric" value="29,900"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="aUnits">총 정·캡슐 수</label>
+      <div class="inputwrap"><input id="aUnits" type="number" min="1" value="90"><span class="unit">정</span></div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="aPer">1회 섭취</label>
+        <div class="inputwrap"><input id="aPer" type="number" min="1" value="2"><span class="unit">정</span></div>
+      </div>
+      <div class="field">
+        <label for="aTimes">1일 횟수</label>
+        <div class="inputwrap"><input id="aTimes" type="number" min="1" value="1"><span class="unit">회</span></div>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label for="aMg">1정당 함량</label>
+      <div class="inputwrap"><input id="aMg" type="number" min="0" step="0.1" value="500"><span class="unit" id="aMgUnit">mg</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>B 제품</h2>
+    <div class="field">
+      <label for="bPrice">가격</label>
+      <div class="inputwrap"><input id="bPrice" type="text" inputmode="numeric" value="45,000"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="bUnits">총 정·캡슐 수</label>
+      <div class="inputwrap"><input id="bUnits" type="number" min="1" value="180"><span class="unit">정</span></div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="bPer">1회 섭취</label>
+        <div class="inputwrap"><input id="bPer" type="number" min="1" value="2"><span class="unit">정</span></div>
+      </div>
+      <div class="field">
+        <label for="bTimes">1일 횟수</label>
+        <div class="inputwrap"><input id="bTimes" type="number" min="1" value="1"><span class="unit">회</span></div>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label for="bMg">1정당 함량</label>
+      <div class="inputwrap"><input id="bMg" type="number" min="0" step="0.1" value="500"><span class="unit" id="bMgUnit">mg</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="pOut" style="margin-top:14px"></div>
+
+<div class="cta" style="margin-top:20px">
+  <span class="tag">라벨 읽는 법을 PDF로 정리했습니다</span>
+  <h2>건강기능식품·영양제 라벨 해독 가이드 (28쪽)</h2>
+  <p>'1일 섭취량'과 '함량'을 구분하는 법, 기능성 원료별 기준량, 부형제·첨가물 확인법, 가성비 계산식을 28쪽 PDF로 정리했습니다.</p>
+  <a class="buy" href="https://heebumk.gumroad.com/l/supplement-label-decoder-2027" target="_blank" rel="noopener">$12 · PDF로 받기 →</a>
+  <a class="alt" href="https://naver.me/5PWLy0KH" target="_blank" rel="noopener">지금 많이 사는 콜라겐 제품 보기 (네이버 쇼핑커넥트)</a>
+  <p class="fine">※ 위 네이버 링크는 제휴(쇼핑커넥트) 링크로, 구매 시 일정 수익을 받을 수 있습니다. 가격·재고는 판매처 기준이며 이 페이지의 계산 결과와 무관합니다. 본 도구·PDF는 참고용 정보이며 의학적 진단·치료를 대신하지 않습니다.</p>
+</div>
+
+<div class="faq" style="margin-top:24px">
+  <h2>계산 공식</h2>
+  <ol style="font-size:14px;color:var(--ink-2);padding-left:20px;line-height:1.75">
+    <li><b>1일 섭취 정수</b> = 1회 섭취 정수 × 1일 섭취 횟수</li>
+    <li><b>총 섭취 가능일</b> = 총 정·캡슐 수 ÷ 1일 섭취 정수</li>
+    <li><b>1일 비용</b> = 제품 가격 ÷ 총 섭취 가능일</li>
+    <li><b>1,000mg당 단가</b> = 1일 비용 ÷ 1일 섭취 함량(mg) × 1,000</li>
+    <li><b>월 비용</b> = 1일 비용 × 30, <b>연 비용</b> = 1일 비용 × 365</li>
+    <li><b>1정당 가격</b> = 가격 ÷ 총 정·캡슐 수 (정당 함량이 같을 때만 의미가 있습니다)</li>
+  </ol>
+  <p class="lede-note">함량이 다르면 1일 비용만으로 비교하면 안 됩니다. 반드시 1,000mg당 단가와 1일 섭취량을 함께 보세요. 1일 섭취량이 참고 범위를 크게 넘으면 나눠 먹거나 제품을 바꾸는 편이 좋습니다.</p>
+</div>
+
+<div class="faq" id="faq">
+  <h2>자주 묻는 질문</h2>
+  <details>
+    <summary>1일 비용은 어떻게 계산하나요?</summary>
+    <p>총 정·캡슐 수를 1일 섭취 정수(1회 섭취량 × 1일 횟수)로 나눠 총 섭취일을 구하고, 제품 가격을 그 일수로 나눕니다. 예를 들어 90정을 하루 2정 먹으면 45일이고, 29,900원이면 1일 664원입니다. 180정을 하루 2정 먹는 45,000원 제품은 90일이라 1일 500원으로, 총 가격은 더 비싸도 하루 비용은 더 쌉니다.</p>
+  </details>
+  <details>
+    <summary>1,000mg당 단가는 왜 보나요?</summary>
+    <p>제품마다 1정당 함량이 달라서 1일 비용만 비교하면 함량이 적은 제품이 싸 보입니다. 1일 섭취 함량으로 나눠 1,000mg당 단가를 내면 '같은 양을 먹는 데 드는 돈'을 비교할 수 있습니다. 콜라겐처럼 1일 1,000~3,000mg을 먹는 성분은 이 값이 실질 가성비를 가장 잘 보여 줍니다.</p>
+  </details>
+  <details>
+    <summary>함량이 높으면 무조건 좋은가요?</summary>
+    <p>아닙니다. 비타민D·마그네슘처럼 상한 섭취량이 정해진 성분은 과잉 섭취가 문제가 됩니다. 이 계산기는 성분별 참고 범위 대비 1일 섭취량을 막대로 보여 주니, 최대치를 크게 넘으면 나눠 먹거나 제품을 바꾸세요. 질환이 있거나 약을 복용 중이면 전문가 확인이 필요합니다.</p>
+  </details>
+  <details>
+    <summary>이 페이지 링크로 사면 계산 결과가 달라지나요?</summary>
+    <p>아닙니다. 계산은 입력값만으로 브라우저에서 이루어지며 제휴 여부와 무관합니다. 이 페이지에는 네이버 쇼핑커넥트 제휴 링크가 있고, 구매 시 일정 수익을 받을 수 있다는 사실을 상단과 버튼 옆에 표시했습니다(표시광고법에 따른 대가성 고지).</p>
+  </details>
+</div>
+
+<div class="faq" style="margin-top:24px">
+  <h2>계산에 쓴 기준값</h2>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>항목</th><th>적용값</th></tr></thead>
+    <tbody>
+      <tr><td>1일 섭취 정수</td><td>1회 섭취 정수 × 1일 섭취 횟수</td></tr>
+      <tr><td>총 섭취일</td><td>총 정·캡슐 수 ÷ 1일 섭취 정수</td></tr>
+      <tr><td>1일 비용</td><td>제품 가격 ÷ 총 섭취일</td></tr>
+      <tr><td>1,000mg당 단가</td><td>1일 비용 ÷ 1일 섭취 함량(mg) × 1,000</td></tr>
+      <tr><td>월·연 비용</td><td>1일 비용 × 30 / × 365</td></tr>
+      <tr><td>콜라겐 참고량</td><td>1일 1,000~3,000mg</td></tr>
+      <tr><td>비타민C 참고량</td><td>1일 100~1,000mg</td></tr>
+      <tr><td>오메가3 참고량</td><td>EPA+DHA 합계 1일 500~2,000mg</td></tr>
+      <tr><td>마그네슘 참고량</td><td>1일 300~400mg</td></tr>
+      <tr><td>제휴 고지</td><td>네이버 쇼핑커넥트 링크 포함, 구매 시 수익 발생 가능</td></tr>
+    </tbody>
+  </table></div>
+  <p class="disclaimer">기준일 2026년 12월 1일. 참고 섭취량은 식품의약품안전처 건강기능식품 기능성 원료 인정 기준과 한국인 영양소 섭취기준을 일반화한 값입니다. 개인별 필요량은 성별·연령·건강 상태에 따라 다릅니다.</p>
+</div>
+
+
+<div class="faq" style="margin-top:28px">
+  <h2>다른 계산기도 써 보세요</h2>
+  <p class="sub" style="margin:0 0 4px">같은 기준으로 만든 무료 계산기 10종입니다. 회원가입 없이 브라우저에서만 계산합니다.</p>
+<div class="toolgrid">
+    <a href="./index.html">월세 세액공제·N잡 3.3% 건보료<small>월세 환급액과 부업 건강보험료</small></a>
+    <a href="./dividend-tax.html">배당 실수령·해외주식 양도세<small>금융소득종합과세·양도세 22%</small></a>
+    <a href="./seller-margin.html">스마트스토어·쿠팡 셀러 마진·부가세<small>수수료 떼고 남는 돈</small></a>
+    <a href="./salary.html">2027 연봉 실수령액·4대보험<small>세전 연봉 → 통장에 찍히는 월급</small></a>
+    <a href="./severance.html">퇴직금·퇴직소득세 실수령<small>평균임금·환산급여·연분연승</small></a>
+    <a href="./unemployment.html">실업급여 수급액·기간<small>소정급여일수 120~270일</small></a>
+    <a href="./loan-dsr.html">주담대 DSR·월 상환액·취득세<small>스트레스 DSR·1~3% 취득세</small></a>
+    <a href="./rent-vs-jeonse.html">전세 vs 월세 손익분기<small>전세대출 이자 vs 월세−세액공제</small></a>
+    <a href="./supplement-check.html" aria-current="page">영양제 1일 비용·함량 가성비<small>1,000mg당 단가 비교</small></a>
+    <a href="./saju-2027.html">2027 무료 만세력·일간 오행<small>사주 4주와 정미년 세운 맛보기</small></a>
+</div>
+</div>
+
+<footer>
+  <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
+  <p class="disclaimer">이 도구는 가격·함량 정보를 산술적으로 비교하는 참고용 계산기이며, 의학적 진단·치료나 구매 권유가 아니며 의학적 자문이 아닙니다. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아니며, 개인의 건강 상태·복용 중인 약에 따라 섭취가 부적합할 수 있으니 전문가와 상담하세요. 참고 섭취량은 식약처 기능성 원료 기준을 일반화한 값으로 제품·원료 형태에 따라 다릅니다. 가격·구성은 판매처에서 수시로 바뀌므로 결제 전 확인이 필요하며, 계산 결과에 대한 법적 책임을 지지 않습니다.</p>
+  <p class="disclaimer">입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다(개인정보 미저장). 광고·제휴 링크가 포함된 경우 해당 표시를 페이지에 명시했습니다.</p>
+  <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>
+</footer>
+</div>
+
+<script>
+/* ===CALC-CORE-START=== */
+/* 영양제 1일 비용·함량 가성비 코어 */
+var SUP = {
+  /* 성분별 1일 참고 섭취량 (mg) — 식약처 건강기능식품 기능성 원료 기준을 참고한 일반 범위 */
+  ref: {
+    collagen: { name: '콜라겐(펩타이드)', min: 1000, max: 3000, unit: 'mg' },
+    vitaminC: { name: '비타민C', min: 100, max: 1000, unit: 'mg' },
+    omega3: { name: '오메가3(EPA+DHA)', min: 500, max: 2000, unit: 'mg' },
+    vitaminD: { name: '비타민D', min: 10, max: 100, unit: 'μg' },
+    magnesium: { name: '마그네슘', min: 300, max: 400, unit: 'mg' },
+    lutein: { name: '루테인', min: 10, max: 20, unit: 'mg' },
+    probiotics: { name: '프로바이오틱스', min: 100000000, max: 1000000000, unit: 'CFU' },
+    protein: { name: '단백질', min: 15000, max: 30000, unit: 'mg' }
+  }
+};
+
+/* 1일 섭취 단위(정·캡슐) 수 */
+function supDailyUnits(perServing, servingsPerDay) {
+  return Math.max(0, (Number(perServing) || 0) * (Number(servingsPerDay) || 0));
+}
+
+/* 제품 하나 계산 */
+function supCalc(p) {
+  var dailyUnits = supDailyUnits(p.perServing, p.servingsPerDay);
+  var totalUnits = Math.max(0, Number(p.units) || 0);
+  var price = Math.max(0, Number(p.price) || 0);
+  var days = dailyUnits > 0 ? totalUnits / dailyUnits : 0;
+  var dailyCost = days > 0 ? price / days : 0;
+  var unitPrice = totalUnits > 0 ? price / totalUnits : 0;
+  var mgPerDay = dailyUnits * (Number(p.mgPerUnit) || 0);
+  var costPer1000mg = mgPerDay > 0 ? dailyCost / mgPerDay * 1000 : 0;
+  return {
+    dailyUnits: dailyUnits,
+    days: days,
+    dailyCost: dailyCost,
+    cost30: dailyCost * 30,
+    cost365: dailyCost * 365,
+    unitPrice: unitPrice,
+    mgPerDay: mgPerDay,
+    costPer1000mg: costPer1000mg,
+    totalMg: totalUnits * (Number(p.mgPerUnit) || 0)
+  };
+}
+
+/* 두 제품 비교: 양수면 A가 더 저렴 */
+function supCompare(a, b) {
+  var A = supCalc(a), B = supCalc(b);
+  var diffDaily = B.dailyCost - A.dailyCost;
+  var cheaper = diffDaily > 0 ? 'A' : (diffDaily < 0 ? 'B' : 'same');
+  var base = Math.max(A.dailyCost, B.dailyCost);
+  return {
+    A: A, B: B,
+    diffDaily: Math.abs(diffDaily),
+    diffMonthly: Math.abs(diffDaily) * 30,
+    diffYear: Math.abs(diffDaily) * 365,
+    cheaper: cheaper,
+    saveRate: base > 0 ? Math.abs(diffDaily) / base : 0,
+    /* 1,000mg당 단가 비교 */
+    cheaperPerMg: A.costPer1000mg === B.costPer1000mg ? 'same' : (A.costPer1000mg < B.costPer1000mg ? 'A' : 'B')
+  };
+}
+
+/* 1일 섭취량이 참고 범위 안인지 */
+function supRefCheck(kind, mgPerDay) {
+  var r = SUP.ref[kind];
+  if (!r) return null;
+  var pct = r.max > 0 ? mgPerDay / r.max : 0;
+  return {
+    name: r.name, min: r.min, max: r.max, unit: r.unit,
+    status: mgPerDay < r.min ? 'low' : (mgPerDay > r.max ? 'high' : 'ok'),
+    pctOfMax: pct
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { SUP: SUP, supCalc: supCalc, supCompare: supCompare, supRefCheck: supRefCheck, supDailyUnits: supDailyUnits };
+}
+/* ===CALC-CORE-END=== */
+/* ---- page UI ---- */
+/* 영양제 가성비 페이지 UI */
+function wonP(n) {
+  if (n >= 1000) return Math.round(n).toLocaleString('ko-KR') + '원';
+  return (Math.round(n * 10) / 10).toLocaleString('ko-KR') + '원';
+}
+function commaP(el) {
+  var v = String(el.value).replace(/[^0-9]/g, '');
+  el.value = v ? Number(v).toLocaleString('ko-KR') : '';
+}
+function numP(id) {
+  var v = String(document.getElementById(id).value).replace(/[^0-9.]/g, '');
+  return v ? Number(v) : 0;
+}
+
+function product(side) {
+  return {
+    price: numP(side + 'Price'),
+    units: numP(side + 'Units'),
+    perServing: numP(side + 'Per'),
+    servingsPerDay: numP(side + 'Times'),
+    mgPerUnit: numP(side + 'Mg')
+  };
+}
+
+function renderSup() {
+  var kind = document.getElementById('pKind').value;
+  var ref = SUP.ref[kind];
+  document.getElementById('pUnitLabel').value = ref.unit;
+  document.getElementById('aMgUnit').textContent = ref.unit;
+  document.getElementById('bMgUnit').textContent = ref.unit;
+  document.getElementById('aMg').setAttribute('step', ref.unit === 'CFU' ? '1000000' : (ref.unit === 'μg' ? '1' : '10'));
+  document.getElementById('bMg').setAttribute('step', ref.unit === 'CFU' ? '1000000' : (ref.unit === 'μg' ? '1' : '10'));
+
+  var A = product('a'), B = product('b');
+  var c = supCompare(A, B);
+  var ra = supRefCheck(kind, c.A.mgPerDay);
+  var rb = supRefCheck(kind, c.B.mgPerDay);
+
+  var winner = c.cheaper === 'A' ? 'A 제품' : (c.cheaper === 'B' ? 'B 제품' : '동일');
+  var html = '<div class="result">' +
+    '<p class="rlabel">' + ref.name + ' 1일 비용 차이</p>' +
+    '<p class="rnum">' + winner + '</p>' +
+    '<p class="rsub">1일 ' + wonP(c.diffDaily) + ' · 월 ' + wonP(c.diffMonthly) + ' · 연 ' + wonP(c.diffYear) + ' 차이' +
+    (c.saveRate > 0 ? ' (최대 ' + (c.saveRate * 100).toFixed(0) + '% 절약)' : '') + '</p>' +
+    '</div>';
+
+  html += '<div class="tblwrap"><table class="tbl"><thead><tr><th>항목</th><th class="num">A 제품</th><th class="num">B 제품</th></tr></thead><tbody>' +
+    row2('가격', wonP(A.price), wonP(B.price)) +
+    row2('총 정·캡슐', A.units + '정', B.units + '정') +
+    row2('1일 섭취', c.A.dailyUnits + '정', c.B.dailyUnits + '정') +
+    row2('총 섭취일', Math.floor(c.A.days) + '일', Math.floor(c.B.days) + '일') +
+    row2('<b>1일 비용</b>', '<b>' + wonP(c.A.dailyCost) + '</b>', '<b>' + wonP(c.B.dailyCost) + '</b>') +
+    row2('월(30일) 비용', wonP(c.A.cost30), wonP(c.B.cost30)) +
+    row2('연 비용', wonP(c.A.cost365), wonP(c.B.cost365)) +
+    row2('1정당 가격', wonP(c.A.unitPrice), wonP(c.B.unitPrice)) +
+    row2('<b>1,000' + ref.unit + '당 단가</b>', '<b>' + wonP(c.A.costPer1000mg) + '</b>', '<b>' + wonP(c.B.costPer1000mg) + '</b>') +
+    row2('1일 섭취 함량', fmtMg(c.A.mgPerDay, ref.unit), fmtMg(c.B.mgPerDay, ref.unit)) +
+    '</tbody></table></div>' +
+    '<p class="lede-note">1일 비용은 ' + winner + '이 저렴' +
+    (c.cheaperPerMg !== c.cheaper ? '하지만, 1,000' + ref.unit + '당 단가는 ' + (c.cheaperPerMg === 'A' ? 'A' : 'B') + ' 제품이 더 쌉니다. 함량이 다르니 1일 섭취량을 함께 보세요.' : '하고 1,000' + ref.unit + '당 단가도 같은 쪽이 유리합니다.') +
+    '</p>';
+
+  html += '<div class="card"><h2>1일 섭취량 점검</h2>' +
+    '<p class="sub">' + ref.name + ' 참고 섭취 범위: ' + fmtMg(ref.min, ref.unit) + ' ~ ' + fmtMg(ref.max, ref.unit) + '</p>' +
+    refBox('A', ra, c.A.mgPerDay, ref.unit) + refBox('B', rb, c.B.mgPerDay, ref.unit) +
+    '<p class="lede-note">참고 범위는 식약처 건강기능식품 기능성 원료의 1일 섭취 기준을 일반화한 값입니다. 제품 라벨의 섭취 방법과 개인 건강 상태(질환·복용약)에 따라 달라질 수 있습니다.</p></div>';
+
+  document.getElementById('pOut').innerHTML = html;
+}
+
+function fmtMg(v, unit) {
+  if (unit === 'CFU') return (v / 100000000).toFixed(1) + '억 CFU';
+  if (v >= 1000) return (v / 1000).toLocaleString('ko-KR') + (unit === 'mg' ? 'g' : unit);
+  return (Math.round(v * 10) / 10).toLocaleString('ko-KR') + unit;
+}
+function row2(k, a, b) {
+  return '<tr><td>' + k + '</td><td class="num">' + a + '</td><td class="num">' + b + '</td></tr>';
+}
+function refBox(label, r, mgVal, unit) {
+  var txt = r.status === 'ok' ? '참고 범위 안' : (r.status === 'low' ? '참고 범위보다 적음' : '참고 범위보다 많음');
+  var cls = r.status === 'ok' ? 'green' : (r.status === 'low' ? 'gray' : 'red');
+  var width = Math.min(100, Math.round(r.pctOfMax * 100));
+  return '<div class="kv"><span>' + label + ' 제품 1일 섭취량</span><b>' + fmtMg(mgVal, unit) +
+    ' <span class="pill ' + cls + '">' + txt + '</span></b></div>' +
+    '<div class="bar' + (r.status === 'high' ? ' redbar' : '') + '"><span style="width:' + width + '%"></span></div>' +
+    '<p class="lede-note" style="margin:6px 0 14px">참고 최대치의 ' + width + '%</p>';
+}
+
+function copySup() {
+  var A = product('a'), B = product('b');
+  var c = supCompare(A, B);
+  var txt = '[영양제 가성비]\nA 1일 ' + wonP(c.A.dailyCost) + ' / 1,000mg당 ' + wonP(c.A.costPer1000mg) + '\n' +
+    'B 1일 ' + wonP(c.B.dailyCost) + ' / 1,000mg당 ' + wonP(c.B.costPer1000mg) + '\n' +
+    '차이 연 ' + wonP(c.diffYear) + '\n출처: ' + location.href;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  alert('결과를 복사했습니다.');
+}
+
+['aPrice', 'bPrice'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', function () { commaP(this); renderSup(); });
+});
+['pKind', 'aUnits', 'aPer', 'aTimes', 'aMg', 'bUnits', 'bPer', 'bTimes', 'bMg'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', renderSup);
+  document.getElementById(id).addEventListener('change', renderSup);
+});
+renderSup();
+
+</script>
+</body>
+</html>

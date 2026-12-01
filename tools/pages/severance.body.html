@@ -1,0 +1,99 @@
+<div class="notice info">
+  <b>퇴직금은 근로기준법, 세금은 소득세법</b>으로 계산 방식이 다릅니다. 이 계산기는 재직일수로 퇴직금을 구하고, 근속연수(1년 미만은 1년으로 올림)로 퇴직소득세를 계산한 뒤 세후 실수령액까지 보여 줍니다.
+</div>
+
+<div class="card">
+  <p class="step">STEP 1</p>
+  <h2>근무 기간</h2>
+  <p class="sub">퇴사일에는 <b>마지막으로 출근한 날</b>을 넣으세요. 평균임금은 그날부터 거꾸로 3개월 임금으로 계산합니다.</p>
+  <div class="row2">
+    <div class="field">
+      <label for="vJoin">입사일</label>
+      <div class="inputwrap"><input id="vJoin" type="date" value="2019-03-02"></div>
+    </div>
+    <div class="field">
+      <label for="vLeave">퇴사일(마지막 근무일)</label>
+      <div class="inputwrap"><input id="vLeave" type="date" value="2026-12-31"></div>
+    </div>
+  </div>
+  <ul class="break" style="margin-top:4px">
+    <li><span class="k">재직일수</span><span class="v" id="vDays">—</span></li>
+    <li><span class="k">근속연수 (1년 미만 올림)</span><span class="v" id="vYears">—</span></li>
+  </ul>
+</div>
+
+<div class="card">
+  <p class="step">STEP 2</p>
+  <h2>최근 3개월 임금</h2>
+  <p class="sub">세전 기준입니다. 상여금·연차수당은 <b>연간 금액의 3/12</b>만 평균임금에 들어갑니다(가장 많이 틀리는 부분).</p>
+  <div class="field">
+    <label for="vWage3">최근 3개월 임금 합계</label>
+    <span class="hint">기본급+각종 수당의 세전 합계 (3개월)</span>
+    <div class="inputwrap">
+      <input id="vWage3" type="text" inputmode="numeric" value="12,000,000">
+      <span class="unit">원</span>
+    </div>
+    <div class="chips">
+      <button class="chip" onclick="setRaw('vWage3',9000000)">월 300만 × 3</button>
+      <button class="chip" onclick="setRaw('vWage3',12000000)">월 400만 × 3</button>
+      <button class="chip" onclick="setRaw('vWage3',15000000)">월 500만 × 3</button>
+      <button class="chip" onclick="setRaw('vWage3',21000000)">월 700만 × 3</button>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="field">
+      <label for="vBonus">연간 상여금</label>
+      <span class="hint">없으면 0</span>
+      <div class="inputwrap"><input id="vBonus" type="text" inputmode="numeric" value="0"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="vAnnual">연간 연차수당</label>
+      <span class="hint">지난 1년치, 없으면 0</span>
+      <div class="inputwrap"><input id="vAnnual" type="text" inputmode="numeric" value="0"><span class="unit">원</span></div>
+    </div>
+  </div>
+  <div class="field" style="margin-bottom:0">
+    <label for="vPeriod">산정기간 일수</label>
+    <span class="hint">퇴사일 기준 최근 3개월의 달력 일수(보통 89~92일). 자동으로 채워집니다.</span>
+    <div class="inputwrap"><input id="vPeriod" type="number" min="1" max="120" value="92"><span class="unit">일</span></div>
+  </div>
+  <details class="more">
+    <summary>퇴직금을 직접 알고 있다면 (IRP·중간정산 반영)</summary>
+    <div class="field" style="margin:12px 0 0">
+      <label for="vPayDirect">퇴직금 직접 입력</label>
+      <span class="hint">입력하면 위 평균임금 계산 대신 이 금액으로 세금만 계산합니다.</span>
+      <div class="inputwrap"><input id="vPayDirect" type="text" inputmode="numeric" value=""><span class="unit">원</span></div>
+    </div>
+  </details>
+</div>
+
+<div id="vOut"></div>
+
+<div class="faq" style="margin-top:24px">
+  <h2>계산 공식</h2>
+  <ol style="font-size:14px;color:var(--ink-2);padding-left:20px;line-height:1.75">
+    <li><b>평균임금(1일)</b> = (최근 3개월 임금총액 + 연간 상여금×3/12 + 연간 연차수당×3/12) ÷ 3개월 총일수</li>
+    <li><b>퇴직금</b> = 1일 평균임금 × 30일 × (재직일수 ÷ 365) — 재직 1년 미만이면 지급 의무 없음</li>
+    <li><b>근속연수공제</b> = 5년↓ 100만×연수 / 10년↓ 500만+200만×(연수−5) / 20년↓ 1,500만+250만×(연수−10) / 20년↑ 4,000만+300만×(연수−20)</li>
+    <li><b>환산급여</b> = (퇴직금 − 근속연수공제) ÷ 근속연수 × 12</li>
+    <li><b>환산급여공제</b> = 800만↓ 전액 / 7,000만↓ 800만+60% / 1억↓ 4,520만+55% / 3억↓ 6,170만+45% / 5억↓ 1억5,170만+35% / 10억↓ 2억2,170만+25% / 초과 3억4,670만+20%</li>
+    <li><b>퇴직소득세</b> = (환산급여 − 환산급여공제)에 기본세율 적용 → ÷12 × 근속연수 (연분연승)</li>
+    <li><b>지방소득세</b> = 퇴직소득세의 10% → <b>실수령액</b> = 퇴직금 − 퇴직소득세 − 지방소득세</li>
+  </ol>
+  <p class="lede-note">퇴직금을 IRP·연금저축 계좌로 이체하면 과세가 연금 수령 시점으로 미뤄집니다(과세이연).</p>
+</div>
+
+<div class="cta">
+  <span class="tag">이직·퇴사 정산에 쓰는 시트</span>
+  <h2>2027 세액공제 환급 시뮬레이터<br>&amp; 4대 통장 자동 쪼개기</h2>
+  <p>퇴직금을 받은 뒤 IRP·연금저축에 얼마를 넣어야 세금이 가장 줄어드는지, 월세·카드·청약 공제까지 한 화면에서 계산하는 구글 시트 + 엑셀 템플릿입니다.</p>
+  <a class="buy" href="https://heebumk.gumroad.com/l/tax-credit-4account-split-2027" target="_blank" rel="noopener">$14 · 구글 시트 + 엑셀로 받기 →</a>
+  <a class="alt" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">퇴직·이직 절세 글 더 보기 (AI Rich Lab 블로그)</a>
+  <p class="fine">※ 본 계산기는 참고용이며 노무·세무 자문이 아닙니다. 실제 퇴직금은 통상임금·평균임금 쟁점, 세액은 회사 원천징수 내역에 따라 달라질 수 있습니다.</p>
+</div>
+
+{{FAQ}}
+
+<div class="faq" style="margin-top:24px">
+{{STANDARDS}}
+</div>
