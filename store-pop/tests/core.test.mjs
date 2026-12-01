@@ -545,9 +545,11 @@ test('drawBoard: A4는 1240×1754, 텐트는 1754×1240 픽셀', () => {
   const tent = SP.presetState('cafe');
   tent.format = 'tent';
   const tentCanvas = fakeCanvas();
-  const tentInfo = SP.drawBoard(tentCanvas.ctx, tent);
-  assert.equal(tentInfo.width, 1240);
-  assert.equal(tentInfo.height, Math.round(210 * (1240 / 297)), '가로 판형은 높이가 낮다');
+  const tentInfo = SP.drawBoard(tentCanvas.ctx, tent, { pixelWidth: 1754 });
+  assert.equal(tentInfo.width, 1754);
+  assert.equal(tentInfo.height, 1240, '텐트는 1754×1240(150dpi)');
+  const tentDefault = SP.drawBoard(fakeCanvas().ctx, tent);
+  assert.equal(tentDefault.width, 1240, '기본 폭은 1240');
   const a5 = SP.presetState('cafe');
   a5.format = 'a5';
   const a5Info = SP.drawBoard(fakeCanvas().ctx, a5, { pixelWidth: 620 });

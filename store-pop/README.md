@@ -2,7 +2,7 @@
 
 카페·음식점·미용실·팝업스토어·무인매장이 쓰는 **A4/A5/테이블 텐트 안내판**을 3분에 만드는 무료 웹 도구입니다.
 와이파이 표준 QR(`WIFI:T:WPA;S:…;P:…;;`), 리뷰·인스타 QR, 계좌이체·이용안내, 이벤트 QR을 브라우저에서 직접 인코딩하고
-인쇄·PDF·PNG(1240×1754)·단독 HTML로 내보냅니다. 서버·회원가입·외부 QR API가 없습니다.
+인쇄·PDF·PNG(A4/A5 1240×1754, 가로 텐트 1754×1240)·단독 HTML로 내보냅니다. 서버·회원가입·외부 QR API가 없습니다.
 
 - 라이브: https://heebumk-spec.github.io/kr-money-tools/store-pop/
 - 스튜디오: https://heebumk-spec.github.io/kr-money-tools/store-pop/studio.html
@@ -19,7 +19,7 @@
 | `assets/landing.js` | 업종별 샘플·히어로 데모 렌더 |
 | `assets/site.css` | 랜딩·스튜디오·인쇄 스타일 |
 | `assets/og-image.png` | 공유 썸네일 1200×630 |
-| `tests/*.test.mjs` | core 29 + site 21 + ui 17 = 67개 Node 테스트 |
+| `tests/*.test.mjs` | core 29 + site 22 + ui 18 = 69개 Node 테스트 |
 | `tools/make_og.py` | OG 썸네일 생성(실제 와이파이 QR 포함) |
 | `tools/verify_qr.py` | 만든 QR을 zxing-cpp로 다시 읽어 대조하는 개발용 검증 |
 

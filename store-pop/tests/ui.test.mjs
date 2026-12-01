@@ -444,6 +444,14 @@ test('스튜디오: PNG 저장은 1240×1754 캔버스로 내려받는다', () =
   assert.match(doc.getElementById('status').textContent, /PNG\(1240×1754\)로 저장했습니다/);
 });
 
+test('스튜디오: 텐트 판형 PNG는 1754×1240으로 저장한다', () => {
+  const { doc } = studioBoot();
+  click(doc, 'btnSample');
+  doc.getElementById('fmtTent').dispatch('click');
+  click(doc, 'btnPng');
+  assert.match(doc.getElementById('status').textContent, /PNG\(1754×1240\)로 저장했습니다/);
+});
+
 test('스튜디오: 단독 HTML 저장은 자족 HTML을 만든다', () => {
   const { doc, downloads, blobs } = studioBoot();
   click(doc, 'btnSample');

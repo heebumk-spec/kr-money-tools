@@ -385,7 +385,8 @@
 
   function exportPng() {
     var info = SP.layout(state);
-    var px = 1240;
+    // A4/A5는 1240×1754(150dpi), 가로 텐트는 1754×1240 — 판형 폭 기준 같은 해상도
+    var px = SP.formatOf(state.format).fold ? 1754 : 1240;
     var canvas = document.createElement('canvas');
     canvas.width = px;
     canvas.height = Math.round(info.h * (px / info.w));
