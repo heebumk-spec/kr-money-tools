@@ -330,6 +330,12 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
 .saju-pillar .pe{font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
 .elem-wood{color:#15803d}.elem-fire{color:#b91c1c}.elem-earth{color:#a16207}.elem-metal{color:#4b5563}.elem-water{color:#1d4ed8}
 
+/* 넓은 화면에서는 10종 내비게이션을 줄바꿈해 모두 보이게 */
+@media (min-width:700px){
+  .sitenav{align-items:flex-start}
+  .sitenav-links{flex-wrap:wrap;overflow:visible;row-gap:6px}
+}
+
 </style>
 </head>
 <body>
