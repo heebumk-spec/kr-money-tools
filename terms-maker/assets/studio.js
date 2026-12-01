@@ -218,6 +218,7 @@
       if (bind === 'privacy.customYears') value = Math.max(1, Math.min(10, Number(String(value).replace(/[^0-9]/g, '')) || 1));
       if (bind === 'commerce.withdrawDays') value = Number(value) || 7;
       setPath(bind, value);
+      if (bind.indexOf('biz.') === 0) state.sample = false;
       afterEdit();
       return;
     }
@@ -315,6 +316,7 @@
       if (bind === 'commerce.digitalNoRefund') {
         setStatus(value ? '디지털 상품은 열람 후 환불이 제한됩니다. 구매 전에 상품 상세에도 같은 내용을 표시하세요.' : '', value ? 'warn' : '');
       }
+      if (bind.indexOf('biz.') === 0) state.sample = false;
       afterEdit();
     }
   }
@@ -368,7 +370,9 @@
   }
 
   function applySample() {
+    var keepDocs = state.docs;
     state = TM.sampleState(state.preset);
+    state.docs = keepDocs;
     renderControls();
     afterEdit();
     setStatus('예시 값을 채웠습니다. 상호·연락처를 내 정보로 바꾸면 예시 표시가 사라집니다.', 'ok');

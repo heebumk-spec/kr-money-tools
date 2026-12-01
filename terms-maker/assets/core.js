@@ -1326,7 +1326,7 @@
       '.ykw-pagebar{max-width:820px;margin:0 auto 12px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#6b7385;font-family:system-ui,sans-serif;}',
       '.ykw-pagebar b{color:#1b1f2a;}',
       '@media print{body{background:#fff;padding:0;}.ykw-wrap{box-shadow:none;border-radius:0;padding:0;max-width:none;}.ykw-pagebar{display:none;}.ykw-doc{max-width:none;font-size:10.5pt;}.ykw-doc .ykw-art,.ykw-doc table,.ykw-doc .ykw-foot{break-inside:avoid;}a{color:inherit;text-decoration:none;}}',
-      '@media (max-width:680px){body{padding:12px 8px 40px;}.ykw-wrap{padding:22px 18px;}.ykw-doc .ykw-title{font-size:23px;}.ykw-doc table{font-size:12px;}.ykw-doc th,.ykw-doc td{padding:6px 7px;}}'
+      '@media (max-width:680px){body{padding:12px 8px 40px;}.ykw-wrap{padding:22px 18px;}.ykw-doc .ykw-title{font-size:23px;}.ykw-doc table{font-size:12px;display:block;overflow-x:auto;}.ykw-doc th,.ykw-doc td{padding:6px 7px;}}'
     ].join('\n');
     var foot = footLines(doc, state);
     var html = [

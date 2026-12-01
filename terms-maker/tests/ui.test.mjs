@@ -422,6 +422,19 @@ test('스튜디오: 예시로 채우면 예시 배너와 값이 들어온다', (
   assert.equal(doc.getElementById('warnList').textContent.includes('⛔'), false, '예시에는 오류가 없다');
 });
 
+test('스튜디오: 예시 표시는 내 정보로 바꾸면 사라지고, 문서 선택은 유지된다', () => {
+  const { doc } = studioBoot();
+  check(doc, 'docTerms', false);
+  doc.getElementById('btnSample').dispatch('click');
+  assert.match(sheetOf(doc), /예시 값으로 만든 미리보기/);
+  assert.equal(doc.getElementById('docTerms').checked, false, '예시를 채워도 문서 선택은 그대로');
+
+  input(doc, 'bizName', '내 가게');
+  assert.equal(sheetOf(doc).includes('예시 값으로 만든 미리보기'), false, '상호를 바꾸면 예시 표시가 사라진다');
+  assert.match(sheetOf(doc), /내 가게/);
+  assert.equal(doc.getElementById('warnList').textContent.includes('예시 값이 들어 있습니다'), false);
+});
+
 test('스튜디오: 복사 3형식과 3종 복사', async () => {
   const { doc, copied } = studioBoot();
   doc.getElementById('btnSample').dispatch('click');

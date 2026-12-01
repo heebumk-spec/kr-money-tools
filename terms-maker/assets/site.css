@@ -371,6 +371,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   .sheet-wrap .ykw-doc .ykw-art, .sheet-wrap .ykw-doc table, .sheet-wrap .ykw-doc .ykw-foot { break-inside: avoid; page-break-inside: avoid; }
   .sheet-wrap .ykw-doc .ykw-banner { display: none !important; }
   .ykw-doc, .ykw-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet-wrap .ykw-doc table { display: table !important; }
 }
 
 /* --------------------------------------------------------------- 반응형 */
@@ -401,6 +402,6 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   .sheet-wrap .ykw-doc { padding: 18px 16px 22px; }
   .sheet-wrap .ykw-doc .ykw-title { font-size: 23px; }
   .sheet-wrap .ykw-doc p, .sheet-wrap .ykw-doc li { font-size: 13.5px; }
-  .sheet-wrap .ykw-doc table { font-size: 12px; }
+  .sheet-wrap .ykw-doc table { font-size: 12px; display: block; overflow-x: auto; }
   .sheet-wrap .ykw-doc th, .sheet-wrap .ykw-doc td { padding: 6px 7px; }
 }
