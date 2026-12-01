@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매장판 — 와이파이·리뷰·이벤트 QR 안내판 무료 생성기 (A4·A5·테이블 텐트)</title>
+<meta name="description" content="카페·음식점·미용실·팝업스토어·무인매장 안내판을 3분에. 와이파이 표준 QR, 리뷰·인스타 QR, 계좌이체·이용안내, 이벤트 QR을 A4·A5·테이블 텐트로 인쇄·PDF·PNG 저장. 회원가입·서버 저장 없이 브라우저에서만.">
+<meta name="keywords" content="매장 안내판, 와이파이 QR, WIFI QR, 리뷰 이벤트 QR, 팝업스토어 안내판, 무인매장 안내, 테이블 텐트, A4 POP, 카페 와이파이 안내, QR 생성기">
+<meta name="author" content="AI Rich Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/store-pop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="매장판 — 무료 매장 안내판 생성기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/store-pop/">
+<meta property="og:title" content="매장판 — 와이파이·리뷰·이벤트 QR 안내판 3분 인쇄">
+<meta property="og:description" content="와이파이 표준 QR·리뷰 QR·이벤트 QR을 A4·A5·테이블 텐트로. 인쇄·PDF·PNG·단독 HTML. 서버 저장 없이 브라우저에서만.">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/store-pop/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="매장판 — 매장 안내판 3분 인쇄">
+<meta name="twitter:description" content="와이파이 QR·리뷰 QR·이벤트 QR을 A4·A5·테이블 텐트로. 무료, 서버 저장 없음.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/store-pop/assets/og-image.png">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314532d'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%E7%89%8C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style id="boardCss"></style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "매장판 — 매장 안내판 생성기",
+      "url": "https://heebumk-spec.github.io/kr-money-tools/store-pop/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "description": "카페·음식점·미용실·팝업스토어·무인매장용 안내판을 만드는 무료 웹 도구. 와이파이 표준 QR, 리뷰·SNS QR, 계좌이체·이용안내, 이벤트 QR을 A4·A5·테이블 텐트 판형으로 인쇄·PDF·PNG 저장합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "AI Rich Lab", "url": "https://blog.naver.com/heebumk" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "정말 무료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 안내판 생성·미리보기·인쇄·PDF·PNG·단독 HTML 저장까지 모두 무료입니다. 회원가입도 필요 없습니다." } },
+        { "@type": "Question", "name": "와이파이 비밀번호가 서버로 올라가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력한 와이파이 이름·비밀번호·계좌번호는 브라우저 안에서만 처리되고 서버로 전송되거나 저장되지 않습니다. QR도 외부 API 없이 브라우저에서 직접 만듭니다." } },
+        { "@type": "Question", "name": "와이파이 QR은 어떤 형식인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "스마트폰이 인식하는 표준 형식인 WIFI:T:WPA;S:와이파이이름;P:비밀번호;; 로 만듭니다. 아이폰·갤럭시 카메라로 찍으면 접속 화면이 바로 뜹니다." } },
+        { "@type": "Question", "name": "A4 말고 다른 크기도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A4 세로, A5 탁상, A4 가로를 반 접어 세우는 테이블 텐트까지 3가지 판형을 지원합니다. 인쇄할 때 용지 크기는 판형에 맞춰 자동으로 지정됩니다." } },
+        { "@type": "Question", "name": "인쇄는 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "스튜디오에서 인쇄·PDF 버튼을 누르면 인쇄 창이 열립니다. 용지는 판형에 맞게, 여백은 “없음”으로 두세요. “PDF로 저장”을 고르면 파일로 받을 수 있습니다." } },
+        { "@type": "Question", "name": "PNG로 저장하면 무슨 색으로 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "선택한 테마 색 그대로 1240×1754 픽셀(A4 기준 150dpi) PNG로 저장됩니다. SNS나 카카오톡으로 안내판을 보낼 때 쓰세요. 테이블 텐트는 가로 1754×1240으로 저장됩니다." } },
+        { "@type": "Question", "name": "리뷰 QR에는 어떤 주소를 넣나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네이버 플레이스·구글 리뷰·인스타그램 등 손님이 열 수 있는 주소를 넣으면 됩니다. 칸 이름도 “리뷰 남기기”, “예약하기”처럼 바꿀 수 있습니다." } },
+        { "@type": "Question", "name": "만든 안내판을 나중에 다시 고칠 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "입력값은 이 브라우저에 자동 저장됩니다. 같은 기기·브라우저로 다시 열면 마지막 상태가 그대로 나옵니다. 단독 HTML로 저장해 두면 다른 기기에서도 열 수 있습니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-landing">
+
+<div class="legalbar">
+  <div class="container legalbar__inner">
+    <b>서버 미저장</b>
+    <span>와이파이 비밀번호·계좌번호는 서버로 전송·저장되지 않고 브라우저 안에서만 처리됩니다. 참고용 무료 웹툴입니다.</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="./"><span class="brand__mark">牌</span>매장판 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#samples">업종별 샘플</a>
+      <a href="#templates">템플릿 4종</a>
+      <a href="#formats">판형·테마</a>
+      <a href="#how">사용법</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--primary btn--sm topbar__cta" href="studio.html">안내판 만들기</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <p class="eyebrow">오프라인 매장용 · 무료 웹툴</p>
+      <h1>우리 가게 안내판,<br><span class="hl">3분</span>에 인쇄까지</h1>
+      <p class="hero__lead">와이파이 접속 QR, 리뷰 이벤트 QR, 팝업 이벤트 QR을 <b>A4·A5·테이블 텐트</b>로 만듭니다. 상호와 와이파이 이름만 넣으면 끝. 인쇄·PDF·PNG·단독 HTML로 바로 가져가세요.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="studio.html">안내판 만들기 →</a>
+        <a class="btn btn--ghost btn--lg" href="#samples">업종별 샘플 보기</a>
+      </div>
+      <ul class="hero__facts">
+        <li><b>3분</b> 제작 시간</li>
+        <li><b>4종</b> 템플릿</li>
+        <li><b>5종</b> 테마</li>
+        <li><b>0원</b> 이용 요금</li>
+      </ul>
+    </div>
+
+    <div class="hero__demo">
+      <div class="demo__tabs" id="demoTabs" role="group" aria-label="업종별 샘플 미리보기">
+        <button type="button" class="demo__tab" id="demoCafe" data-preset="cafe" aria-pressed="true">☕ 카페</button>
+        <button type="button" class="demo__tab" id="demoPopup" data-preset="popup" aria-pressed="false">🛍️ 팝업스토어</button>
+        <button type="button" class="demo__tab" id="demoSalon" data-preset="salon" aria-pressed="false">💇 미용실</button>
+        <button type="button" class="demo__tab" id="demoUnmanned" data-preset="unmanned" aria-pressed="false">🏪 무인매장</button>
+      </div>
+      <div class="demo__frame">
+        <div class="demo__stage" id="demoStage"></div>
+      </div>
+      <p class="demo__note" id="demoNote">카페 하루 · 3분할 통합판(A4) — 실제 인쇄 결과 그대로</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="samples">
+  <div class="container">
+    <div class="section__head">
+      <h2>업종별 샘플 4종</h2>
+      <p class="section__lead">매장에서 실제로 붙이는 판을 그대로 만들어 두었습니다. 마음에 드는 샘플을 누르면 그 값으로 스튜디오가 열리고, 상호·와이파이 이름만 바꾸면 됩니다.</p>
+    </div>
+    <div class="samples" id="sampleGrid"></div>
+  </div>
+</section>
+
+<section class="section section--soft" id="templates">
+  <div class="container">
+    <div class="section__head">
+      <h2>템플릿 4종</h2>
+      <p class="section__lead">한 장에 여러 QR을 담거나, 와이파이만 크게, 계좌 안내나 이벤트 안내까지. 필요한 판만 고르세요.</p>
+    </div>
+    <div class="templates">
+      <article class="template-card">
+        <div class="template-card__head"><span class="template-card__emoji">📶</span><h3>와이파이 + 리뷰 + 인스타 3분할</h3></div>
+        <p>한 장에 세 칸. 손님이 와이파이·리뷰·SNS 중 필요한 QR을 골라 찍습니다. 카페·미용실·음식점 입구에 가장 많이 쓰는 판입니다.</p>
+        <ul>
+          <li>표준 WIFI QR + 리뷰/예약 QR + 인스타 QR</li>
+          <li>와이파이 이름·비밀번호를 큰 글씨로 함께 표시</li>
+          <li>링크를 비우면 그 칸은 빠지고 자동으로 2칸</li>
+        </ul>
+      </article>
+      <article class="template-card">
+        <div class="template-card__head"><span class="template-card__emoji">🔐</span><h3>와이파이 단독 안내판</h3></div>
+        <p>QR 하나에 접속 정보를 담아 크게 보여 줍니다. 손님은 카메라로 찍기만 하면 비밀번호 입력 없이 연결됩니다.</p>
+        <ul>
+          <li>표준 <code>WIFI:T:WPA;S:…;P:…;;</code> 형식</li>
+          <li>SSID·비밀번호 큰 글씨 (비밀번호 인쇄는 끌 수 있음)</li>
+          <li>숨김 네트워크, 개방형(비밀번호 없음) 지원</li>
+        </ul>
+      </article>
+      <article class="template-card">
+        <div class="template-card__head"><span class="template-card__emoji">🧾</span><h3>계좌이체·무인매장 안내판</h3></div>
+        <p>입금 계좌와 이용 안내를 한 장에. 무인매장·팝업 결제대·셀프 스튜디오에서 문의를 줄여 줍니다.</p>
+        <ul>
+          <li>은행·계좌번호·예금주 큰 글씨 + 계좌 QR</li>
+          <li>이용 안내 5줄까지 번호로 정리</li>
+          <li>결제·주문 링크 QR로 바꿔 달 수도 있음</li>
+        </ul>
+      </article>
+      <article class="template-card">
+        <div class="template-card__head"><span class="template-card__emoji">🎉</span><h3>팝업·행사 이벤트 QR 안내판</h3></div>
+        <p>이벤트 이름·기간·혜택을 한눈에, QR은 응모·팔로우 페이지로. 팝업스토어·플리마켓·행사 부스용.</p>
+        <ul>
+          <li>혜택 문구는 색 띠로 강조</li>
+          <li>기간·시간 표시</li>
+          <li>인스타·구글폼·예약 링크 모두 가능</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="formats">
+  <div class="container">
+    <div class="section__head">
+      <h2>판형 3종 · 테마 5종</h2>
+      <p class="section__lead">붙일 곳에 맞춰 크기를 고르고, 매장 분위기에 맞춰 색을 고르세요. 인쇄 용지 크기는 판형에 맞춰 자동으로 잡힙니다.</p>
+    </div>
+    <div class="formats">
+      <article class="format-card">
+        <div class="format-card__ratio"><span class="format-card__paper" style="width:48px;height:68px"></span></div>
+        <h3>A4 세로 <span class="muted">210×297mm</span></h3>
+        <p>입구·카운터에 붙이는 기본 판형. 가장 크게 보입니다.</p>
+      </article>
+      <article class="format-card">
+        <div class="format-card__ratio"><span class="format-card__paper" style="width:40px;height:57px"></span></div>
+        <h3>A5 탁상 <span class="muted">148×210mm</span></h3>
+        <p>테이블·계산대 옆에 세워 두는 크기. 테이블마다 한 장씩.</p>
+      </article>
+      <article class="format-card">
+        <div class="format-card__ratio"><span class="format-card__paper" style="width:68px;height:48px"></span></div>
+        <h3>테이블 텐트 <span class="muted">접이식 2면</span></h3>
+        <p>A4 가로로 인쇄해 반으로 접으면 앞뒤 두 면이 서는 텐트가 됩니다.</p>
+      </article>
+    </div>
+    <div class="themes" aria-label="테마 5종">
+      <span class="theme-swatch"><i style="background:#ffffff"></i>모던 화이트</span>
+      <span class="theme-swatch"><i style="background:#f7efe1"></i>카페 크래프트</span>
+      <span class="theme-swatch"><i style="background:#15120f"></i>다크 바</span>
+      <span class="theme-swatch"><i style="background:#eefaf3"></i>파스텔 민트</span>
+      <span class="theme-swatch"><i style="background:#0f2340"></i>네이비 비즈</span>
+    </div>
+    <p class="fineprint">인쇄는 브라우저 인쇄 창에서 “PDF로 저장”을 고르면 파일로 받을 수 있습니다. PNG는 A4 기준 1240×1754픽셀(150dpi)로 저장되어 SNS·카톡으로 보내기 좋습니다.</p>
+  </div>
+</section>
+
+<section class="section section--soft" id="how">
+  <div class="container">
+    <div class="section__head">
+      <h2>이렇게 3단계</h2>
+      <p class="section__lead">회원가입도, 프로그램 설치도 없습니다. 브라우저에서 값만 넣고 인쇄하세요.</p>
+    </div>
+    <ol class="steps">
+      <li class="step-card">
+        <div class="step-card__no">1</div>
+        <h3>값을 넣고</h3>
+        <p>상호·와이파이 이름·비밀번호, 리뷰 링크나 계좌 정보를 입력합니다. 예시 버튼으로 먼저 채워 볼 수도 있습니다.</p>
+      </li>
+      <li class="step-card">
+        <div class="step-card__no">2</div>
+        <h3>미리보기로 확인</h3>
+        <p>템플릿·테마·판형을 바꾸면 오른쪽 안내판이 바로 바뀝니다. QR은 입력과 동시에 다시 만들어집니다.</p>
+      </li>
+      <li class="step-card">
+        <div class="step-card__no">3</div>
+        <h3>인쇄하거나 저장</h3>
+        <p>인쇄·PDF, PNG, 단독 HTML 중에서 고르세요. 인쇄는 여백 “없음”으로 두면 화면 그대로 나옵니다.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>안심하고 쓰는 이유</h2>
+      <p class="section__lead">와이파이 비밀번호는 매장의 중요한 정보입니다. 입력값이 어디로 가는지 분명하게 밝힙니다.</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <span class="feature__icon">🔒</span>
+        <h3>서버로 보내지 않습니다</h3>
+        <p>입력한 와이파이 비밀번호·계좌번호는 브라우저 메모리에서만 쓰이고 서버에 저장되지 않습니다. 자동 저장도 내 브라우저(로컬 저장소)에만 됩니다.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon">⚙️</span>
+        <h3>QR을 직접 만듭니다</h3>
+        <p>외부 QR 생성 API를 쓰지 않고 브라우저에서 바로 인코딩합니다. 인터넷이 느려도, 서비스가 문을 닫아도 안내판은 그대로 열립니다.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon">🖨️</span>
+        <h3>인쇄 품질 그대로</h3>
+        <p>화면·PDF·PNG가 같은 좌표로 그려져 미리보기와 인쇄 결과가 같습니다. QR은 벡터(SVG)라 크게 뽑아도 또렷합니다.</p>
+      </article>
+    </div>
+    <ul class="checklist" style="margin-top:22px">
+      <li>회원가입·로그인 없음</li>
+      <li>광고·제휴 링크 없음</li>
+      <li>입력값 브라우저 밖으로 나가지 않음</li>
+      <li>만든 파일은 내 것이고 워터마크 없음</li>
+    </ul>
+    <p class="fineprint">본 도구는 참고용 무료 웹툴입니다. 인쇄물에 들어가는 안내 문구·법적 표시(가격 표시, 환불 규정 등)가 매장 상황과 법령에 맞는지는 사용하는 매장에서 확인하세요.</p>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head">
+      <h2>무료로 쓰고, 필요하면 맞춤 제작</h2>
+      <p class="section__lead">기본 생성기는 계속 무료입니다. 매장 로고·사진이 들어간 판이나 여러 지점용 세트가 필요하면 문의해 주세요.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>무료 생성기 <span class="plan__badge">0원</span></h3>
+        <p class="plan__price">평생 무료</p>
+        <p class="plan__sub">회원가입 없이 지금 바로</p>
+        <ul>
+          <li>템플릿 4종 · 테마 5종 · 판형 3종</li>
+          <li>와이파이 표준 QR + URL QR 무제한</li>
+          <li>A4·A5 인쇄/PDF, PNG, 단독 HTML</li>
+          <li>입력값 자동 저장(내 브라우저)</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="studio.html">안내판 만들기</a>
+        <p class="plan__note">요금은 바뀌지 않습니다. 광고나 유료 결제를 붙이지 않습니다.</p>
+      </article>
+      <article class="plan plan--pro">
+        <h3>맞춤 제작 <span class="plan__badge">문의</span></h3>
+        <p class="plan__price">매장별 견적</p>
+        <p class="plan__sub">로고·사진·여러 지점 세트</p>
+        <ul>
+          <li>매장 로고·사진이 들어간 판 디자인</li>
+          <li>여러 지점 일괄 제작(엑셀 목록)</li>
+          <li>테이블 텐트·스탠드·스티커 시안</li>
+          <li>인쇄소 전달용 PDF 묶음</li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">블로그로 문의하기</a>
+        <p class="plan__note">문의는 블로그 댓글·쪽지로 받습니다. 결제·계약은 상담 후 진행합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container container--narrow">
+    <div class="section__head">
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <details class="faq"><summary>정말 무료인가요?</summary><p>네. 안내판 생성·미리보기·인쇄·PDF·PNG·단독 HTML 저장까지 모두 무료입니다. 회원가입도 필요 없습니다.</p></details>
+    <details class="faq"><summary>와이파이 비밀번호가 서버로 올라가나요?</summary><p>아니요. 입력한 와이파이 이름·비밀번호·계좌번호는 브라우저 안에서만 처리되고 서버로 전송되거나 저장되지 않습니다. QR도 외부 API 없이 브라우저에서 직접 만듭니다.</p></details>
+    <details class="faq"><summary>와이파이 QR은 어떤 형식인가요?</summary><p>스마트폰이 인식하는 표준 형식인 <code>WIFI:T:WPA;S:와이파이이름;P:비밀번호;;</code>로 만듭니다. 아이폰·갤럭시 카메라로 찍으면 접속 화면이 바로 뜹니다.</p></details>
+    <details class="faq"><summary>A4 말고 다른 크기도 되나요?</summary><p>A4 세로, A5 탁상, A4 가로를 반 접어 세우는 테이블 텐트까지 3가지 판형을 지원합니다. 인쇄할 때 용지 크기는 판형에 맞춰 자동으로 지정됩니다.</p></details>
+    <details class="faq"><summary>인쇄는 어떻게 하나요?</summary><p>스튜디오에서 인쇄·PDF 버튼을 누르면 인쇄 창이 열립니다. 용지는 판형에 맞게, 여백은 “없음”으로 두세요. “PDF로 저장”을 고르면 파일로 받을 수 있습니다.</p></details>
+    <details class="faq"><summary>PNG로 저장하면 무슨 색으로 나오나요?</summary><p>선택한 테마 색 그대로 1240×1754픽셀(A4 기준 150dpi) PNG로 저장됩니다. SNS나 카카오톡으로 안내판을 보낼 때 쓰세요. 테이블 텐트는 가로 1754×1240으로 저장됩니다.</p></details>
+    <details class="faq"><summary>리뷰 QR에는 어떤 주소를 넣나요?</summary><p>네이버 플레이스·구글 리뷰·인스타그램 등 손님이 열 수 있는 주소를 넣으면 됩니다. 칸 이름도 “리뷰 남기기”, “예약하기”처럼 바꿀 수 있습니다.</p></details>
+    <details class="faq"><summary>만든 안내판을 나중에 다시 고칠 수 있나요?</summary><p>입력값은 이 브라우저에 자동 저장됩니다. 같은 기기·브라우저로 다시 열면 마지막 상태가 그대로 나옵니다. 단독 HTML로 저장해 두면 다른 기기에서도 열 수 있습니다.</p></details>
+  </div>
+</section>
+
+<section class="section section--links">
+  <div class="container">
+    <h2 class="links__title">함께 쓰면 좋은 무료 도구</h2>
+    <div class="links">
+      <a class="linkcard" href="../link-hub/"><b>모아링크</b><span>링크인바이오·상품카드·QR 포스터</span></a>
+      <a class="linkcard" href="../terms-maker/"><b>약관한장</b><span>개인정보처리방침·이용약관·환불규정</span></a>
+      <a class="linkcard" href="../quote-maker/"><b>문서한장</b><span>견적서·거래명세서·청구서 PDF</span></a>
+      <a class="linkcard" href="../review-wall/"><b>후기담</b><span>매장 후기 위젯</span></a>
+      <a class="linkcard" href="../client-intake/"><b>자료담</b><span>고객 자료 수집 폼</span></a>
+      <a class="linkcard" href="../card-maker/"><b>카드공방</b><span>카드뉴스·썸네일 이미지</span></a>
+      <a class="linkcard" href="../"><b>무료 계산기 10종</b><span>월세·연봉·퇴직금·DSR</span></a>
+      <a class="linkcard" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener"><b>AI Rich Lab</b><span>매장·1인 사업 운영 팁</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cta">
+  <div class="container">
+    <h2>오늘 붙일 안내판, 지금 3분이면 됩니다</h2>
+    <p>회원가입 없이, 서버 저장 없이. 인쇄만 하면 끝.</p>
+    <a class="btn btn--primary btn--lg" href="studio.html">안내판 만들기 →</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand"><span class="brand__mark brand__mark--sm">牌</span> 매장판</p>
+      <p class="footer__note">카페·음식점·미용실·팝업스토어·무인매장을 위한 무료 안내판 생성기. 서버·회원가입 없이 브라우저에서만 동작합니다.</p>
+      <p class="footer__note">만든 곳 AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
+    </div>
+    <nav class="footer__links" aria-label="사이트 안내">
+      <a href="#samples">업종별 샘플</a>
+      <a href="#templates">템플릿</a>
+      <a href="#formats">판형·테마</a>
+      <a href="#faq">FAQ</a>
+      <a href="studio.html">스튜디오</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="fineprint">본 도구는 참고용 무료 웹툴입니다. 인쇄물에 들어가는 안내 문구와 법적 표시는 사용하는 매장에서 확인하세요. 입력한 값은 브라우저 안에서만 처리되며 서버에 저장되지 않습니다. 광고·제휴 링크가 포함된 경우 해당 표시를 페이지에 명시합니다.</p>
+    <p class="fineprint">ⓒ 2026 AI Rich Lab. 무료로 배포되는 웹 도구입니다.</p>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/landing.js"></script>
+</body>
+</html>

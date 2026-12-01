@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매장판 스튜디오 — 와이파이·리뷰·이벤트 QR 안내판 3분 인쇄</title>
+<meta name="description" content="상호와 와이파이 이름만 넣으면 와이파이 표준 QR이 들어간 매장 안내판이 완성됩니다. 템플릿 4종, 테마 5종, A4·A5·테이블 텐트 판형, 인쇄·PDF·PNG·단독 HTML 저장까지 무료. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/store-pop/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="매장판 스튜디오 — 매장 안내판 3분 인쇄">
+<meta property="og:description" content="와이파이 QR·리뷰 QR·이벤트 QR을 A4·A5·테이블 텐트로. 인쇄·PDF·PNG·단독 HTML. 회원가입·서버 저장 없이 브라우저에서만.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/store-pop/studio.html">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/store-pop/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314532d'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%E7%89%8C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style id="boardCss"></style>
+<style id="printPage"></style>
+</head>
+<body class="page-studio">
+
+<div class="legalbar no-print">
+  <div class="container legalbar__inner">
+    <b>서버 미저장</b>
+    <span>와이파이 비밀번호·계좌번호는 서버로 전송·저장되지 않고 이 브라우저 안에서만 처리됩니다. 참고용 무료 웹툴입니다.</span>
+  </div>
+</div>
+
+<header class="topbar no-print">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">牌</span>매장판 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">소개</a>
+      <a href="index.html#templates">템플릿 4종</a>
+      <a href="index.html#formats">판형·테마</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <button type="button" class="btn btn--ghost btn--sm topbar__cta" id="btnPrintTop">인쇄 · PDF</button>
+  </div>
+</header>
+
+<main class="studio">
+  <div class="container">
+
+    <div class="studio__head no-print">
+      <div>
+        <h1>매장 안내판, <span class="hl">3분</span>에 인쇄까지</h1>
+        <p class="studio__sub">상호와 와이파이 이름만 넣으면 QR이 바로 만들어집니다. 만든 안내판은 이 브라우저에만 저장되고, 인쇄·PDF·PNG·단독 HTML로 가져갈 수 있습니다.</p>
+      </div>
+      <p class="savestate"><span id="saveStatus">자동 저장 켜짐</span></p>
+    </div>
+
+    <div class="studio__grid">
+
+      <!-- ============================ 편집 ============================ -->
+      <section class="editor no-print" aria-label="안내판 설정">
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">1</span> 템플릿</h2>
+            <p class="card__hint">용도에 맞는 판을 고르세요. 예시로 먼저 채워 보고 내 값으로 바꾸면 됩니다.</p>
+          </div>
+          <div class="seg seg--wrap" id="templateSeg" role="group" aria-label="템플릿 선택">
+            <button type="button" class="seg__btn" id="tplCombo" data-template="combo" aria-pressed="true">📶 3분할 통합판</button>
+            <button type="button" class="seg__btn" id="tplWifi" data-template="wifi" aria-pressed="false">🔐 와이파이 단독</button>
+            <button type="button" class="seg__btn" id="tplPay" data-template="pay" aria-pressed="false">🧾 계좌·무인매장</button>
+            <button type="button" class="seg__btn" id="tplEvent" data-template="event" aria-pressed="false">🎉 이벤트 QR</button>
+          </div>
+          <p class="card__hint" id="templateHint">한 장에 와이파이·리뷰·인스타 세 칸을 담습니다.</p>
+          <button type="button" class="btn btn--soft btn--block" id="btnSample" style="margin-top:10px">이 템플릿 예시로 채워 보기</button>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">2</span> 매장 정보</h2>
+            <p class="card__hint">상호는 안내판 위에 작게, 제목은 가장 크게 들어갑니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">상호(가게 이름) *</span>
+              <input type="text" id="shopName" data-bind="shop.name" autocomplete="organization" placeholder="예: 카페 하루"></label>
+            <label class="field"><span class="field__label">제목 <em>(비우면 템플릿 기본)</em></span>
+              <input type="text" id="boardTitle" data-bind="title" placeholder="예: 무료 와이파이"></label>
+          </div>
+          <label class="field"><span class="field__label">부제 (한 줄 소개)</span>
+            <input type="text" id="shopTagline" data-bind="shop.tagline" placeholder="예: 와이파이는 무료입니다. 리뷰 남겨 주시면 아메리카노 한 잔!"></label>
+          <div class="grid2">
+            <label class="field"><span class="field__label">문의 전화 <em>(선택)</em></span>
+              <input type="tel" id="shopPhone" data-bind="shop.phone" autocomplete="tel" placeholder="예: 02-1234-5678"></label>
+            <label class="field"><span class="field__label">하단 문구 <em>(선택)</em></span>
+              <input type="text" id="shopNote" data-bind="shop.note" placeholder="예: 리뷰 이벤트 · 작성 후 아메리카노 1잔"></label>
+          </div>
+        </div>
+
+        <div class="card" id="cardWifi">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">3</span> 와이파이 <span class="card__badge">표준 WIFI QR</span></h2>
+            <p class="card__hint">공유기 관리자 화면의 와이파이 이름(SSID)과 비밀번호를 그대로 넣으세요. QR에는 표준 <code>WIFI:T:WPA;S:…;P:…;;</code> 형식으로 들어갑니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">와이파이 이름 (SSID) *</span>
+              <input type="text" id="wifiSsid" data-bind="wifi.ssid" autocomplete="off" placeholder="예: HARU_CAFE"></label>
+            <label class="field"><span class="field__label">비밀번호</span>
+              <span class="field__row">
+                <input type="password" id="wifiPass" data-bind="wifi.pass" autocomplete="off" placeholder="예: haru2026">
+                <button type="button" class="btn btn--ghost btn--sm" id="btnTogglePass" aria-pressed="false">보기</button>
+              </span></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">보안 방식</span>
+              <select id="wifiSecurity" data-bind="wifi.security">
+                <option value="WPA">WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">없음 (개방형)</option>
+              </select></label>
+            <div class="field field--inline"><span class="field__label">옵션</span>
+              <label class="switch"><input type="checkbox" id="wifiHidden" data-bind="wifi.hidden"> <span>숨김 네트워크(H)</span></label>
+              <label class="switch"><input type="checkbox" id="wifiShowPass" data-bind="wifi.showPass" checked> <span>비밀번호도 인쇄</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="cardLinks">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 리뷰·SNS 링크</h2>
+            <p class="card__hint">네이버 플레이스·구글 리뷰·인스타 주소를 넣으면 그 자리에 QR이 생깁니다. 비워 두면 그 칸은 빠지고 2칸으로 인쇄됩니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">리뷰·예약 링크</span>
+              <input type="text" id="linkReview" data-bind="links.review" inputmode="url" placeholder="예: https://naver.me/xxxx"></label>
+            <label class="field"><span class="field__label">칸 이름</span>
+              <input type="text" id="reviewLabel" data-bind="links.reviewLabel" placeholder="예: 리뷰 남기기 / 예약하기"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">인스타·SNS 링크</span>
+              <input type="text" id="linkInsta" data-bind="links.insta" inputmode="url" placeholder="예: https://instagram.com/haru.cafe"></label>
+            <label class="field"><span class="field__label">칸 이름</span>
+              <input type="text" id="instaLabel" data-bind="links.instaLabel" placeholder="예: 인스타 팔로우"></label>
+          </div>
+        </div>
+
+        <div class="card" id="cardPay">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 계좌·이용 안내</h2>
+            <p class="card__hint">무인매장·팝업 결제대에 붙이는 판입니다. 계좌 정보는 큰 글씨와 QR에 함께 들어갑니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">은행</span>
+              <input type="text" id="payBank" data-bind="pay.bank" placeholder="예: 국민은행"></label>
+            <label class="field"><span class="field__label">계좌번호 *</span>
+              <input type="text" id="payAccount" data-bind="pay.account" inputmode="numeric" placeholder="예: 123-45-678901"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">예금주</span>
+              <input type="text" id="payHolder" data-bind="pay.holder" placeholder="예: 무드스튜디오"></label>
+            <label class="field"><span class="field__label">QR에 담을 내용</span>
+              <select id="payQrKind" data-bind="pay.qrKind">
+                <option value="account">계좌 정보 (텍스트)</option>
+                <option value="url">주문·결제 링크 (URL)</option>
+              </select></label>
+          </div>
+          <label class="field"><span class="field__label">주문·결제 링크 <em>(QR 종류가 “링크”일 때)</em></span>
+            <input type="text" id="payUrl" data-bind="pay.url" inputmode="url" placeholder="예: https://link.pay/xxxx"></label>
+          <label class="field"><span class="field__label">이용 안내 <em>(한 줄에 하나, 최대 5줄)</em></span>
+            <textarea id="paySteps" data-bind="pay.steps" rows="4" placeholder="입금 후 화면을 캡처해 주세요&#10;주문번호와 함께 카톡으로 보내 주세요&#10;확인 후 출입 비밀번호를 문자로 보냅니다"></textarea></label>
+        </div>
+
+        <div class="card" id="cardEvent">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 이벤트</h2>
+            <p class="card__hint">팝업·행사장에서 쓰는 판입니다. 혜택은 색 띠로 강조되고, QR은 응모·팔로우 페이지로 연결됩니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">이벤트 이름</span>
+              <input type="text" id="eventTitle" data-bind="event.title" placeholder="예: 팔로우하고 10% 할인"></label>
+            <label class="field"><span class="field__label">기간·시간</span>
+              <input type="text" id="eventPeriod" data-bind="event.period" placeholder="예: 2026.12.01 – 12.25 · 11:00–21:00"></label>
+          </div>
+          <label class="field"><span class="field__label">혜택 문구</span>
+            <input type="text" id="eventBenefit" data-bind="event.benefit" placeholder="예: 인스타 팔로우 + 게시물 공유하면 전 품목 10% 할인"></label>
+          <label class="field"><span class="field__label">이벤트 링크 (QR) *</span>
+            <input type="text" id="eventUrl" data-bind="event.url" inputmode="url" placeholder="예: https://instagram.com/mood.popup"></label>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">5</span> 테마와 판형</h2>
+            <p class="card__hint">테마 5종, 판형 3종. 인쇄할 때는 판형에 맞춰 용지 크기가 자동으로 잡힙니다.</p>
+          </div>
+          <div class="chips" id="themeChips" role="group" aria-label="테마">
+            <button type="button" class="chip" id="themeWhite" data-theme="white" aria-pressed="true">모던 화이트</button>
+            <button type="button" class="chip" id="themeKraft" data-theme="kraft" aria-pressed="false">카페 크래프트</button>
+            <button type="button" class="chip" id="themeDark" data-theme="dark" aria-pressed="false">다크 바</button>
+            <button type="button" class="chip" id="themeMint" data-theme="mint" aria-pressed="false">파스텔 민트</button>
+            <button type="button" class="chip" id="themeNavy" data-theme="navy" aria-pressed="false">네이비 비즈</button>
+          </div>
+          <div class="seg" id="formatSeg" role="group" aria-label="판형" style="margin-top:10px">
+            <button type="button" class="seg__btn" id="fmtA4" data-format="a4" aria-pressed="true">A4 세로</button>
+            <button type="button" class="seg__btn" id="fmtA5" data-format="a5" aria-pressed="false">A5 탁상</button>
+            <button type="button" class="seg__btn" id="fmtTent" data-format="tent" aria-pressed="false">테이블 텐트</button>
+          </div>
+          <p class="card__hint" id="formatHint">A4 세로 · 입구·카운터에 붙이는 기본 판형</p>
+        </div>
+
+      </section>
+
+      <!-- ============================ 미리보기 ============================ -->
+      <aside class="preview" id="preview" aria-label="안내판 미리보기">
+        <div class="preview__bar no-print">
+          <div class="preview__meta">
+            <span class="pill" id="previewTemplate">3분할 통합판</span>
+            <span class="pill pill--ghost" id="previewTheme">모던 화이트</span>
+            <span class="pill pill--ghost" id="previewFormat">A4 세로</span>
+          </div>
+          <div class="preview__tools">
+            <button type="button" class="btn btn--primary btn--sm" id="btnPrint">인쇄 · PDF</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnPng">PNG 저장</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnHtml">단독 HTML</button>
+          </div>
+        </div>
+
+        <p class="status no-print" id="status" role="status" aria-live="polite"></p>
+
+        <div class="stage no-print" id="stage">
+          <div class="stage__inner" id="stageInner"></div>
+        </div>
+        <div class="printarea" id="printArea" aria-hidden="true"></div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>QR에 담긴 내용 <span class="sidecard__count" id="qrCount"></span></h2>
+            <p class="sidecard__sub">그대로 복사해 다른 곳에 써도 됩니다. 서버에는 저장되지 않습니다.</p>
+          </div>
+          <div class="qrlist" id="qrList"></div>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>확인할 것 <span class="sidecard__count" id="warnCount"></span></h2>
+          </div>
+          <div class="hints" id="warnList"></div>
+        </div>
+
+        <div class="legalnote no-print">
+          <b>인쇄 전에</b>
+          <span id="printHelp">인쇄 창에서 용지를 A4로, 여백을 “없음”으로 두면 그대로 나옵니다. “PDF로 저장”을 고르면 파일로 받을 수 있습니다.</span>
+        </div>
+
+        <p class="printnote no-print">입력한 와이파이 비밀번호·계좌번호는 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다. 참고용 무료 웹툴입니다.</p>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<div class="legalbar legalbar--bottom no-print">
+  <div class="container legalbar__inner">
+    <b>참고용 무료 웹툴</b>
+    <span>인쇄물의 표시·안내 문구가 매장 상황과 법령에 맞는지는 사용하는 매장에서 확인하세요. 입력값은 브라우저 안에서만 처리됩니다.</span>
+  </div>
+</div>
+
+<footer class="footer no-print">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand"><span class="brand__mark brand__mark--sm">牌</span> 매장판</p>
+      <p class="footer__note">와이파이·리뷰·이벤트 QR 안내판을 3분에. 회원가입·서버 저장 없이 브라우저에서만 동작합니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="관련 도구">
+      <a href="index.html">소개·FAQ</a>
+      <a href="../link-hub/">모아링크 — QR·링크 허브</a>
+      <a href="../terms-maker/">약관한장 — 약관 3종</a>
+      <a href="../quote-maker/">문서한장 — 견적서</a>
+      <a href="../review-wall/">후기담 — 후기 위젯</a>
+      <a href="../">무료 계산기 10종</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>
