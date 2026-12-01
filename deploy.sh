@@ -2,13 +2,13 @@
 # GitHub Pages 배포 스크립트 (저장소가 이미 있어야 실행 가능)
 #
 # 사용법: bash deploy.sh
-# 전제: richdad80/kr-money-tools 공개 저장소가 존재하고,
+# 전제: heebumk-spec/kr-money-tools 공개 저장소가 존재하고,
 #       Pickle의 GitHub 연결이 그 저장소에 접근할 수 있어야 합니다.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-REPO="richdad80/kr-money-tools"
-URL="https://richdad80.github.io/kr-money-tools/"
+REPO="heebumk-spec/kr-money-tools"
+URL="https://heebumk-spec.github.io/kr-money-tools/"
 NEW_REPO_URL="https://github.com/new?name=kr-money-tools&description=%EB%AC%B4%EB%A3%8C%20%EC%9B%B9%20%EA%B3%84%EC%82%B0%EA%B8%B0%20%EB%AA%A8%EC%9D%8C&visibility=public"
 
 echo "== 1) 저장소 확인: $REPO"

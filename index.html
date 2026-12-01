@@ -8,20 +8,20 @@
 <meta name="keywords" content="월세 세액공제 계산기, N잡 건보료 계산기, 연말정산 환급 계산기, 3.3% 원천징수, 종합소득세 계산기, 보수외소득 건강보험료, 2027 연말정산">
 <meta name="author" content="AI Rich Lab">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://richdad80.github.io/kr-money-tools/">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Rich Lab 무료 계산기">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://richdad80.github.io/kr-money-tools/">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/">
 <meta property="og:title" content="월세 세액공제·N잡 3.3% 계산기 (2027 연말정산) | 무료">
 <meta property="og:description" content="월세 50만원이면 환급액 얼마? 부업 3.3% 떼고 5월에 또 내나? 2026년 세법 기준으로 30초 안에 계산합니다.">
-<meta property="og:image" content="https://richdad80.github.io/kr-money-tools/og-image.png">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="월세 세액공제·N잡 3.3% 계산기 (2027 연말정산)">
 <meta name="twitter:description" content="월세 환급액과 5월 종합소득세·건강보험료 추가분을 무료로 계산하세요.">
-<meta name="twitter:image" content="https://richdad80.github.io/kr-money-tools/og-image.png">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext y='72' x='50' font-size='58' text-anchor='middle'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -31,7 +31,7 @@
     {
       "@type": "WebApplication",
       "name": "월세 세액공제·N잡 3.3% 계산기",
-      "url": "https://richdad80.github.io/kr-money-tools/",
+      "url": "https://heebumk-spec.github.io/kr-money-tools/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any (웹 브라우저)",
       "inLanguage": "ko-KR",
@@ -518,7 +518,7 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 </div>
 
 <footer>
-  <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/richdad80/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
+  <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
   <p class="disclaimer">이 계산기는 공개된 세법과 고시 요율로 만든 참고용 시뮬레이터입니다. 부양가족·카드·의료비·교육비 등 개인별 공제 내역, 기준소득월액 상한, 소득 귀속연도에 따라 실제 금액은 달라질 수 있으며, 계산 결과에 대한 법적 책임을 지지 않습니다. 신고 전 홈택스 또는 세무사 확인을 권합니다. 입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
   <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>
 </footer>
@@ -946,7 +946,7 @@ function copyResult(which) {
     text = '[월세 세액공제 계산]\n총급여 ' + wonUnit(gross) + ' / 연간 월세 ' + wonUnit(rent) +
       '\n공제율 ' + pct(r.rate) + ' · 세액공제 ' + won(r.credit) + '원 (지방세 포함 ' + won(r.creditWithLocal) + '원)' +
       (r.extraFromReform > 0 ? '\n개정안(1,400만원) 적용 시 ' + won(r.creditReform) + '원 (미확정)' : '') +
-      '\n* 2026년 세법 기준 · richdad80.github.io/kr-money-tools';
+      '\n* 2026년 세법 기준 · heebumk-spec.github.io/kr-money-tools';
   } else {
     var n = nJobCalc({
       gross: getMan('nGross'), monthlySide: getMan('nSide'),
@@ -957,7 +957,7 @@ function copyResult(which) {
     text = '[N잡 3.3% 계산]\n부업 수입 ' + wonUnit(n.annualRevenue) + ' / 3.3% 기납부 ' + won(n.withheld) + '원' +
       '\n5월 ' + (n.additional >= 0 ? '추가납부 ' : '환급 ') + won(Math.abs(n.additional)) + '원' +
       '\n건보료 추가 ' + (n.annualHealthTotal > 0 ? '연 ' + won(n.annualHealthTotal) + '원 (월 ' + won(n.monthlyTotal) + '원)' : '없음') +
-      '\n* 2026년 세법 기준 · richdad80.github.io/kr-money-tools';
+      '\n* 2026년 세법 기준 · heebumk-spec.github.io/kr-money-tools';
   }
   var done = function () {
     var t = document.createElement('div');

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://richdad80.github.io/kr-money-tools/sitemap.xml
+Sitemap: https://heebumk-spec.github.io/kr-money-tools/sitemap.xml
