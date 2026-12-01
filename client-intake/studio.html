@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자료담 스튜디오 — 고객 자료 요청 링크 만들기</title>
+<meta name="description" content="업종 프리셋을 고르고 받을 항목만 다듬으면 1분 만에 의뢰인 전용 자료 수집 링크가 나옵니다. 로그인·서버 없이 브라우저에서만 동작하는 무료 스튜디오.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/client-intake/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="자료담 스튜디오 — 자료 요청 링크 1분 완성">
+<meta property="og:description" content="로고·원고·서류를 카톡으로 하나씩 받지 마세요. 항목만 정하면 링크 하나로 받고, JD1 코드로 정리됩니다.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/client-intake/studio.html">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/client-intake/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%EC%9E%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">자</span>자료담 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">소개</a>
+      <a href="index.html#presets">프리셋</a>
+      <a href="index.html#pricing">요금제</a>
+      <a href="../review-wall/">후기담</a>
+      <a href="../card-maker/">카드공방</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm topbar__cta" href="index.html">소개로</a>
+  </div>
+</header>
+
+<main class="studio">
+  <div class="container">
+    <div class="studio__head">
+      <div>
+        <h1>자료 요청 만들기</h1>
+        <p>프리셋을 고르고 받을 항목만 다듬으면 수집 링크가 바로 나옵니다. 만들어진 링크에는 답변이 담기지 않습니다.</p>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="studio__grid">
+      <!-- 왼쪽: 요청서 편집 -->
+      <section class="panel panel--sticky" aria-label="요청서 편집">
+        <div class="panel__section">
+          <div class="panel__title"><h2>1. 업종 프리셋</h2><span>4종</span></div>
+          <div class="presets" id="presetList" role="group" aria-label="업종 프리셋"></div>
+          <p class="hint">프리셋을 고르면 아래 항목이 바뀝니다. 문구는 자유롭게 고쳐 쓰세요.</p>
+        </div>
+
+        <div class="panel__section">
+          <div class="panel__title"><h2>2. 요청 정보</h2><span>의뢰인 첫 화면</span></div>
+          <div class="field">
+            <label for="fTitle">요청 제목 <span class="count" id="cTitle">0/80</span></label>
+            <input type="text" id="fTitle" maxlength="80" placeholder="예: 홈페이지 제작 자료 요청" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fStudio">보내는 곳 (내 이름·상호)</label>
+            <input type="text" id="fStudio" maxlength="40" placeholder="예: 민트디자인" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="fClient">의뢰인 이름 (선택)</label>
+            <input type="text" id="fClient" maxlength="40" placeholder="예: 김민수" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fDue">마감일 (선택)</label>
+            <input type="date" id="fDue">
+          </div>
+          <div class="field">
+            <label for="fNote">안내 메모 (선택) <span class="count" id="cNote">0/500</span></label>
+            <textarea id="fNote" maxlength="500" rows="2" placeholder="예: 사진은 카톡으로 보내 주세요. 파일명만 여기에 적으면 됩니다."></textarea>
+          </div>
+        </div>
+
+        <div class="panel__section">
+          <div class="panel__title"><h2>3. 받을 항목</h2><span id="itemCount">0 / 10</span></div>
+          <div id="itemList"></div>
+          <div class="add-row">
+            <button class="btn btn--soft btn--sm" type="button" id="btnAddItem">+ 항목 추가</button>
+            <span class="small muted" id="freeLimitNote">무료 플랜은 항목 10개까지</span>
+          </div>
+          <p class="hint">이름을 비운 항목은 링크에서 빠집니다. ↑↓로 순서를 바꿀 수 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- 오른쪽: 링크 · 미리보기 · 수거함 -->
+      <div class="stage">
+        <section class="panel" aria-label="의뢰인에게 보낼 링크">
+          <div class="panel__section">
+            <div class="panel__title">
+              <h2>의뢰인에게 보낼 링크</h2>
+              <span class="link-meta" id="linkMeta"></span>
+            </div>
+            <div class="linkbox">
+              <label class="sr-only" for="linkOut">수집 링크</label>
+              <input type="text" id="linkOut" readonly value="" aria-describedby="linkMeta">
+              <div class="copyrow">
+                <button class="btn btn--primary btn--sm" type="button" id="btnCopyLink">수집 링크 복사</button>
+                <button class="btn btn--ghost btn--sm" type="button" id="btnCopyKakao">카톡 문구 복사</button>
+                <button class="btn btn--ghost btn--sm" type="button" id="btnCopyMail">메일 문구 복사</button>
+                <a class="btn btn--ghost btn--sm" id="btnPreview" href="fill.html" target="_blank" rel="noopener">미리보기 열기</a>
+              </div>
+            </div>
+            <p class="hint">링크에는 <b>항목 정의만</b> 담깁니다. 의뢰인이 쓴 답변은 의뢰인 화면에서 코드로 바뀌어 대화로 돌아옵니다.</p>
+            <pre class="msg-preview" id="msgPreview" aria-label="카톡으로 보낼 문구"></pre>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="의뢰인 화면 미리보기">
+          <div class="panel__section">
+            <div class="panel__title"><h2>의뢰인 화면 미리보기</h2><span>이렇게 보입니다</span></div>
+            <div class="preview-list" id="formPreview"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="inboxPanel" aria-label="받은 자료 풀기">
+          <div class="panel__section">
+            <div class="panel__title"><h2>4. 받은 자료 풀기</h2><span>JD1 코드 또는 JSON 파일</span></div>
+            <label class="sr-only" for="inboxInput">제출 코드 붙여넣기</label>
+            <textarea id="inboxInput" class="inbox-input" rows="3" placeholder="의뢰인이 보낸 JD1 코드를 붙여넣거나, 내려받은 JSON 파일 내용을 붙여넣으세요."></textarea>
+            <div class="add-row">
+              <button class="btn btn--primary btn--sm" type="button" id="btnLoadInbox">불러오기</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="btnInboxPrint">인쇄</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="btnInboxMd">Markdown 저장</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="btnInboxReset">비우기</button>
+            </div>
+            <p class="status" id="inboxStatus" role="status" aria-live="polite"></p>
+          </div>
+          <div class="panel__section">
+            <div id="inboxResult">
+              <div class="doc__empty">아직 불러온 자료가 없습니다. 위에 코드를 붙여넣고 <b>불러오기</b>를 눌러 주세요.</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="pro-box">
+          <strong>프로 플랜 · 오픈 준비 중</strong>
+          <p>항목 무제한, 브랜드 로고·컬러로 내 화면 만들기, 크몽 판매 페이지 세팅 대행을 준비하고 있습니다.</p>
+          <ul>
+            <li>항목 무제한 + 항목 세트 저장</li>
+            <li>브랜드 커스텀 (로고·색·안내 문구 고정)</li>
+            <li>크몽·스토어 세팅 대행</li>
+          </ul>
+          <p class="small">지금은 무료 플랜(항목 10개)으로 모든 기본 기능을 쓸 수 있습니다. 결제는 열리지 않았습니다.</p>
+        </div>
+
+        <div class="crosslink">
+          <a href="../review-wall/">
+            <strong>후기담 →</strong>
+            <span>작업이 끝난 뒤 후기를 모아 전시하는 위젯. 자료 수거 다음 단계로.</span>
+          </a>
+          <a href="../card-maker/">
+            <strong>카드공방 →</strong>
+            <span>받은 자료로 카드뉴스·썸네일을 바로 만들고 싶을 때.</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <strong>자료담</strong> — 고객 자료·체크리스트 수집 링크 (MVP)<br>
+      입력한 내용은 서버로 전송·저장되지 않습니다. 브라우저 저장소와 링크·코드로만 오갑니다.
+    </div>
+    <nav aria-label="다른 도구">
+      <a href="index.html">소개</a>
+      <a href="fill.html">작성 화면</a>
+      <a href="../review-wall/">후기담</a>
+      <a href="../">무료 계산기 10종</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>

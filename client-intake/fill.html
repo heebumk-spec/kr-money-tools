@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자료담 — 자료 작성</title>
+<meta name="description" content="요청받은 자료를 한 화면에서 작성하고, 마지막에 나오는 JD1 코드를 담당자에게 보내면 됩니다. 회원가입 없이 브라우저에서만 동작합니다.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/client-intake/fill.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="자료담 — 자료 작성">
+<meta property="og:description" content="요청받은 자료를 한 화면에서 작성하고 코드로 보내세요. 입력 내용은 서버에 저장되지 않습니다.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/client-intake/fill.html">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/client-intake/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%EC%9E%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">자</span>자료담</a>
+    <nav aria-label="안내">
+      <a href="index.html">자료담이란</a>
+      <a href="studio.html">요청 만들기</a>
+    </nav>
+    <span class="brand__tag topbar__cta">자료 작성</span>
+  </div>
+</header>
+
+<main class="fill">
+  <div class="container fill__wrap">
+
+    <!-- 링크가 잘못된 경우 -->
+    <section id="loadError" hidden>
+      <div class="fill__note" style="margin-top:0">
+        <b>요청 링크를 읽지 못했습니다</b>
+        링크가 일부만 복사되었거나 오래된 형식일 수 있습니다. 담당자에게 링크를 다시 받아 주세요.
+        요청을 만든 분은 <a href="studio.html">자료담 스튜디오</a>에서 새 링크를 만들 수 있습니다.
+      </div>
+    </section>
+
+    <!-- 작성 화면 -->
+    <section id="fillWrap" hidden>
+      <div class="fill__head">
+        <div class="fill__brand"><i>자</i> 자료담 · <span id="fStudio">요청</span></div>
+        <h1 class="fill__title" id="fTitle">자료 요청</h1>
+        <p class="fill__sub" id="fSub">필요한 자료를 적어 주세요.</p>
+        <div class="fill__chips" id="fChips"></div>
+
+        <div class="progress">
+          <div class="progress__bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="작성 진행률">
+            <i id="progressFill"></i>
+          </div>
+          <div class="progress__meta">
+            <span id="progressText">0개 작성</span>
+            <b id="progressPct">0%</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="fill__note" id="fillNote" hidden>
+        <b>담당자 안내</b>
+        <span id="fillNoteText"></span>
+      </div>
+
+      <div class="qcard" style="margin-top:14px">
+        <div class="qcard__top"><span class="qcard__no">*</span><h3>작성자 이름</h3></div>
+        <p class="qcard__hint">담당자가 누가 보냈는지 알 수 있게 적어 주세요.</p>
+        <label class="sr-only" for="whoName">작성자 이름</label>
+        <input type="text" id="whoName" maxlength="40" placeholder="예: 김민수" autocomplete="name">
+        <label class="sr-only" for="whoContact">연락처 (선택)</label>
+        <input type="text" id="whoContact" maxlength="60" placeholder="연락처 (선택) — 카톡 아이디·전화번호" autocomplete="tel" style="margin-top:8px">
+      </div>
+
+      <div id="itemList"></div>
+
+      <div class="consent">
+        <label for="consent">
+          <input type="checkbox" id="consent">
+          <span>작성한 자료를 의뢰 작업 진행 목적으로 <b id="consentStudio">담당자</b>에게 전달하는 데 동의합니다.</span>
+        </label>
+        <p>
+          입력한 내용은 서버로 전송·저장되지 않고, 이 브라우저와 마지막에 나오는 코드에만 담깁니다.
+          <b>주민등록번호 전체·비밀번호·카드번호는 적지 마세요.</b> 꼭 필요한 서류는 카톡·메일로 따로 보내고 파일명만 적어 주세요.
+        </p>
+      </div>
+
+      <div class="errors" id="errors" role="alert" aria-live="assertive"></div>
+
+      <div class="fill__actions">
+        <button class="btn btn--primary" type="button" id="btnSubmit">작성 완료하고 코드 받기</button>
+      </div>
+      <p class="fill__foot">
+        작성 중인 내용은 이 브라우저에만 자동 저장됩니다. 창을 닫아도 같은 링크로 다시 열면 이어서 쓸 수 있습니다.<br>
+        <span id="itemSummary">항목 0개</span>
+      </p>
+    </section>
+
+    <!-- 결과 -->
+    <section id="resultCard" class="result" hidden>
+      <div class="result__ok">
+        <i>✓</i>
+        <div>
+          <h2>작성이 끝났습니다</h2>
+          <p>아래 코드를 복사해 담당자에게 카톡·메일로 보내 주세요.</p>
+        </div>
+      </div>
+      <div class="result__stats" id="resultStats"></div>
+      <label class="sr-only" for="resultCode">제출 코드</label>
+      <textarea class="result__code" id="resultCode" readonly rows="4"></textarea>
+      <div class="result__send">
+        <button class="btn btn--primary btn--sm" type="button" id="btnCopyCode">코드 복사</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="btnCopySummary">카톡용 요약 복사</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="btnDownloadJson">JSON 저장</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="btnDownloadText">텍스트 저장</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="btnEdit">내용 수정</button>
+      </div>
+      <p class="result__hint" id="resultHint">
+        코드는 <b>JD1</b>로 시작합니다. 길어 보여도 한 번에 복사해 그대로 보내면 됩니다.
+        담당자가 이 코드를 자료담에 넣으면 표로 정리됩니다.
+      </p>
+      <p class="status" id="resultStatus" role="status" aria-live="polite"></p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <strong>자료담</strong> — 고객 자료 수집 링크 (MVP)<br>
+      입력 내용은 서버로 가지 않습니다. 코드를 받은 담당자만 내용을 볼 수 있습니다.
+    </div>
+    <nav aria-label="안내">
+      <a href="index.html">자료담이란</a>
+      <a href="studio.html">요청 만들기</a>
+      <a href="../review-wall/">후기담</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/fill.js"></script>
+</body>
+</html>
