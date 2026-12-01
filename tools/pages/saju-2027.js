@@ -8,6 +8,7 @@ var SAJU = {
   stemsKo: ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'],
   branches: ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'],
   branchesKo: ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'],
+  animals: ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'],
   stemElem: ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'],
   branchElem: ['수', '토', '목', '목', '토', '화', '화', '토', '금', '금', '토', '수'],
   stemYinYang: [1, -1, 1, -1, 1, -1, 1, -1, 1, -1], /* 1 양, -1 음 */
@@ -181,7 +182,7 @@ function sajuAnalyze(opt) {
     strongest: sorted[0],
     weakest: sorted[sorted.length - 1],
     seun: { stem: seunStem, branch: seunBranch, relation: seunRel, branchRelation: seunBranchRel },
-    zodiac: SAJU.branchesKo[yp.branch]
+    zodiac: SAJU.animals[yp.branch]
   };
 }
 

@@ -29,7 +29,7 @@ function renderSaju() {
   html += '<div class="result" style="margin-top:14px">' +
     '<p class="rlabel">일간(나의 중심)</p>' +
     '<p class="rnum">' + SAJU.stems[r.dayStem] + ' <small>' + SAJU.stemsKo[r.dayStem] + ' · ' + r.dayElem + '</small></p>' +
-    '<p class="rsub">' + SAJU.branchesKo[r.year.branch] + '띠 · 태어난 해 간지 ' + SAJU.stems[r.year.stem] + SAJU.branches[r.year.branch] + '년' +
+    '<p class="rsub">' + r.zodiac + '띠 · 태어난 해 간지 ' + SAJU.stems[r.year.stem] + SAJU.branches[r.year.branch] + '년' +
     (r.year.year !== y ? ' (입춘 전 출생으로 ' + r.year.year + '년 간지 적용)' : '') + '</p>' +
     '</div>';
 
