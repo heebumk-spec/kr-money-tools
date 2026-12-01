@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드공방 — 카드뉴스·썸네일 4장 동시에 만드는 무료 스튜디오</title>
+<meta name="description" content="제목·숫자·문구만 입력하면 인스타 카드뉴스(1080×1080), 블로그·유튜브 썸네일(1280×720), 쇼핑몰 상세·배너, 링크 공유 OG 카드가 한 번에 완성됩니다. 서버 없이 브라우저에서만 그리는 무료 카드뉴스·썸네일 생성기.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/card-maker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="카드공방 — 한 번 입력, 4장 완성">
+<meta property="og:description" content="블로그·스토어·SNS 썸네일과 카드뉴스를 테마 6종·레이아웃 4종으로 동시에. 한글 폰트 그대로, PNG 4장 일괄 저장. 무료.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/card-maker/">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/card-maker/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1017">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1017'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f3ce62' font-family='sans-serif' font-weight='700'%3E%EC%B9%B4%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "카드공방 (Card Gongbang)",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Web",
+  "url": "https://heebumk-spec.github.io/kr-money-tools/card-maker/",
+  "description": "제목·부제·핵심 숫자만 입력하면 인스타 카드뉴스, 블로그·유튜브 썸네일, 쇼핑몰 상세·배너, OG 카드를 동시에 만들어 주는 무료 카드뉴스·썸네일 생성기.",
+  "offers": [
+    { "@type": "Offer", "name": "무료", "price": "0", "priceCurrency": "KRW", "description": "기본 템플릿 4종, 테마 6종, 4규격 동시 생성, PNG 저장" },
+    { "@type": "Offer", "name": "프로 (오픈 준비 중)", "priceCurrency": "KRW", "description": "맞춤형 템플릿 세트, 대량 자동화 세팅" }
+  ],
+  "inLanguage": "ko"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "정말 무료인가요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 기본 레이아웃 4종과 테마 6종, 4가지 규격 동시 생성, PNG 저장까지 모두 무료입니다. 회원가입도 없습니다." }},
+    { "@type": "Question", "name": "사진을 올리면 서버로 전송되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이미지는 브라우저 안에서만 그립니다. 입력한 문구도 서버로 보내지 않고, 공유 링크를 직접 만들 때만 주소에 담깁니다." }},
+    { "@type": "Question", "name": "다운로드한 PNG가 흐릿하지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "규격 원본 해상도(예: 1080×1080)로 실제 캔버스에 그린 뒤 PNG로 저장합니다. 화면에서 작게 보여도 저장 파일은 원본 크기입니다." }},
+    { "@type": "Question", "name": "한글 폰트가 깨지지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "Pretendard 웹폰트를 먼저 불러온 뒤 그립니다. 폰트 로딩이 끝나면 미리보기를 자동으로 다시 그립니다." }}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">카</span>카드공방 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#formats">규격</a>
+      <a href="#layouts">레이아웃</a>
+      <a href="#themes">테마</a>
+      <a href="#how">사용법</a>
+      <a href="#pricing">요금제</a>
+    </nav>
+    <a class="btn btn--primary btn--sm topbar__cta" href="studio.html">스튜디오 열기</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">블로그 · 스마트스토어 · 인스타 · 유튜브</span>
+        <h1>한 번 입력하면<br><em>4장이 동시에</em> 나옵니다</h1>
+        <p class="hero__lead">
+          제목·부제·핵심 숫자만 넣으면 <strong>인스타 카드뉴스 · 블로그 썸네일 · 쇼핑몰 배너 · OG 카드</strong>가
+          같은 디자인으로 한 번에 완성됩니다. 설치도, 회원가입도, 서버비도 없습니다.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="studio.html">무료로 만들기</a>
+          <a class="btn btn--ghost" href="#formats">규격 먼저 보기</a>
+        </div>
+        <p class="hero__note">가입 없이 · 브라우저에서만 · PNG 원본 해상도 저장 · 테마 6종</p>
+      </div>
+      <div class="hero__art">
+        <canvas id="heroSample" class="hero__canvas" width="540" height="540" aria-label="카드공방으로 만든 예시 카드뉴스"></canvas>
+        <div class="chips" id="heroThemes" role="group" aria-label="테마 미리보기"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="formats">
+    <div class="container">
+      <div class="section__head">
+        <h2>규격 4종을 한 번에, 쇼핑몰 배너까지</h2>
+        <p>같은 문구와 디자인으로 채널마다 필요한 사이즈를 동시에 뽑습니다. 규격마다 제목 줄 수와 글자 크기를 자동으로 맞춥니다.</p>
+      </div>
+      <div class="grid grid--4">
+        <article class="tile">
+          <canvas class="sample" id="sampleInsta" width="300" height="300" aria-label="1080×1080 인스타 카드뉴스 예시"></canvas>
+          <h3>인스타 카드뉴스</h3>
+          <p>피드 1:1 카드뉴스·상품컷</p>
+          <span class="dims">1080 × 1080</span>
+        </article>
+        <article class="tile">
+          <canvas class="sample" id="sampleThumb" width="300" height="169" aria-label="1280×720 유튜브 썸네일 예시"></canvas>
+          <h3>블로그·유튜브 썸네일</h3>
+          <p>대표 이미지 16:9</p>
+          <span class="dims">1280 × 720</span>
+        </article>
+        <article class="tile">
+          <canvas class="sample" id="sampleShop" width="300" height="300" aria-label="1000×1000 쇼핑몰 상세 예시"></canvas>
+          <h3>쇼핑몰 상세</h3>
+          <p>상품 상세 상단 이미지</p>
+          <span class="dims">1000 × 1000</span>
+        </article>
+        <article class="tile">
+          <canvas class="sample" id="sampleOg" width="300" height="158" aria-label="1200×630 링크 공유 카드 예시"></canvas>
+          <h3>OG 공유 카드</h3>
+          <p>카톡·SNS 링크 미리보기</p>
+          <span class="dims">1200 × 630</span>
+        </article>
+      </div>
+      <p class="small muted" style="margin-top:14px">+ 쇼핑몰 배너 <strong>860 × 400</strong>은 스튜디오에서 쇼핑몰 칸을 배너로 바꾸면 함께 저장됩니다.</p>
+    </div>
+  </section>
+
+  <section class="section" id="layouts">
+    <div class="container">
+      <div class="section__head">
+        <h2>레이아웃 4종 · 테마 6종</h2>
+        <p>재테크 숫자 강조부터 전후 비교, 체크리스트, 특가·후기 인용까지. 테마만 바꿔도 분위기가 완전히 달라집니다.</p>
+      </div>
+      <div class="grid grid--4" id="layoutSamples"></div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="how">
+    <div class="container">
+      <div class="section__head">
+        <h2>3분이면 끝나는 순서</h2>
+        <p>디자인 툴을 배울 필요 없이, 문구만 채우면 됩니다.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>문구 넣기</h3>
+          <p>제목, 부제, 핵심 숫자, CTA 한 줄. 레이아웃에 따라 전후 값·체크리스트·가격이 열립니다.</p>
+        </article>
+        <article class="step">
+          <h3>테마 고르기</h3>
+          <p>다크 골드·클린 화이트·커머스 레드·에메랄드·네이비·파스텔. 4장이 동시에 바뀝니다.</p>
+        </article>
+        <article class="step">
+          <h3>PNG로 저장</h3>
+          <p>한 장씩 저장하거나 4장을 순서대로, 또는 ZIP 한 파일로 받습니다. 원본 해상도 그대로.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="themes">
+    <div class="container">
+      <div class="section__head">
+        <h2>브랜드에 맞춘 6가지 테마</h2>
+        <p>글자·뱃지·버튼 색이 한 세트로 바뀌어 대비가 무너지지 않습니다.</p>
+      </div>
+      <div class="grid grid--3" id="paletteList"></div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="pricing">
+    <div class="container">
+      <div class="section__head">
+        <h2>요금제</h2>
+        <p>지금은 무료 플랜으로 모든 기본 기능을 씁니다. 프로 플랜은 준비 중입니다.</p>
+      </div>
+      <div class="grid grid--2">
+        <article class="plan">
+          <span class="badge-free">무료</span>
+          <div class="plan__price">0원 <small>/ 평생</small></div>
+          <ul>
+            <li>레이아웃 4종 · 테마 6종</li>
+            <li>4규격 동시 생성 (배너 포함 5규격)</li>
+            <li>PNG 개별·일괄·ZIP 저장</li>
+            <li>공유 링크로 설정 저장</li>
+            <li>워터마크 표시/끄기</li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="studio.html">무료로 시작</a>
+          <p class="small muted">회원가입 없음. 입력값은 내 브라우저에만 저장됩니다.</p>
+        </article>
+        <article class="plan plan--pro">
+          <span class="badge-soon">오픈 준비 중</span>
+          <div class="plan__price">맞춤 제작 <small>/ 별도 문의</small></div>
+          <ul>
+            <li>브랜드 전용 템플릿 세트 (로고·컬러·폰트 고정)</li>
+            <li>블로그 1일 3회 발행용 카드 자동 생성 세팅</li>
+            <li>상품 수백 개 일괄 이미지 생성 워크플로</li>
+            <li>쇼핑몰 상세 페이지용 템플릿 커스터마이징</li>
+          </ul>
+          <button class="btn btn--ghost btn--block" type="button" id="proWaitBtn">오픈 알림 자리 (준비 중)</button>
+          <p class="small muted">판매 채널(크몽·스토어)은 심사·준비 후 열립니다. 아래 다른 도구도 함께 써 보세요.</p>
+        </article>
+      </div>
+      <div class="crosslink" style="margin-top:18px">
+        <a href="../review-wall/">
+          <strong>후기담 →</strong>
+          <span>후기를 모아 붙이는 리뷰 위젯. 카드에 인용한 후기를 실제 후기판으로 연결하세요.</span>
+        </a>
+        <a href="../seller-margin.html">
+          <strong>셀러 마진 계산기 →</strong>
+          <span>쿠팡·스마트스토어 수수료와 부가세를 넣어 특가 카드의 실제 남는 돈을 확인하세요.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section__head">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>정말 무료인가요?</summary>
+          <p>네. 레이아웃 4종·테마 6종·4규격 동시 생성·PNG 저장까지 무료입니다. 회원가입도 결제도 없습니다.</p>
+        </details>
+        <details>
+          <summary>입력한 문구나 이미지가 서버로 가나요?</summary>
+          <p>아니요. 모든 그리기는 방문자 브라우저의 캔버스에서만 일어납니다. 입력값은 내 브라우저 저장소에만 남고, 공유 링크를 직접 만들 때만 주소 뒤에 담깁니다.</p>
+        </details>
+        <details>
+          <summary>저장한 PNG가 흐릿하지 않나요?</summary>
+          <p>화면에서는 작게 보여도, 저장은 규격 원본 해상도(1080×1080, 1280×720 등)로 그린 캔버스를 PNG로 뽑습니다.</p>
+        </details>
+        <details>
+          <summary>여러 장을 한 번에 저장할 수 있나요?</summary>
+          <p>전체 PNG 저장(순차 저장)과 ZIP 한 파일 저장을 지원합니다. 브라우저가 연속 다운로드를 막으면 ZIP을 쓰세요.</p>
+        </details>
+        <details>
+          <summary>한글이 깨지지 않나요?</summary>
+          <p>Pretendard 웹폰트를 불러온 뒤 그리고, 로딩이 끝나면 미리보기를 자동으로 다시 그립니다. 폰트가 막힌 환경에서는 시스템 한글 폰트로 대체됩니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <strong>카드공방</strong> — 카드뉴스·썸네일 자동 생성 스튜디오 (MVP)<br>
+      모든 이미지는 방문자 브라우저에서만 생성됩니다. 상표·초상권이 있는 소재는 권리자의 허락을 받고 사용하세요.
+    </div>
+    <nav aria-label="다른 도구">
+      <a href="studio.html">스튜디오</a>
+      <a href="../review-wall/">후기담</a>
+      <a href="../seller-margin.html">셀러 마진 계산기</a>
+      <a href="../">무료 계산기 10종</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/landing.js"></script>
+</body>
+</html>

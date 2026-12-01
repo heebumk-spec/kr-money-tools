@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드공방 스튜디오 — 카드뉴스·썸네일 4장 동시 생성</title>
+<meta name="description" content="제목·부제·핵심 숫자를 넣고 테마를 고르면 인스타 카드뉴스(1080×1080), 블로그·유튜브 썸네일(1280×720), 쇼핑몰 상세·배너, OG 카드가 동시에 만들어집니다. PNG 개별·일괄·ZIP 저장.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/card-maker/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="카드공방 스튜디오 — 한 번 입력, 4장 완성">
+<meta property="og:description" content="레이아웃 4종 · 테마 6종 · 4규격 동시 생성 · PNG 원본 해상도 저장. 무료, 가입 없음.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/card-maker/studio.html">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/card-maker/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1017">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1017'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f3ce62' font-family='sans-serif' font-weight='700'%3E%EC%B9%B4%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">카</span>카드공방</a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">소개</a>
+      <a href="index.html#layouts">레이아웃</a>
+      <a href="index.html#pricing">요금제</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm topbar__cta" href="index.html">← 소개로</a>
+  </div>
+</header>
+
+<main class="studio">
+  <div class="container studio__grid">
+
+    <aside class="panel panel--sticky" aria-label="카드 설정">
+      <div class="panel__section">
+        <div class="panel__title"><h2>1. 레이아웃</h2><span>4종</span></div>
+        <div class="seg seg--4" id="layoutTabs" role="group" aria-label="레이아웃 선택"></div>
+      </div>
+
+      <div class="panel__section">
+        <div class="panel__title"><h2>2. 문구</h2><span>필수 항목만</span></div>
+
+        <div class="field">
+          <label for="fTitle">제목 <span class="count" id="cTitle">0/60</span></label>
+          <textarea id="fTitle" rows="2" maxlength="120" placeholder="예: 월세 세액공제, 이번 달에 챙기세요"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fSubtitle">부제 <span class="count" id="cSubtitle">0/120</span></label>
+          <textarea id="fSubtitle" rows="2" maxlength="240" placeholder="짧은 설명 한 줄"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fBadge">상단 뱃지 <span class="count" id="cBadge">0/24</span></label>
+          <input type="text" id="fBadge" maxlength="48" placeholder="예: 2026 연말정산">
+        </div>
+
+        <div class="field">
+          <label for="fCta">CTA 버튼 문구 <span class="count" id="cCta">0/30</span></label>
+          <input type="text" id="fCta" maxlength="60" placeholder="예: 3초 만에 계산하기">
+        </div>
+      </div>
+
+      <div class="panel__section" data-group="metric">
+        <div class="panel__title"><h2>핵심 숫자</h2><span>숫자 강조형</span></div>
+        <div class="field">
+          <label for="fMetricValue">크게 보여줄 숫자 <span class="count" id="cMetricValue">0/18</span></label>
+          <input type="text" id="fMetricValue" maxlength="36" placeholder="예: 최대 102만원">
+        </div>
+        <div class="field">
+          <label for="fMetricLabel">숫자 설명 <span class="count" id="cMetricLabel">0/40</span></label>
+          <input type="text" id="fMetricLabel" maxlength="80" placeholder="예: 연간 돌려받는 세금">
+        </div>
+      </div>
+
+      <div class="panel__section" data-group="compare" hidden>
+        <div class="panel__title"><h2>전후 비교</h2><span>Before / After</span></div>
+        <div class="field">
+          <label for="fBefore">이전 값 <span class="count" id="cBefore">0/24</span></label>
+          <input type="text" id="fBefore" maxlength="48" placeholder="예: 월 45만원">
+        </div>
+        <div class="field">
+          <label for="fAfter">이후 값 <span class="count" id="cAfter">0/24</span></label>
+          <input type="text" id="fAfter" maxlength="48" placeholder="예: 월 33만원">
+        </div>
+        <div class="field">
+          <label for="fCompareCaption">기준 설명 <span class="count" id="cCompareCaption">0/40</span></label>
+          <input type="text" id="fCompareCaption" maxlength="80" placeholder="예: 전세대출 이자 포함 기준">
+        </div>
+      </div>
+
+      <div class="panel__section" data-group="checklist" hidden>
+        <div class="panel__title"><h2>체크리스트</h2><span>3줄</span></div>
+        <div class="field">
+          <label for="fItem1">항목 1 <span class="count" id="cItem1">0/44</span></label>
+          <input type="text" id="fItem1" maxlength="88" placeholder="예: 총급여 5,500만원 이하인지 확인">
+        </div>
+        <div class="field">
+          <label for="fItem2">항목 2 <span class="count" id="cItem2">0/44</span></label>
+          <input type="text" id="fItem2" maxlength="88" placeholder="예: 계약서·주민등록등본 준비">
+        </div>
+        <div class="field">
+          <label for="fItem3">항목 3 <span class="count" id="cItem3">0/44</span></label>
+          <input type="text" id="fItem3" maxlength="88" placeholder="예: 홈택스에서 3분 신고">
+        </div>
+      </div>
+
+      <div class="panel__section" data-group="product" hidden>
+        <div class="panel__title"><h2>특가·리뷰</h2><span>상품 카드</span></div>
+        <div class="field">
+          <label for="fPrice">판매가 <span class="count" id="cPrice">0/18</span></label>
+          <input type="text" id="fPrice" maxlength="36" placeholder="예: 9,900원">
+        </div>
+        <div class="field">
+          <label for="fWas">정가(취소선) <span class="count" id="cWas">0/18</span></label>
+          <input type="text" id="fWas" maxlength="36" placeholder="예: 29,000원">
+        </div>
+        <div class="field">
+          <label for="fQuote">후기 인용 <span class="count" id="cQuote">0/120</span></label>
+          <textarea id="fQuote" rows="2" maxlength="240" placeholder="예: &quot;정산 실수 3년치를 한 번에 잡았습니다.&quot;"></textarea>
+        </div>
+        <div class="field">
+          <label for="fRating">별점 <span class="count">0~5</span></label>
+          <input type="number" id="fRating" min="0" max="5" step="0.1" inputmode="decimal" placeholder="4.8">
+        </div>
+      </div>
+
+      <div class="panel__section">
+        <div class="panel__title"><h2>3. 테마</h2><span>6종</span></div>
+        <div class="themes" id="themeGrid" role="group" aria-label="테마 선택"></div>
+        <p class="hint">테마를 바꾸면 글자·뱃지·버튼 색이 한 세트로 바뀝니다.</p>
+      </div>
+
+      <div class="panel__section">
+        <div class="panel__title"><h2>4. 저장 설정</h2><span></span></div>
+        <div class="field">
+          <span class="switch">
+            <input type="checkbox" id="fWatermark">
+            <label for="fWatermark" style="margin:0;font-weight:600">워터마크 표시 (무료 기본)</label>
+          </span>
+          <p class="hint">끄면 카드 오른쪽 아래의 작은 &lsquo;카드공방&rsquo; 표시가 빠집니다.</p>
+        </div>
+        <div class="field">
+          <label for="fShopVariant">쇼핑몰 칸 규격</label>
+          <select id="fShopVariant" style="width:100%;padding:10px 12px;border:1px solid #e3e8ef;border-radius:10px;background:#fcfdff">
+            <option value="shop">상세 이미지 1000 × 1000 (1:1)</option>
+            <option value="shopBanner">배너 860 × 400</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel__section">
+        <div class="panel__title"><h2>5. 내보내기</h2><span id="exportCount">4장</span></div>
+        <div class="export">
+          <div class="export__row">
+            <button class="btn btn--primary btn--sm" type="button" id="btnAll">전체 PNG 저장</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="btnZip">ZIP 한 파일</button>
+          </div>
+          <div class="export__row">
+            <button class="btn btn--ghost btn--sm" type="button" id="btnShare">공유 링크 복사</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="btnReset">예시로 되돌리기</button>
+          </div>
+          <p class="hint">전체 PNG는 브라우저가 막을 수 있습니다. 그때는 ZIP을 쓰세요.</p>
+        </div>
+        <div class="pro-box" style="margin-top:12px">
+          <strong>프로: 맞춤 템플릿 · 대량 자동화</strong>
+          <p>브랜드 전용 템플릿 세트와 상품 수백 개 일괄 생성 세팅은 오픈 준비 중입니다.</p>
+          <a class="btn btn--ghost btn--sm btn--block" href="index.html#pricing">준비 상황 보기</a>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stage" aria-label="미리보기">
+      <div class="stage__head">
+        <div>
+          <h1>미리보기 4장</h1>
+          <p>입력하는 대로 원본 해상도로 다시 그립니다. 화면에서는 작게 보여도 저장은 원본 크기입니다.</p>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">준비됨</p>
+      </div>
+
+      <div class="previews">
+        <article class="preview">
+          <div class="preview__body"><canvas id="cv-insta" width="1080" height="1080" aria-label="인스타 카드뉴스 미리보기"></canvas></div>
+          <div class="preview__foot">
+            <div class="preview__meta"><strong>인스타 카드뉴스</strong><span id="meta-insta">1080 × 1080</span></div>
+            <button class="btn btn--ghost btn--sm" type="button" data-download="insta">PNG</button>
+          </div>
+        </article>
+
+        <article class="preview">
+          <div class="preview__body"><canvas id="cv-thumb" width="1280" height="720" aria-label="블로그·유튜브 썸네일 미리보기"></canvas></div>
+          <div class="preview__foot">
+            <div class="preview__meta"><strong>블로그·유튜브 썸네일</strong><span id="meta-thumb">1280 × 720</span></div>
+            <button class="btn btn--ghost btn--sm" type="button" data-download="thumb">PNG</button>
+          </div>
+        </article>
+
+        <article class="preview">
+          <div class="preview__body"><canvas id="cv-shop" width="1000" height="1000" aria-label="쇼핑몰 상세 이미지 미리보기"></canvas></div>
+          <div class="preview__foot">
+            <div class="preview__meta"><strong id="shopSlotName">쇼핑몰 상세</strong><span id="meta-shop">1000 × 1000</span></div>
+            <button class="btn btn--ghost btn--sm" type="button" data-download="shop">PNG</button>
+          </div>
+        </article>
+
+        <article class="preview">
+          <div class="preview__body"><canvas id="cv-og" width="1200" height="630" aria-label="링크 공유 OG 카드 미리보기"></canvas></div>
+          <div class="preview__foot">
+            <div class="preview__meta"><strong>링크 공유 OG 카드</strong><span id="meta-og">1200 × 630</span></div>
+            <button class="btn btn--ghost btn--sm" type="button" data-download="og">PNG</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="note" style="margin-top:14px">
+        저장 파일 이름은 제목에서 만들어집니다. 문구는 브라우저에만 저장되고 서버로 보내지 않습니다.
+        다른 도구: <a href="../review-wall/">후기담</a> · <a href="../seller-margin.html">셀러 마진 계산기</a>
+      </p>
+    </section>
+  </div>
+</main>
+
+<script src="assets/core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>
