@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문서한장 스튜디오 — 견적서·거래명세서·청구서 만들기</title>
+<meta name="description" content="상호와 품목만 적으면 견적서·거래명세서·청구서가 한국 표준 양식으로 완성됩니다. 부가세 별도·포함·3.3% 원천징수 자동 계산, 한글 금액 표기, 전자 직인, A4 인쇄·PDF 저장까지 무료.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/quote-maker/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="문서한장 스튜디오 — 3분 만에 견적서 한 장">
+<meta property="og:description" content="문서 종류 3종 · 세무 계산 3종 · 자동 직인 · A4 PDF. 서버·회원가입 없이 브라우저에서만 동작합니다.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/quote-maker/studio.html">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/quote-maker/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3f8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d3f8f'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%E6%96%87%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="page-studio">
+
+<header class="topbar no-print">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">文</span>문서한장 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">소개</a>
+      <a href="index.html#types">문서 3종</a>
+      <a href="index.html#tax">세무 계산</a>
+      <a href="index.html#pricing">요금제</a>
+      <a href="../client-intake/">자료담</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm topbar__cta" href="#preview">미리보기</a>
+  </div>
+</header>
+
+<main class="studio">
+  <div class="container">
+
+    <div class="studio__head no-print">
+      <div>
+        <h1>3분 만에 <span class="hl">문서 한 장</span></h1>
+        <p class="studio__sub">상호·품목·금액만 적으면 부가세와 3.3% 원천징수까지 계산해 한국 표준 양식으로 만들어 줍니다. 작성 내용은 이 브라우저에만 자동 저장됩니다.</p>
+      </div>
+      <p class="savestate"><span id="saveStatus" class="savestate__text">자동 저장 켜짐</span></p>
+    </div>
+
+    <div class="studio__grid">
+
+      <!-- ============================ 편집 ============================ -->
+      <section class="editor no-print" aria-label="문서 편집">
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">1</span> 문서 종류</h2>
+            <p class="card__hint">같은 내용으로 견적서 → 거래명세서 → 청구서로 바로 바꿀 수 있습니다.</p>
+          </div>
+          <div class="seg" role="group" aria-label="문서 종류 선택">
+            <button type="button" class="seg__btn" id="typeQuote" data-type="quote" aria-pressed="true">견적서</button>
+            <button type="button" class="seg__btn" id="typeStatement" data-type="statement" aria-pressed="false">거래명세서</button>
+            <button type="button" class="seg__btn" id="typeInvoice" data-type="invoice" aria-pressed="false">청구서</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">2</span> 세무 계산</h2>
+            <p class="card__hint" id="taxDesc">일반과세자 — 공급가액에 10% 부가세를 더해 청구합니다.</p>
+          </div>
+          <div class="seg seg--3" role="group" aria-label="세무 계산 방식">
+            <button type="button" class="seg__btn" id="taxSeparate" data-tax="separate" aria-pressed="true">부가세 10% 별도</button>
+            <button type="button" class="seg__btn" id="taxIncluded" data-tax="included" aria-pressed="false">부가세 포함</button>
+            <button type="button" class="seg__btn" id="taxWithholding" data-tax="withholding" aria-pressed="false">3.3% 원천징수</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">3</span> 업종 샘플로 채우기</h2>
+            <p class="card__hint">품목·상호·비고 예시가 한 번에 들어갑니다. 숫자만 내 것으로 바꾸세요.</p>
+          </div>
+          <div class="chips" id="presetChips" role="group" aria-label="업종 샘플">
+            <button type="button" class="chip" id="presetDesign" data-preset="design" aria-pressed="false">🎨 디자인·영상 외주</button>
+            <button type="button" class="chip" id="presetDev" data-preset="dev" aria-pressed="false">💻 웹·앱 개발</button>
+            <button type="button" class="chip" id="presetMarketing" data-preset="marketing" aria-pressed="false">📈 마케팅·블로그 대행</button>
+            <button type="button" class="chip" id="presetConsult" data-preset="consult" aria-pressed="false">🎓 프리랜서 강의·컨설팅</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">공급자 <span class="card__badge">내 정보</span></h2>
+            <p class="card__hint">한 번 적으면 다음 문서에도 그대로 남습니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">상호</span>
+              <input type="text" id="sName" autocomplete="organization" placeholder="예: 스튜디오 봄"></label>
+            <label class="field"><span class="field__label">대표자</span>
+              <input type="text" id="sOwner" autocomplete="name" placeholder="예: 김봄"></label>
+            <label class="field"><span class="field__label">사업자등록번호</span>
+              <input type="text" id="sBizNo" inputmode="numeric" placeholder="000-00-00000"></label>
+            <label class="field"><span class="field__label">연락처</span>
+              <input type="tel" id="sPhone" autocomplete="tel" placeholder="010-0000-0000"></label>
+          </div>
+          <label class="field"><span class="field__label">사업장 주소</span>
+            <input type="text" id="sAddr" autocomplete="street-address" placeholder="예: 서울 마포구 월드컵로 12, 3층"></label>
+          <label class="field"><span class="field__label">입금 계좌</span>
+            <input type="text" id="sAccount" placeholder="예: 국민은행 123456-01-234567 (예금주 김봄)"></label>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">받는 곳 <span class="card__badge">고객사</span></h2>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">상호</span>
+              <input type="text" id="rName" placeholder="예: (주)온도커피"></label>
+            <label class="field"><span class="field__label">담당자</span>
+              <input type="text" id="rOwner" placeholder="예: 박서연"></label>
+            <label class="field"><span class="field__label">사업자번호 <em>(선택)</em></span>
+              <input type="text" id="rBizNo" inputmode="numeric" placeholder="000-00-00000"></label>
+            <label class="field"><span class="field__label">주소 <em>(선택)</em></span>
+              <input type="text" id="rAddr" placeholder="예: 서울 성동구 성수이로 45"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">문서 정보</h2>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">문서번호</span>
+              <input type="text" id="dNo" placeholder="Q-20261201-01"></label>
+            <label class="field"><span class="field__label" id="dDateLabel">견적일자</span>
+              <input type="date" id="dDate"></label>
+          </div>
+          <label class="field"><span class="field__label">문서 제목</span>
+            <input type="text" id="dTitle" placeholder="예: 브랜드 디자인·영상 제작 견적"></label>
+          <label class="field"><span class="field__label" id="dExtraLabel">유효기간</span>
+            <input type="text" id="dExtra" placeholder="예: 2026-12-15까지"></label>
+          <div class="chips chips--sm" role="group" aria-label="유효기간 빠른 선택">
+            <button type="button" class="chip chip--ghost" id="days7" data-days="7">7일 뒤까지</button>
+            <button type="button" class="chip chip--ghost" id="days15" data-days="15">15일 뒤까지</button>
+            <button type="button" class="chip chip--ghost" id="days30" data-days="30">30일 뒤까지</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">품목</h2>
+            <p class="card__hint">수량과 단가를 넣으면 합계·부가세가 바로 계산됩니다. <span id="freeLimitNote">무료 플랜 품목 1 / 10개</span></p>
+          </div>
+          <div class="item-head" aria-hidden="true">
+            <span>No</span><span>품명 · 규격</span><span>수량 × 단가</span><span>금액</span><span></span>
+          </div>
+          <div id="itemRows" class="item-rows"></div>
+          <button type="button" class="btn btn--soft btn--block" id="btnAddItem">+ 품목 추가</button>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">비고 · 안내 문구</h2>
+          </div>
+          <label class="field"><span class="field__label">비고</span>
+            <textarea id="dNote" rows="4" placeholder="작업 기간, 수정 횟수, 별도 비용 등"></textarea></label>
+          <label class="field"><span class="field__label">문서 맨 아래 문구</span>
+            <textarea id="dFooter" rows="2"></textarea></label>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">전자 직인</h2>
+            <p class="card__hint" id="stampHint">대표자명을 입력하면 직인이 만들어집니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="switch"><input type="checkbox" id="stampShow" checked> <span>직인 찍기</span></label>
+            <label class="field field--inline"><span class="field__label">모양</span>
+              <select id="stampShape">
+                <option value="circle">원형 (개인 인감)</option>
+                <option value="square">사각 (법인 직인)</option>
+              </select></label>
+          </div>
+          <label class="field"><span class="field__label">직인 글자 <em>(비우면 대표자명)</em></span>
+            <input type="text" id="stampText" maxlength="8" placeholder="예: 김봄 / 스튜디오봄"></label>
+        </div>
+
+      </section>
+
+      <!-- ============================ 미리보기 ============================ -->
+      <aside class="preview" id="preview" aria-label="미리보기">
+        <div class="preview__bar no-print">
+          <div class="preview__meta">
+            <span class="pill" id="previewType">견적서</span>
+            <span class="pill pill--ghost" id="previewMode">VAT 별도</span>
+          </div>
+          <div class="preview__tools">
+            <button type="button" class="btn btn--primary btn--sm" id="btnPrint">인쇄 · PDF 저장</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnCopyKakao">카톡 문구 복사</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnSaveJson">JSON 저장</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnImportOpen" aria-expanded="false">불러오기</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnNewDoc">새 문서</button>
+          </div>
+        </div>
+
+        <p class="status no-print" id="status" role="status" aria-live="polite"></p>
+
+        <div class="sheet-wrap">
+          <div id="docSheet"></div>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>계산 요약 <span class="sidecard__count" id="summaryCount">품목 0건</span></h2>
+            <p class="sidecard__korean" id="summaryKorean">일금 영원정</p>
+          </div>
+          <div class="summary" id="summaryBody"></div>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>확인할 것 <span class="sidecard__count" id="warnCount"></span></h2>
+          </div>
+          <div class="hints" id="warnList"></div>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>카톡·메일로 보낼 문구</h2>
+          </div>
+          <textarea id="kakaoPreview" class="kakao" rows="8" readonly aria-label="카톡·메일용 안내 문구"></textarea>
+        </div>
+
+        <div class="sidecard no-print" id="importPanel" hidden>
+          <div class="sidecard__head">
+            <h2>저장한 문서 불러오기</h2>
+            <p class="sidecard__sub">JSON 저장으로 내려받은 파일 내용을 붙여넣거나 파일을 고르세요.</p>
+          </div>
+          <textarea id="jsonInput" class="kakao" rows="5" aria-label="저장한 문서 JSON" placeholder='{"app":"docuhanjang", ... }'></textarea>
+          <div class="import__row">
+            <button type="button" class="btn btn--primary btn--sm" id="btnImport">불러오기</button>
+            <label class="filepick">파일 선택<input type="file" id="jsonFile" accept="application/json,.json"></label>
+          </div>
+          <p class="hint" id="importStatus"></p>
+        </div>
+
+        <p class="printnote no-print">인쇄 창에서 <b>PDF로 저장</b>을 고르면 A4 한 장짜리 PDF가 됩니다. 여백은 기본값(없음/기본)으로 두세요.</p>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer no-print">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand"><span class="brand__mark brand__mark--sm">文</span> 문서한장</p>
+      <p class="footer__note">프리랜서·1인사업자를 위한 무료 문서 도구. 서버·회원가입 없이 브라우저에서만 동작합니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="관련 도구">
+      <a href="index.html">소개·요금제</a>
+      <a href="../client-intake/">자료담 — 고객 자료 수집</a>
+      <a href="../seller-margin.html">판매마진 계산기</a>
+      <a href="../review-wall/">후기담 — 후기 위젯</a>
+      <a href="../">무료 계산기 10종</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>
