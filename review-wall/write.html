@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>후기 남기기 · 후기담</title>
+<meta name="description" content="판매자에게 받은 링크로 30초 만에 후기를 남겨 주세요. 별점과 좋았던 점을 고르면 됩니다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/widget.css">
+<style>
+  .write-page { background: var(--bg-soft); min-height: 100vh; padding: 24px 0 64px; }
+  .write-wrap { max-width: 620px; margin: 0 auto; padding: 0 16px; }
+  .write-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); }
+  .write-head { margin-bottom: 20px; }
+  .write-head .eyebrow { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .write-head h1 { font-size: 22px; margin-top: 4px; }
+  .write-head p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .star-row { display: flex; gap: 6px; }
+  .star-row button { font-size: 34px; line-height: 1; border: 0; background: none; color: #d1d5db; cursor: pointer; padding: 0 2px; }
+  .star-row button.is-on { color: #f59e0b; }
+  .write-card .field { margin-bottom: 18px; }
+  .write-card input[type="text"], .write-card textarea {
+    width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px;
+  }
+  .write-card textarea { min-height: 120px; resize: vertical; }
+  .write-card input:focus, .write-card textarea:focus { outline: 2px solid #c7d2fe; border-color: var(--accent); }
+  .write-result { margin-top: 18px; }
+  .write-result textarea {
+    width: 100%; min-height: 80px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px;
+    padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: #0f172a; color: #e2e8f0;
+  }
+  .error-text { color: #b91c1c; font-size: 13px; margin-top: 8px; display: none; }
+  .error-text.is-on { display: block; }
+  .done-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+</style>
+</head>
+<body class="write-page">
+<div class="write-wrap">
+  <div class="write-card" id="writeCard">
+    <div class="write-head">
+      <div class="eyebrow" id="sellerLine">후기담</div>
+      <h1 id="askTitle">후기를 남겨 주세요</h1>
+      <p id="askSub">별점을 고르고, 좋았던 점을 눌러 주세요. 30초면 끝납니다.</p>
+    </div>
+
+    <div id="formArea">
+      <div class="field">
+        <span class="field-label">별점 <span class="muted small">(필수)</span></span>
+        <div class="star-row" id="starRow" role="group" aria-label="별점 선택"></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">좋았던 점 <span class="muted small">(여러 개 선택 가능)</span></span>
+        <div class="chip-picker" id="chipRow"></div>
+      </div>
+
+      <div class="field">
+        <label for="nameInput">이름 <span class="muted small">(이니셜도 괜찮아요)</span></label>
+        <input id="nameInput" type="text" maxlength="24" placeholder="예: 김서연 / 김○○" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="bodyInput">후기 내용 <span class="muted small">(필수)</span></label>
+        <textarea id="bodyInput" maxlength="600" placeholder="어떤 점이 도움이 됐는지 편하게 적어 주세요. 아쉬웠던 점도 좋습니다."></textarea>
+        <div class="hint"><span id="bodyCount">0</span> / 600자</div>
+      </div>
+
+      <div class="field">
+        <div class="consent-row" id="consentRow">
+          <input type="checkbox" id="consentInput">
+          <label for="consentInput">
+            <strong>[필수]</strong> 후기 내용과 이름을 판매자의 후기 페이지에 <strong>공개</strong>하는 데 동의합니다.
+            <br><span class="muted">수집·이용 목적: 후기 전시 / 보유 기간: 판매자 삭제 시까지 / 동의 철회: 판매자에게 요청하면 즉시 비공개 처리</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn--primary btn--block" id="submitBtn" type="button">후기 남기기</button>
+      <p class="error-text" id="errorText" role="alert"></p>
+      <p class="hint center" style="margin-top:12px">작성한 후기는 먼저 미리보기로 보여 드리고, 그다음 판매자에게 전달됩니다.</p>
+    </div>
+
+    <div id="resultArea" hidden>
+      <p class="done-title">후기가 완성됐어요 🎉</p>
+      <p class="muted small">아래 <strong>후기 코드</strong>를 복사해서 판매자에게 카톡으로 보내 주세요. 판매자가 이 코드를 붙여넣으면 후기 페이지에 올라갑니다.</p>
+      <div class="write-result">
+        <div id="previewCard"></div>
+        <textarea id="codeBox" readonly aria-label="후기 코드"></textarea>
+        <div class="export__row">
+          <button class="btn btn--primary btn--sm" id="copyCode" type="button">후기 코드 복사</button>
+          <button class="btn btn--ghost btn--sm" id="shareCode" type="button">카톡·문자로 보내기</button>
+          <button class="btn btn--ghost btn--sm" id="editAgain" type="button">다시 고치기</button>
+        </div>
+        <p class="hint">보내는 앱이 열리지 않으면 코드를 길게 눌러 복사한 뒤 메시지에 붙여넣어 주세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="center small muted" style="margin-top:16px">
+    이 후기 폼은 <a href="index.html" style="color:var(--accent);text-decoration:none">후기담</a>으로 만들었습니다.
+  </p>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/write.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>후기 위젯 · 후기담</title>
+<link rel="stylesheet" href="assets/widget.css">
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { padding: 6px; }
+  .hd-widget-error { font-family: system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif; font-size: 13px; color: #64748b; padding: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="widgetRoot"></div>
+<script src="assets/core.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function readCfg() {
+    var hash = location.hash.replace(/^#/, '');
+    var match = /(?:^|&)d=([^&]+)/.exec(hash) || /[?&]d=([^&]+)/.exec(location.search);
+    if (!match) return null;
+    try {
+      return HD.decode(decodeURIComponent(match[1]));
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function postHeight() {
+    if (window.parent === window) return;
+    var height = Math.ceil(document.documentElement.scrollHeight);
+    try {
+      window.parent.postMessage({ type: 'hugidam:height', height: height }, '*');
+    } catch (err) { /* 부모 창이 없으면 무시 */ }
+  }
+
+  var cfg = readCfg();
+  var root = document.getElementById('widgetRoot');
+
+  if (!cfg) {
+    root.innerHTML = '<p class="hd-widget-error">후기 위젯 설정을 찾을 수 없습니다. 판매자에게 코드를 다시 요청해 주세요.</p>';
+    postHeight();
+    return;
+  }
+
+  var mode = new URLSearchParams(location.search).get('mode');
+  if (mode === 'grid' || mode === 'carousel' || mode === 'badge') {
+    cfg.layout = mode;
+  }
+
+  root.innerHTML = HD.render(cfg, { href: HD.buildUrl(location.href, 'view.html', cfg) });
+  HD.bindCarousel(root);
+
+  // 링크는 새 창에서, 위젯 안에서 페이지가 이동하지 않게 합니다.
+  root.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+  });
+
+  postHeight();
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { postHeight(); }).observe(document.body);
+  } else {
+    setInterval(postHeight, 800);
+  }
+})();
+</script>
+</body>
+</html>

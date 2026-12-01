@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>후기담 스튜디오 — 후기 위젯 만들기</title>
+<meta name="description" content="후기를 입력하면 Wall of Love·캐러셀·배지 위젯이 실시간으로 만들어집니다. 공유 링크와 iframe 코드를 바로 복사하세요.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/widget.css">
+</head>
+<body class="studio-page">
+
+<header class="studio-top">
+  <div class="container studio-top__inner">
+    <a class="brand" href="index.html" style="font-size:16px"><span class="brand__mark">”</span>후기담</a>
+    <span class="muted small">스튜디오</span>
+    <span class="save-state" id="saveState">자동 저장 켜짐</span>
+    <div class="studio-top__actions">
+      <button class="btn btn--ghost btn--sm" type="button" id="pasteCodeBtn">후기 코드 붙여넣기</button>
+      <button class="btn btn--ghost btn--sm" type="button" id="exportJsonBtn">JSON 내보내기</button>
+      <label class="btn btn--ghost btn--sm" for="importFile" style="cursor:pointer">불러오기</label>
+      <input type="file" id="importFile" accept="application/json,.json" class="sr-only">
+      <button class="btn btn--ghost btn--sm" type="button" id="resetBtn">샘플로 되돌리기</button>
+    </div>
+  </div>
+</header>
+
+<main class="container studio-shell">
+  <!-- ================= 좌: 편집 ================= -->
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <section class="panel">
+      <div class="panel__head"><h2>후기판 설정</h2><span class="muted">저장은 이 브라우저에만</span></div>
+      <div class="panel__body">
+        <div class="field-row">
+          <div class="field">
+            <label for="sellerInput">판매자 · 브랜드명</label>
+            <input id="sellerInput" type="text" maxlength="40" placeholder="예: AI Rich Lab">
+          </div>
+          <div class="field">
+            <label for="productInput">상품명</label>
+            <input id="productInput" type="text" maxlength="60" placeholder="예: 크몽 전자책 템플릿">
+          </div>
+        </div>
+        <div class="field">
+          <label for="headlineInput">후기판 제목</label>
+          <input id="headlineInput" type="text" maxlength="90" placeholder="예: 수강생이 남긴 후기">
+          <div class="hint">비워 두면 “고객 후기”로 표시됩니다.</div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="accentInput">강조 색</label>
+            <input id="accentInput" type="color" value="#4f46e5" style="width:100%;height:42px;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff">
+          </div>
+          <div class="field">
+            <span class="field-label">플랜</span>
+            <div class="seg" id="planSeg">
+              <button type="button" data-plan="free" class="is-on">무료</button>
+              <button type="button" data-plan="standard">스탠다드</button>
+            </div>
+            <div class="hint" id="planHint">무료: 후기 10개까지 · 워터마크</div>
+            <label class="hint" style="display:flex;align-items:center;gap:6px;margin-top:6px">
+              <input type="checkbox" id="wmToggle" checked disabled> 워터마크 표시
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="askInput">후기 요청 문구 <span class="muted small">(수집 링크를 보낼 때 고객이 보는 제목)</span></label>
+          <input id="askInput" type="text" maxlength="120" placeholder="예: AI Rich Lab 전자책, 어떠셨나요?">
+        </div>
+        <div class="export__row" style="margin-top:4px">
+          <button class="btn btn--primary btn--sm" type="button" id="collectBtn">수집 링크 복사</button>
+          <a class="btn btn--ghost btn--sm" id="collectOpen" href="write.html" target="_blank" rel="noopener">미리 열어보기</a>
+        </div>
+        <p class="hint" style="margin-top:8px">이 링크를 카톡·문자로 보내면 고객이 후기를 쓰고 <strong>후기 코드</strong>를 돌려줍니다. 위쪽 “후기 코드 붙여넣기”로 추가하세요.</p>
+
+        <div class="notice notice--warn" id="watermarkNotice" style="margin-top:14px">
+          무료 플랜은 후기 10개까지 표시되고 위젯에 “후기담으로 수집” 표시가 붙습니다.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>후기 목록</h2>
+        <span class="muted" id="reviewCount">0개</span>
+        <button class="btn btn--primary btn--sm" type="button" id="addReviewBtn" style="margin-left:auto">+ 후기 추가</button>
+      </div>
+      <div class="panel__body">
+        <div class="review-list" id="reviewList"></div>
+        <p class="hint" style="margin-top:12px">공개 동의에 체크하지 않은 후기는 위젯에 나오지 않습니다. 숨김 처리한 후기도 표시되지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head"><h2>설치 가이드</h2></div>
+      <div class="panel__body">
+        <p class="small" style="color:var(--ink-soft)">
+          <strong>1. 내 홈페이지·티스토리·워드프레스</strong> — 오른쪽 <em>iframe(자동 높이)</em> 코드를 HTML 편집 모드에 붙여넣습니다.<br>
+          <strong>2. 노션</strong> — <code>/embed</code> 입력 후 <em>공유 링크</em>를 붙여넣습니다.<br>
+          <strong>3. 크몽·스마트스토어·리틀리·네이버 블로그</strong> — iframe이 막히므로 <em>공유 링크</em>나 <em>배지 HTML</em>을 씁니다.<br>
+          <strong>4. 인스타그램</strong> — 프로필 링크에 <em>공유 링크</em>를 넣습니다.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 우: 미리보기 ================= -->
+  <div class="preview-panel">
+    <section class="panel">
+      <div class="panel__head">
+        <h2>미리보기</h2>
+        <div class="seg" id="layoutSeg">
+          <button type="button" data-layout="grid" class="is-on">Wall of Love</button>
+          <button type="button" data-layout="carousel">캐러셀</button>
+          <button type="button" data-layout="badge">배지</button>
+        </div>
+        <div class="seg" id="deviceSeg" style="margin-left:auto">
+          <button type="button" data-device="pc" class="is-on">PC</button>
+          <button type="button" data-device="mobile">모바일</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-frame" id="previewFrame">
+          <div id="previewHost"></div>
+        </div>
+      </div>
+      <div class="stats">
+        <span>공개 후기 <b id="statCount">0</b></span>
+        <span>평균 별점 <b id="statAvg">—</b></span>
+        <span>전체 글자 <b id="statChars">0</b></span>
+        <span>플랜 <b id="statPlan">무료</b></span>
+      </div>
+
+      <div class="export">
+        <h3>코드 · 링크</h3>
+        <div class="seg" id="exportSeg" style="margin:8px 0 10px">
+          <button type="button" data-export="link" class="is-on">공유 링크</button>
+          <button type="button" data-export="iframe">iframe</button>
+          <button type="button" data-export="auto">자동 높이</button>
+          <button type="button" data-export="badge">배지 HTML</button>
+        </div>
+        <textarea id="exportBox" readonly rows="4" aria-label="내보낼 코드"></textarea>
+        <div class="export__row">
+          <button class="btn btn--primary btn--sm" type="button" id="copyExportBtn">복사</button>
+          <a class="btn btn--ghost btn--sm" id="openExportLink" href="#" target="_blank" rel="noopener">새 창에서 열기</a>
+          <span class="hint" id="exportHint"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:18px">
+      <div class="panel__body">
+        <p class="notice">
+          <strong>서버 없이 동작합니다.</strong> 후기 데이터는 이 브라우저(localStorage)와 공유 링크 자체에 담깁니다.
+          링크를 잃지 않도록 <em>JSON 내보내기</em>로 백업해 두세요.
+        </p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>
