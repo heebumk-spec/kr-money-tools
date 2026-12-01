@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약관한장 스튜디오 — 개인정보처리방침·이용약관·환불규정 3분 생성</title>
+<meta name="description" content="상호와 수집 항목만 고르면 개인정보처리방침·서비스 이용약관·교환/환불/배송 규정이 한 번에 완성됩니다. 업종 프리셋 4종, 실시간 미리보기, 텍스트·마크다운·HTML 복사, A4 인쇄·PDF, 단독 HTML 저장까지 무료. 서버 저장 없이 브라우저에서만 동작합니다.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/terms-maker/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="약관한장 스튜디오 — 약관 3종을 한 번에">
+<meta property="og:description" content="개인정보처리방침·이용약관·환불규정을 3분에. 업종 프리셋 4종, 복사·PDF·HTML 내보내기. 회원가입·서버 저장 없이 브라우저에서만.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/terms-maker/studio.html">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/terms-maker/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b4d6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4d6b'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%23ffffff' font-family='serif' font-weight='700'%3E%E7%B4%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="page-studio">
+
+<div class="legalbar no-print">
+  <div class="container legalbar__inner">
+    <b>참고용 초안</b>
+    <span>본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며, 법률 자문이 아닙니다. 실제 서비스 적용 전 업종별 특수 규정 및 최신 법령 준수 여부를 전문가와 확인하세요.</span>
+  </div>
+</div>
+
+<header class="topbar no-print">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">約</span>약관한장 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">소개</a>
+      <a href="index.html#docs">문서 3종</a>
+      <a href="index.html#presets">업종 4종</a>
+      <a href="index.html#pricing">무료·맞춤</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm topbar__cta" href="#preview">미리보기</a>
+  </div>
+</header>
+
+<main class="studio">
+  <div class="container">
+
+    <div class="studio__head no-print">
+      <div>
+        <h1>약관 3종을 <span class="hl">한 번에</span></h1>
+        <p class="studio__sub">상호·연락처와 수집 항목만 고르면 개인정보처리방침·이용약관·교환/환불/배송 규정이 동시에 만들어집니다. 작성 내용은 이 브라우저에만 자동 저장되고 서버로 전송되지 않습니다.</p>
+      </div>
+      <p class="savestate"><span id="saveStatus">자동 저장 켜짐</span></p>
+    </div>
+
+    <div class="studio__grid">
+
+      <!-- ============================ 편집 ============================ -->
+      <section class="editor no-print" aria-label="약관 정보 입력">
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">1</span> 문서와 업종</h2>
+            <p class="card__hint">만들 문서를 고르고, 가까운 업종을 누르면 그 업종에 필요한 조항과 기본값이 채워집니다.</p>
+          </div>
+          <div class="checks" role="group" aria-label="생성할 문서">
+            <label class="check" for="docPrivacy"><input type="checkbox" id="docPrivacy" data-doc="privacy" checked> <span>개인정보처리방침<small>수집 항목·위탁·파기</small></span></label>
+            <label class="check" for="docTerms"><input type="checkbox" id="docTerms" data-doc="terms" checked> <span>서비스 이용약관<small>회원·서비스·책임</small></span></label>
+            <label class="check" for="docCommerce"><input type="checkbox" id="docCommerce" data-doc="commerce" checked> <span>교환·환불·배송 규정<small>청약철회·환급</small></span></label>
+          </div>
+          <div class="chips chips--sm" id="presetChips" role="group" aria-label="업종 프리셋">
+            <button type="button" class="chip" id="presetShop" data-preset="shop" aria-pressed="true">🛍️ 쇼핑몰·스마트스토어</button>
+            <button type="button" class="chip" id="presetSaas" data-preset="saas" aria-pressed="false">🧩 1인 SaaS·웹서비스</button>
+            <button type="button" class="chip" id="presetDigital" data-preset="digital" aria-pressed="false">📚 디지털 콘텐츠·강의</button>
+            <button type="button" class="chip" id="presetOffline" data-preset="offline" aria-pressed="false">🏪 매장·예약제</button>
+          </div>
+          <button type="button" class="btn btn--soft btn--block" id="btnSample" style="margin-top:10px">예시 값으로 채워 보기</button>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">2</span> 사업자 정보 <span class="card__badge">표시사항</span></h2>
+            <p class="card__hint">전자상거래법 제13조 표시사항입니다. 비워 둔 항목은 문서에 “(미입력)”으로 나오고 확인 목록에 표시됩니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">상호(사업자명) *</span>
+              <input type="text" id="bizName" data-bind="biz.name" autocomplete="organization" placeholder="예: 하루상회"></label>
+            <label class="field"><span class="field__label">대표자명 *</span>
+              <input type="text" id="bizOwner" data-bind="biz.owner" autocomplete="name" placeholder="예: 최민지"></label>
+            <label class="field"><span class="field__label">사업자등록번호 <em>(선택)</em></span>
+              <input type="text" id="bizNo" data-bind="biz.bizNo" inputmode="numeric" placeholder="000-00-00000"></label>
+            <label class="field"><span class="field__label">통신판매업 신고번호 <em>(선택)</em></span>
+              <input type="text" id="bizMailOrder" data-bind="biz.mailOrder" placeholder="예: 2026-서울마포-0123"></label>
+            <label class="field"><span class="field__label">고객센터 이메일 *</span>
+              <input type="email" id="bizEmail" data-bind="biz.email" autocomplete="email" placeholder="help@example.kr"></label>
+            <label class="field"><span class="field__label">고객센터 연락처 *</span>
+              <input type="tel" id="bizPhone" data-bind="biz.phone" autocomplete="tel" placeholder="02-0000-0000"></label>
+          </div>
+          <label class="field"><span class="field__label">사업장 주소 <em>(선택)</em></span>
+            <input type="text" id="bizAddr" data-bind="biz.addr" autocomplete="street-address" placeholder="예: 서울 마포구 월드컵로 12, 3층"></label>
+          <div class="grid2">
+            <label class="field"><span class="field__label">서비스명 <em>(비우면 상호)</em></span>
+              <input type="text" id="bizService" data-bind="biz.service" placeholder="예: 하루상회 스마트스토어"></label>
+            <label class="field"><span class="field__label">웹사이트 주소 <em>(선택)</em></span>
+              <input type="text" id="bizSite" data-bind="biz.site" placeholder="https://"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">3</span> 수집하는 개인정보</h2>
+            <p class="card__hint">실제로 받는 항목만 고르세요. 고른 항목마다 수집 목적과 보유 기간이 표에 자동으로 들어갑니다.</p>
+          </div>
+          <div class="checks" id="itemChecks" role="group" aria-label="수집 개인정보 항목">
+            <label class="check" for="itemName"><input type="checkbox" id="itemName" data-item="name"> <span>이름</span></label>
+            <label class="check" for="itemPhone"><input type="checkbox" id="itemPhone" data-item="phone"> <span>휴대전화번호</span></label>
+            <label class="check" for="itemEmail"><input type="checkbox" id="itemEmail" data-item="email"> <span>이메일</span></label>
+            <label class="check" for="itemAddr"><input type="checkbox" id="itemAddr" data-item="addr"> <span>주소(배송지)</span></label>
+            <label class="check" for="itemPay"><input type="checkbox" id="itemPay" data-item="pay"> <span>결제 정보</span></label>
+            <label class="check" for="itemLog"><input type="checkbox" id="itemLog" data-item="log"> <span>접속 기록</span></label>
+            <label class="check" for="itemPw"><input type="checkbox" id="itemPw" data-item="pw"> <span>비밀번호</span></label>
+            <label class="check" for="itemOrder"><input type="checkbox" id="itemOrder" data-item="order"> <span>주문·상담 기록</span></label>
+            <label class="check" for="itemBiz"><input type="checkbox" id="itemBiz" data-item="biz"> <span>사업자번호·담당자</span></label>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <label class="field"><span class="field__label">보유 기간</span>
+              <select id="retentionSelect" data-bind="privacy.retention">
+                <option value="withdraw">회원 탈퇴 시까지</option>
+                <option value="year1">수집일로부터 1년</option>
+                <option value="year3">수집일로부터 3년</option>
+                <option value="year5">수집일로부터 5년</option>
+                <option value="custom">직접 입력(연 단위)</option>
+                <option value="legal">전자상거래법 법정 보존</option>
+              </select></label>
+            <label class="field"><span class="field__label">직접 입력 <em>(연)</em></span>
+              <input type="number" id="customYears" data-bind="privacy.customYears" min="1" max="10" step="1" value="3" inputmode="numeric"></label>
+          </div>
+          <label class="field"><span class="field__label">개인정보 보호책임자 <em>(비우면 대표자)</em></span>
+            <input type="text" id="officerName" data-bind="privacy.officer" placeholder="예: 최민지"></label>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 제3자 제공·처리 위탁</h2>
+            <p class="card__hint">실제로 쓰는 업체만 체크하세요. 업체명을 적으면 문서의 표에 그대로 들어갑니다. (예: 택배사·PG사)</p>
+          </div>
+          <div id="partnerRows">
+            <div class="partner" data-partner-row="courier">
+              <label class="partner__label"><input type="checkbox" id="pCourier" data-partner="courier"> 택배사</label>
+              <input type="text" id="pCourierCompany" data-partner-company="courier" placeholder="예: CJ대한통운" aria-label="택배사 업체명">
+            </div>
+            <div class="partner" data-partner-row="pg">
+              <label class="partner__label"><input type="checkbox" id="pPg" data-partner="pg"> 결제대행(PG)</label>
+              <input type="text" id="pPgCompany" data-partner-company="pg" placeholder="예: 토스페이먼츠" aria-label="결제대행 업체명">
+            </div>
+            <div class="partner" data-partner-row="sms">
+              <label class="partner__label"><input type="checkbox" id="pSms" data-partner="sms"> 문자·알림 발송</label>
+              <input type="text" id="pSmsCompany" data-partner-company="sms" placeholder="예: 알리고" aria-label="문자 발송 업체명">
+            </div>
+            <div class="partner" data-partner-row="email">
+              <label class="partner__label"><input type="checkbox" id="pEmail" data-partner="email"> 이메일 발송</label>
+              <input type="text" id="pEmailCompany" data-partner-company="email" placeholder="예: 스티비" aria-label="이메일 발송 업체명">
+            </div>
+            <div class="partner" data-partner-row="hosting">
+              <label class="partner__label"><input type="checkbox" id="pHosting" data-partner="hosting"> 호스팅·서버</label>
+              <input type="text" id="pHostingCompany" data-partner-company="hosting" placeholder="예: 가비아" aria-label="호스팅 업체명">
+            </div>
+            <div class="partner" data-partner-row="cs">
+              <label class="partner__label"><input type="checkbox" id="pCs" data-partner="cs"> 고객상담(CS)</label>
+              <input type="text" id="pCsCompany" data-partner-company="cs" placeholder="예: 채널톡" aria-label="고객상담 업체명">
+            </div>
+            <div class="partner" data-partner-row="affiliate">
+              <label class="partner__label"><input type="checkbox" id="pAffiliate" data-partner="affiliate"> 공동 이벤트·제휴사</label>
+              <input type="text" id="pAffiliateCompany" data-partner-company="affiliate" placeholder="업체명을 적어 주세요" aria-label="제휴사 업체명">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">5</span> 배송·청약철회·환불</h2>
+            <p class="card__hint">교환·환불·배송 규정에 들어갑니다. 청약철회 기간은 법정 7일보다 짧게 정할 수 없습니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">배송·제공 방법</span>
+              <input type="text" id="commerceDelivery" data-bind="commerce.delivery" placeholder="예: 택배"></label>
+            <label class="field"><span class="field__label">배송·제공 기간</span>
+              <input type="text" id="commerceDays" data-bind="commerce.days" placeholder="예: 2~3영업일"></label>
+            <label class="field"><span class="field__label">배송비</span>
+              <input type="text" id="commerceFee" data-bind="commerce.fee" placeholder="예: 3,000원"></label>
+            <label class="field"><span class="field__label">무료 배송 기준</span>
+              <input type="text" id="commerceFreeOver" data-bind="commerce.freeOver" placeholder="예: 50,000원"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">단순 변심 반품비</span>
+              <input type="text" id="commerceReturnFee" data-bind="commerce.returnFee" placeholder="예: 왕복 배송비 6,000원"></label>
+            <label class="field"><span class="field__label">청약철회 기간</span>
+              <select id="commerceWithdraw" data-bind="commerce.withdrawDays">
+                <option value="7">7일 (법정 기준)</option>
+                <option value="14">14일</option>
+                <option value="30">30일</option>
+              </select></label>
+          </div>
+          <label class="switch"><input type="checkbox" id="commerceDigitalNoRefund" data-bind="commerce.digitalNoRefund"> <span>디지털 상품은 열람(다운로드) 후 환불 제한</span></label>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">6</span> 약관 설정</h2>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">시행일</span>
+              <input type="date" id="docDate" data-bind="date"></label>
+            <div class="field field--inline"><span class="field__label">유료 서비스</span>
+              <label class="switch"><input type="checkbox" id="termsPaid" data-bind="terms.paid"> <span>유료 결제·환불 조항 포함</span></label></div>
+          </div>
+          <label class="switch" style="margin-top:8px"><input type="checkbox" id="termsAutoRenew" data-bind="terms.autoRenew"> <span>구독 자동 갱신 조항 포함</span></label>
+        </div>
+
+      </section>
+
+      <!-- ============================ 미리보기 ============================ -->
+      <aside class="preview" id="preview" aria-label="문서 미리보기">
+        <div class="preview__bar no-print">
+          <div class="preview__meta">
+            <span class="pill" id="previewDoc">개인정보처리방침</span>
+            <span class="pill pill--ghost" id="previewPreset">쇼핑몰</span>
+          </div>
+          <div class="preview__tools">
+            <button type="button" class="btn btn--primary btn--sm" id="btnPrint">A4 인쇄 · PDF</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnCopyText">텍스트 복사</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnCopyMd">마크다운</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnCopyHtml">HTML 코드</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnDownloadHtml">HTML 파일</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnDownloadAll">3종 합본</button>
+          </div>
+        </div>
+
+        <div class="docTabs no-print" role="group" aria-label="문서 전환">
+          <button type="button" class="docTab" id="tabPrivacy" data-tab="privacy" aria-pressed="true">개인정보처리방침</button>
+          <button type="button" class="docTab" id="tabTerms" data-tab="terms" aria-pressed="false">서비스 이용약관</button>
+          <button type="button" class="docTab" id="tabCommerce" data-tab="commerce" aria-pressed="false">교환·환불·배송 규정</button>
+        </div>
+
+        <p class="status no-print" id="status" role="status" aria-live="polite"></p>
+
+        <div class="sheet-wrap">
+          <div id="docSheet"></div>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>문서 요약 <span class="sidecard__count" id="summaryCount">3종</span></h2>
+          </div>
+          <div class="docstats">
+            <div class="docstat"><b id="statArticles">0</b><span>조항</span></div>
+            <div class="docstat"><b id="statChars">0</b><span>글자</span></div>
+            <div class="docstat"><b id="statItems">0</b><span>수집 항목</span></div>
+          </div>
+          <p class="sidecard__sub" id="summaryNote">상호·연락처를 입력하면 문서가 완성됩니다.</p>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>확인할 것 <span class="sidecard__count" id="warnCount"></span></h2>
+          </div>
+          <div class="hints" id="warnList"></div>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>복사해서 붙일 곳</h2>
+            <p class="sidecard__sub">스마트스토어·쇼핑몰 관리자 → 약관/정책 화면, 또는 홈페이지 하단 링크에 붙여 넣으세요.</p>
+          </div>
+          <textarea id="previewBox" class="kakao" rows="6" readonly aria-label="선택한 형식의 문서 내용"></textarea>
+          <div class="chips chips--sm">
+            <button type="button" class="chip" id="btnCopyAll">3종 모두 텍스트로 복사</button>
+          </div>
+        </div>
+
+        <div class="legalnote no-print">
+          <b>꼭 확인하세요</b>
+          본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며, 법률 자문이 아닙니다. 실제 서비스 적용 전 업종별 특수 규정 및 최신 법령 준수 여부를 전문가와 확인하세요. 입력한 정보는 서버로 전송되지 않습니다.
+        </div>
+
+        <p class="printnote no-print">인쇄 창에서 <b>PDF로 저장</b>을 고르면 A4 문서가 됩니다. 여백은 기본값으로 두세요. 지금 선택한 문서 1종이 인쇄됩니다.</p>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<div class="legalbar legalbar--bottom no-print">
+  <div class="container legalbar__inner">
+    <b>참고용 초안</b>
+    <span>본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며, 법률 자문이 아닙니다. 실제 서비스 적용 전 업종별 특수 규정 및 최신 법령 준수 여부를 전문가와 확인하세요.</span>
+  </div>
+</div>
+
+<footer class="footer no-print">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand"><span class="brand__mark brand__mark--sm">約</span> 약관한장</p>
+      <p class="footer__note">1인 사업자를 위한 약관 3종 생성기. 서버·회원가입 없이 브라우저에서만 동작하며, 입력값은 저장되지 않습니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="관련 도구">
+      <a href="index.html">소개·FAQ</a>
+      <a href="../quote-maker/">문서한장 — 견적서</a>
+      <a href="../client-intake/">자료담 — 자료 수집</a>
+      <a href="../review-wall/">후기담 — 후기 위젯</a>
+      <a href="../">무료 계산기 10종</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>

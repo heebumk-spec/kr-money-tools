@@ -37,6 +37,8 @@ APPS = [
     ("quote-maker/studio.html", "0.8", "monthly"),
     ("link-hub/", "0.9", "weekly"),
     ("link-hub/studio.html", "0.8", "monthly"),
+    ("terms-maker/", "0.9", "weekly"),
+    ("terms-maker/studio.html", "0.8", "monthly"),
 ]
 
 BRAND = "AI Rich Lab"
