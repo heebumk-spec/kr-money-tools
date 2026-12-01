@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>월세 세액공제 계산기·N잡 3.3% 건보료 계산기 (2027 연말정산) | 무료</title>
+<meta name="description" content="총급여 5,500만원 이하 17%·5,500만~8,000만원 15%, 연 1,000만원 한도로 월세 세액공제 환급액을 바로 계산합니다. N잡 부수입 3.3% 원천징수, 5월 종합소득세 추가납부, 보수외소득 2,000만원 초과 건강보험료까지 한 번에 확인하세요. 회원가입 없이 무료.">
+<meta name="keywords" content="월세 세액공제 계산기, N잡 건보료 계산기, 연말정산 환급 계산기, 3.3% 원천징수, 종합소득세 계산기, 보수외소득 건강보험료, 2027 연말정산">
+<meta name="author" content="AI Rich Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://richdad80.github.io/kr-money-tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Rich Lab 무료 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://richdad80.github.io/kr-money-tools/">
+<meta property="og:title" content="월세 세액공제·N잡 3.3% 계산기 (2027 연말정산) | 무료">
+<meta property="og:description" content="월세 50만원이면 환급액 얼마? 부업 3.3% 떼고 5월에 또 내나? 2026년 세법 기준으로 30초 안에 계산합니다.">
+<meta property="og:image" content="https://richdad80.github.io/kr-money-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="월세 세액공제·N잡 3.3% 계산기 (2027 연말정산)">
+<meta name="twitter:description" content="월세 환급액과 5월 종합소득세·건강보험료 추가분을 무료로 계산하세요.">
+<meta name="twitter:image" content="https://richdad80.github.io/kr-money-tools/og-image.png">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext y='72' x='50' font-size='58' text-anchor='middle'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "월세 세액공제·N잡 3.3% 계산기",
+      "url": "https://richdad80.github.io/kr-money-tools/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "description": "월세 세액공제 환급액과 N잡 부수입 3.3% 원천징수·5월 종합소득세 추가납부·건강보험료 보수외소득 부과 여부를 계산하는 무료 웹 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "AI Rich Lab", "url": "https://blog.naver.com/heebumk" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "월세 세액공제는 연말정산 때 자동으로 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "자동이 아닙니다. 근로자가 국세청 간소화 자료에서 월세액을 확인한 뒤 회사에 제출하거나 홈택스에서 직접 신청해야 공제됩니다. 임대차계약서, 전입신고, 확정일자는 필수 요건입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부모 계좌에서 집주인에게 월세를 보내면 공제받을 수 없나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "받을 수 없습니다. 월세 세액공제는 근로자 본인이 지급한 월세에만 적용됩니다. 부모에게 받은 주거비를 본인 명의 계좌로 옮긴 뒤 본인 계좌에서 이체해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "3.3%를 떼고 받았는데 5월에 세금을 또 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "3.3%는 수입의 3% 소득세와 0.3% 지방소득세를 미리 낸 것입니다. 본업 급여와 합산하면 6~24% 구간이 적용되는데 최저세율이 6%라 3.3%보다 큽니다. 그래서 부업이 있으면 대부분 5월에 차액을 더 내게 됩니다. 경비율을 크게 인정받거나 8.8%가 원천징수된 기타소득이면 환급될 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부업 소득이 2,000만원을 넘으면 건강보험료가 얼마나 오르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "직장가입자는 보수외소득 평가액이 연 2,000만원을 넘을 때 초과분에 대해 (초과분÷12)×7.19%의 소득월액보험료를 전액 본인이 부담합니다. 여기에 건강보험료의 13.14%에 해당하는 장기요양보험료가 함께 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년부터 월세 세액공제 한도가 1,400만원으로 오르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 11월 30일 국회 재정경제기획위원회를 통과한 세법개정안에 2027년 1월 1일 이후 지급분부터 연 1,400만원으로 확대하는 내용이 담겼습니다. 다만 본회의 의결과 공포가 남아 있어 확정된 법은 아닙니다. 이 계산기는 현행 1,000만원 기준 결과를 먼저 보여주고, 개정안 적용 시 금액을 참고로 함께 표시합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --ink:#111827;
+  --ink-2:#4b5563;
+  --ink-3:#6b7280;
+  --line:#e5e7eb;
+  --brand:#0f172a;
+  --brand-2:#1d4ed8;
+  --accent:#0e7490;
+  --green:#047857;
+  --green-bg:#ecfdf5;
+  --amber:#b45309;
+  --amber-bg:#fffbeb;
+  --red:#b91c1c;
+  --red-bg:#fef2f2;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* header */
+header{padding:28px 0 18px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin:0 0 8px}
+h1{font-size:clamp(24px,6.4vw,31px);line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:-0.035em}
+.lead{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.badge{font-size:12px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.badge.live{color:var(--green);border-color:#a7f3d0;background:var(--green-bg)}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px 0;background:linear-gradient(var(--bg) 72%,rgba(246,247,249,0));}
+.tab{
+  flex:1;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font:inherit;font-weight:700;font-size:14.5px;padding:13px 6px;border-radius:12px;cursor:pointer;
+  transition:.15s;min-height:48px;
+}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px -8px rgba(15,23,42,.6)}
+
+/* card */
+.panel{display:none}
+.panel.active{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:800;letter-spacing:-0.02em}
+.card .sub{margin:0 0 16px;color:var(--ink-3);font-size:13.5px}
+
+/* fields */
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.field label,.field .label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.field .hint{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:-3px;margin-bottom:7px}
+.inputwrap{position:relative;display:flex;align-items:center}
+.inputwrap input{
+  width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--ink);
+  padding:13px 54px 13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+  min-height:52px;text-align:right;
+}
+.inputwrap select{
+  width:100%;font:inherit;font-size:16px;font-weight:600;padding:13px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:#fff;min-height:52px;appearance:none;
+}
+.inputwrap input:focus,.inputwrap select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.unit{position:absolute;right:14px;font-size:14px;font-weight:700;color:var(--ink-3);pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#f3f4f6;border:1px solid transparent;border-radius:999px;padding:7px 11px;cursor:pointer}
+.chip:hover{background:#e5e7eb}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;margin:0 0 10px}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:0 0 auto}
+.check span small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;line-height:1.45}
+details.more{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+details.more summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink-2);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ ";color:var(--ink-3)}
+details.more[open] summary::before{content:"－ "}
+
+/* results */
+.result{background:linear-gradient(165deg,#0f172a,#1e293b);color:#fff;border-radius:var(--radius);padding:20px;margin:14px 0}
+.result .rlabel{font-size:13px;font-weight:600;color:#cbd5e1;margin:0 0 6px}
+.result .rnum{font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.result .rnum small{font-size:18px;font-weight:700;margin-left:2px}
+.result .rsub{font-size:13.5px;color:#cbd5e1;margin:0}
+.result.warn{background:linear-gradient(165deg,#7f1d1d,#991b1b)}
+.break{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.break li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.break li:last-child{border-bottom:0}
+.break .k{color:var(--ink-2)}
+.break .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.break .v.pos{color:var(--green)}
+.break .v.neg{color:var(--red)}
+.break li.total{border-top:2px solid var(--ink);border-bottom:0;margin-top:2px;padding-top:13px;font-size:15px}
+.break li.total .k{color:var(--ink);font-weight:800}
+.break li.total .v{font-size:17px}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.metric .mk{font-size:12.5px;color:var(--ink-3);font-weight:600;margin:0 0 5px}
+.metric .mv{font-size:19px;font-weight:800;letter-spacing:-0.03em;margin:0;font-variant-numeric:tabular-nums}
+.metric .ms{font-size:12px;color:var(--ink-3);margin:3px 0 0}
+.metric.ok{background:var(--green-bg);border-color:#bbf7d0}
+.metric.ok .mv{color:var(--green)}
+.metric.no{background:var(--green-bg);border-color:#bbf7d0}
+.metric.no .mv{color:var(--green)}
+.metric.hit{background:var(--amber-bg);border-color:#fde68a}
+.metric.hit .mv{color:var(--amber)}
+
+.note{font-size:13px;color:var(--ink-2);background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.note strong{color:var(--ink)}
+.note.amber{background:var(--amber-bg);border-color:#fde68a}
+.note.red{background:var(--red-bg);border-color:#fecaca;color:#7f1d1d}
+.note.green{background:var(--green-bg);border-color:#bbf7d0;color:#065f46}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin:3px 0}
+
+.reform{border:1.5px dashed #c7d2fe;background:#f5f7ff;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.reform .tag{display:inline-block;font-size:11px;font-weight:800;color:#3730a3;background:#e0e7ff;border-radius:6px;padding:3px 7px;margin-bottom:7px}
+.reform p{margin:0;font-size:14px;color:#1e293b}
+.reform b{font-size:17px;font-variant-numeric:tabular-nums}
+
+.actions{display:flex;gap:8px;margin:12px 0 0}
+.btn{flex:1;appearance:none;font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:13px 10px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn:active{transform:translateY(1px)}
+
+/* cta */
+.cta{background:#0f172a;color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.cta .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#a5b4fc;letter-spacing:.02em;margin-bottom:8px}
+.cta h2{font-size:19px;margin:0 0 8px;font-weight:800;letter-spacing:-0.03em;color:#fff}
+.cta p{margin:0 0 14px;font-size:14px;color:#cbd5e1}
+.cta .buy{display:block;background:#facc15;color:#1c1917;text-align:center;font-weight:800;font-size:15.5px;border-radius:12px;padding:15px 12px;min-height:52px;transition:.15s}
+.cta .buy:hover{background:#fde047;text-decoration:none}
+.cta .alt{display:block;text-align:center;color:#cbd5e1;font-size:13.5px;margin-top:11px;text-decoration:underline;text-underline-offset:3px}
+.cta .fine{font-size:11.5px;color:#94a3b8;margin:12px 0 0;line-height:1.5}
+
+/* faq */
+.faq{margin:28px 0 0}
+.faq h2{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin:0 0 12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;line-height:1.5}
+.faq p{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 0}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--ink-3);font-weight:700;font-size:12.5px;background:#f9fafb}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+footer{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.7}
+footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.disclaimer{font-size:12px;color:var(--ink-3);margin:10px 0 0}
+
+@media (max-width:420px){
+  .row2{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr}
+  .wrap{padding:0 14px 56px}
+}
+@media (prefers-color-scheme:dark){
+  /* 계산기 특성상 인쇄·캡처 일관성을 위해 라이트 테마 유지 */
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">2027 연말정산 미리보기 · 무료 계산기</p>
+  <h1>월세 세액공제 · N잡 3.3%<br>환급·건보료 계산기</h1>
+  <p class="lead">월세를 내고 있다면 돌려받을 금액, 부업으로 3.3%를 떼였다면 5월에 더 낼 세금과 건강보험료까지 30초 안에 확인하세요.</p>
+  <div class="badges">
+    <span class="badge live">계산은 내 브라우저에서만</span>
+    <span class="badge">회원가입 없음</span>
+    <span class="badge">2026년 세법·고시 요율 기준</span>
+  </div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="계산기 선택">
+  <button class="tab" id="tab-rent" role="tab" aria-selected="true" aria-controls="panel-rent" onclick="switchTab('rent')">🏠 월세 세액공제</button>
+  <button class="tab" id="tab-njob" role="tab" aria-selected="false" aria-controls="panel-njob" onclick="switchTab('njob')">💼 N잡 3.3%·건보료</button>
+</div>
+
+<!-- ================= 월세 세액공제 ================= -->
+<section class="panel active" id="panel-rent" role="tabpanel" aria-labelledby="tab-rent">
+  <div class="card">
+    <h2>내 정보 입력</h2>
+    <p class="sub">원천징수영수증의 <b>총급여</b>와 지난 1년간 낸 월세를 넣어 주세요.</p>
+
+    <div class="field">
+      <label for="rGross">총급여 (연)</label>
+      <span class="hint">연봉이 아니라 비과세(식대 등)를 뺀 총급여액입니다. 모르면 연봉에서 200~300만원 뺀 값으로 넣어 보세요.</span>
+      <div class="inputwrap">
+        <input id="rGross" type="text" inputmode="decimal" autocomplete="off" value="5,200" aria-describedby="rGrossHint">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips" id="rGrossChips">
+        <button class="chip" onclick="setVal('rGross',4000)">4,000만</button>
+        <button class="chip" onclick="setVal('rGross',5200)">5,200만</button>
+        <button class="chip" onclick="setVal('rGross',6000)">6,000만</button>
+        <button class="chip" onclick="setVal('rGross',7500)">7,500만</button>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="rRent">월세 (월)</label>
+        <span class="hint">집주인에게 실제 이체한 금액</span>
+        <div class="inputwrap">
+          <input id="rRent" type="text" inputmode="decimal" autocomplete="off" value="50">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rMonths">거주 개월 수</label>
+        <span class="hint">올해 실제 거주한 달</span>
+        <div class="inputwrap">
+          <select id="rMonths">
+            <option value="12" selected>12개월</option>
+            <option value="11">11개월</option>
+            <option value="10">10개월</option>
+            <option value="9">9개월</option>
+            <option value="8">8개월</option>
+            <option value="7">7개월</option>
+            <option value="6">6개월</option>
+            <option value="5">5개월</option>
+            <option value="4">4개월</option>
+            <option value="3">3개월</option>
+            <option value="2">2개월</option>
+            <option value="1">1개월</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="rYouth">
+      <span>청년입니다 (만 15~34세)
+        <small>청년 17% 우대는 2026년 세법개정안에 담긴 내용이라 <b>확정 전</b>입니다. 아래 ‘개정안 적용 시’ 참고 금액에만 반영됩니다.</small>
+      </span>
+    </label>
+
+    <details class="more">
+      <summary>공제 요건 4가지 확인하기 (하나라도 빠지면 공제 불가)</summary>
+      <div style="margin-top:12px">
+        <label class="check"><input type="checkbox" id="req1"><span>무주택 세대주(또는 세대원)입니다</span></label>
+        <label class="check"><input type="checkbox" id="req2"><span>임대차계약서를 쓰고 <b>전입신고</b>를 했습니다</span></label>
+        <label class="check"><input type="checkbox" id="req3"><span>전용 85㎡ 이하 또는 기준시가 4억원 이하 주택입니다
+          <small>주거용 오피스텔·고시원도 포함됩니다.</small></span></label>
+        <label class="check" style="margin-bottom:0"><input type="checkbox" id="req4"><span>월세를 <b>내 이름 통장</b>에서 집주인에게 이체했습니다
+          <small>부모 계좌에서 보냈다면 공제받을 수 없습니다.</small></span></label>
+      </div>
+    </details>
+  </div>
+
+  <div id="rOut"></div>
+
+  <div class="actions">
+    <button class="btn" onclick="copyResult('rent')">결과 복사</button>
+    <button class="btn" onclick="switchTab('njob')">N잡 계산도 해보기 →</button>
+  </div>
+</section>
+
+<!-- ================= N잡 ================= -->
+<section class="panel" id="panel-njob" role="tabpanel" aria-labelledby="tab-njob">
+  <div class="card">
+    <h2>본업 + 부업 정보 입력</h2>
+    <p class="sub">프리랜서·배달·강의 등에서 <b>3.3%를 떼고</b> 받는 부수입 기준입니다.</p>
+
+    <div class="field">
+      <label for="nGross">본업 총급여 (연)</label>
+      <span class="hint">회사에서 받는 급여. 원천징수영수증의 총급여액</span>
+      <div class="inputwrap">
+        <input id="nGross" type="text" inputmode="decimal" autocomplete="off" value="5,200">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="setVal('nGross',3600)">3,600만</button>
+        <button class="chip" onclick="setVal('nGross',5200)">5,200만</button>
+        <button class="chip" onclick="setVal('nGross',6500)">6,500만</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nSide">부업 수입 (월, 세전)</label>
+      <span class="hint">3.3% 떼기 전 금액. 용역비·원고료·배달수입 등</span>
+      <div class="inputwrap">
+        <input id="nSide" type="text" inputmode="decimal" autocomplete="off" value="100">
+        <span class="unit">만원</span>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="setVal('nSide',50)">50만</button>
+        <button class="chip" onclick="setVal('nSide',100)">100만</button>
+        <button class="chip" onclick="setVal('nSide',200)">200만</button>
+        <button class="chip" onclick="setVal('nSide',300)">300만</button>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="nMonths">부업 개월 수</label>
+        <span class="hint">올해 부수입이 있던 달</span>
+        <div class="inputwrap">
+          <select id="nMonths">
+            <option value="12" selected>12개월</option>
+            <option value="11">11개월</option>
+            <option value="10">10개월</option>
+            <option value="9">9개월</option>
+            <option value="8">8개월</option>
+            <option value="7">7개월</option>
+            <option value="6">6개월</option>
+            <option value="5">5개월</option>
+            <option value="4">4개월</option>
+            <option value="3">3개월</option>
+            <option value="2">2개월</option>
+            <option value="1">1개월</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="nDependents">부양가족 수</label>
+        <span class="hint">본인 제외. 배우자·자녀·부모 등</span>
+        <div class="inputwrap">
+          <select id="nDependents">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nExpense">부업 필요경비율</label>
+      <span class="hint">모르면 0%로 두세요. 경비율을 인정받으면(단순경비율 등) 세금이 줄어듭니다.</span>
+      <div class="inputwrap">
+        <select id="nExpense">
+          <option value="0" selected>0% — 경비 없음 (보수적 계산)</option>
+          <option value="10">10%</option>
+          <option value="20">20%</option>
+          <option value="30">30%</option>
+          <option value="40">40%</option>
+          <option value="50">50%</option>
+          <option value="60">60% — 단순경비율 예시</option>
+          <option value="70">70%</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="nOut"></div>
+
+  <div class="actions">
+    <button class="btn" onclick="copyResult('njob')">결과 복사</button>
+    <button class="btn" onclick="switchTab('rent')">월세 계산도 해보기 →</button>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<div class="cta">
+  <span class="tag">이 계산기와 같은 기준으로 만든 시트</span>
+  <h2>2027 세액공제 환급 시뮬레이터<br>&amp; 4대 통장 자동 쪼개기</h2>
+  <p>월세·연금저축·IRP·카드·청약 공제를 한 화면에서 계산하고, 월급과 부수입을 4개 통장으로 자동 배분하는 구글 시트 + 엑셀 템플릿입니다.</p>
+  <a class="buy" href="https://heebumk.gumroad.com/l/tax-credit-4account-split-2027" target="_blank" rel="noopener sponsored">$14 · 구글 시트 + 엑셀로 받기 →</a>
+  <a class="alt" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">연말정산·N잡 절세 글 더 보기 (AI Rich Lab 블로그)</a>
+  <p class="fine">※ 본 계산기와 시트는 교육·참고용 시뮬레이션이며 세무·투자 자문이 아닙니다. 실제 세액은 홈택스·세무사 확인이 필요합니다.</p>
+</div>
+
+<!-- ================= FAQ ================= -->
+<div class="faq">
+  <h2>자주 묻는 질문</h2>
+
+  <details>
+    <summary>월세 세액공제는 연말정산 때 자동으로 되나요?</summary>
+    <p>자동이 아닙니다. 국세청 간소화 자료에서 월세액을 확인한 뒤 회사에 제출하거나 홈택스에서 직접 신청해야 공제됩니다. 임대차계약서, 전입신고, 확정일자는 필수 요건입니다.</p>
+  </details>
+
+  <details>
+    <summary>부모 계좌에서 집주인에게 월세를 보내면 공제받을 수 없나요?</summary>
+    <p>받을 수 없습니다. 월세 세액공제는 근로자 본인이 지급한 월세에만 적용됩니다. 부모에게 받은 주거비를 본인 명의 계좌로 옮긴 뒤 본인 계좌에서 이체해야 합니다.</p>
+  </details>
+
+  <details>
+    <summary>3.3%를 떼고 받았는데 5월에 세금을 또 내나요?</summary>
+    <p>3.3%는 수입의 3% 소득세와 0.3% 지방소득세를 미리 낸 것입니다. 본업 급여와 합산하면 6~24% 구간이 적용되는데 최저세율이 6%라 3.3%보다 큽니다. 그래서 부업이 있으면 대부분 5월에 차액을 더 내게 됩니다. 경비율을 크게 인정받거나 8.8%가 원천징수된 기타소득이면 환급될 수 있습니다.</p>
+  </details>
+
+  <details>
+    <summary>부업 소득이 2,000만원을 넘으면 건강보험료가 얼마나 오르나요?</summary>
+    <p>직장가입자는 보수외소득 평가액이 연 2,000만원을 넘을 때 초과분에 대해 (초과분÷12)×7.19%의 소득월액보험료를 전액 본인이 부담합니다. 여기에 건강보험료의 13.14%에 해당하는 장기요양보험료가 함께 붙습니다.</p>
+  </details>
+
+  <details>
+    <summary>2027년부터 월세 세액공제 한도가 1,400만원으로 오르나요?</summary>
+    <p>2026년 11월 30일 국회 재정경제기획위원회를 통과한 세법개정안에 2027년 1월 1일 이후 지급분부터 연 1,400만원으로 확대하는 내용이 담겼습니다. 다만 본회의 의결과 공포가 남아 있어 확정된 법은 아닙니다. 이 계산기는 현행 1,000만원 기준 결과를 먼저 보여주고, 개정안 적용 시 금액을 참고로 함께 표시합니다.</p>
+  </details>
+
+  <details>
+    <summary>월세 세액공제와 월세액 소득공제를 같이 받을 수 있나요?</summary>
+    <p>아니요. 월세액은 세액공제와 소득공제 중 하나만 선택할 수 있고, 2018년 귀속부터 소득공제는 폐지되어 세액공제만 남아 있습니다. 이 계산기의 결과가 곧 적용 금액입니다.</p>
+  </details>
+</div>
+
+<!-- ================= 기준 ================= -->
+<div class="faq">
+  <h2>계산에 쓴 기준값</h2>
+  <table class="tbl">
+    <thead><tr><th>항목</th><th>적용값</th></tr></thead>
+    <tbody>
+      <tr><td>월세 세액공제 공제율</td><td>총급여 5,500만↓ 17% / 5,500만~8,000만 15%</td></tr>
+      <tr><td>월세 세액공제 한도</td><td>연 1,000만원 (2027 개정안 1,400만원, 미확정)</td></tr>
+      <tr><td>지방소득세</td><td>소득세의 10%</td></tr>
+      <tr><td>종합소득세율</td><td>6% ~ 45% (8단계 누진)</td></tr>
+      <tr><td>근로소득공제</td><td>총급여 구간별 70%~2%, 한도 2,000만원</td></tr>
+      <tr><td>근로소득세액공제 한도</td><td>74만 ~ 20만원</td></tr>
+      <tr><td>3.3% 원천징수</td><td>소득세 3% + 지방소득세 0.3%</td></tr>
+      <tr><td>건강보험료율</td><td>7.19% (2026년)</td></tr>
+      <tr><td>장기요양보험료</td><td>건강보험료의 13.14%</td></tr>
+      <tr><td>보수외소득 부과 기준</td><td>연 2,000만원 초과분</td></tr>
+    </tbody>
+  </table>
+  <p class="disclaimer">기준일 2026년 12월 1일. 근거: 소득세법 제47조·제55조·제59조, 조세특례제한법 제95조의2, 국민건강보험법 시행령 제44조, 보건복지부 2026년 건강보험료율 결정(2025-08-28), 기획재정부 2026년 세제개편안 재경위 의결(2026-11-30).</p>
+</div>
+
+<footer>
+  <p><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a></p>
+  <p class="disclaimer">이 계산기는 공개된 세법과 고시 요율로 만든 참고용 시뮬레이터입니다. 부양가족·카드·의료비·교육비 등 개인별 공제 내역, 기준소득월액 상한, 소득 귀속연도에 따라 실제 금액은 달라질 수 있으며, 계산 결과에 대한 법적 책임을 지지 않습니다. 신고 전 홈택스 또는 세무사 확인을 권합니다. 입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
+  <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   계산 기준값 (2026년 귀속 / 2026-12-01 확인)
+   ============================================================ */
+/* ===CALC-CORE-START=== */
+var POLICY = {
+  rentCap: 10000000,             // 현행 연 1,000만원
+  rentCapReform: 14000000,       // 2027 개정안(재경위 통과, 본회의 미확정)
+  rentRateLow: 0.17,             // 총급여 5,500만원 이하
+  rentRateHigh: 0.15,            // 5,500만원 초과 ~ 8,000만원 이하
+  rentSalaryThreshold: 55000000,
+  rentSalaryLimit: 80000000,
+  localTaxRate: 0.10,
+  basicDeduction: 1500000,
+  pensionRate: 0.0475,           // 국민연금 근로자 부담(2026년)
+  healthEmployeeRate: 0.03595,   // 건강보험 근로자 부담(7.19%의 1/2)
+  standardTaxCredit: 70000,
+  sideIncomeThreshold: 20000000, // 보수외소득 부과 기준
+  healthRate: 0.0719,            // 2026년 건강보험료율
+  ltcRate: 0.009448,             // 2026년 장기요양보험료율
+  withholdTotal: 0.033,          // 소득세 3% + 지방소득세 0.3%
+  withholdIncome: 0.03,
+  withholdLocal: 0.003
+};
+
+var BRACKETS = [
+  { upTo: 14000000,  rate: 0.06, prog: 0 },
+  { upTo: 50000000,  rate: 0.15, prog: 1260000 },
+  { upTo: 88000000,  rate: 0.24, prog: 5760000 },
+  { upTo: 150000000, rate: 0.35, prog: 15440000 },
+  { upTo: 300000000, rate: 0.38, prog: 19940000 },
+  { upTo: 500000000, rate: 0.40, prog: 25940000 },
+  { upTo: 1000000000, rate: 0.42, prog: 35940000 },
+  { upTo: Infinity,  rate: 0.45, prog: 65940000 }
+];
+
+/* 종합소득 산출세액 (과세표준 × 기본세율 - 누진공제) */
+function taxOnBase(base) {
+  if (!(base > 0)) return 0;
+  for (var i = 0; i < BRACKETS.length; i++) {
+    if (base <= BRACKETS[i].upTo) {
+      return Math.max(0, Math.round(base * BRACKETS[i].rate - BRACKETS[i].prog));
+    }
+  }
+  return 0;
+}
+
+/* 근로소득공제: 500만↓ 70% / 1,500만↓ 350만+40% / 4,500만↓ 750만+15% / 1억↓ 1,200만+5% / 초과 1,475만+2%, 한도 2,000만 */
+function laborDeduction(gross) {
+  if (!(gross > 0)) return 0;
+  var d;
+  if (gross <= 5000000) d = gross * 0.70;
+  else if (gross <= 15000000) d = 3500000 + (gross - 5000000) * 0.40;
+  else if (gross <= 45000000) d = 7500000 + (gross - 15000000) * 0.15;
+  else if (gross <= 100000000) d = 12000000 + (gross - 45000000) * 0.05;
+  else d = 14750000 + (gross - 100000000) * 0.02;
+  return Math.min(Math.round(d), 20000000);
+}
+
+/* 근로소득세액공제 한도 (소득세법 제59조②) */
+function laborCreditLimit(gross) {
+  if (gross <= 33000000) return 740000;
+  if (gross <= 70000000) return Math.max(660000, 740000 - (gross - 33000000) * 0.008);
+  if (gross <= 120000000) return Math.max(500000, 660000 - (gross - 70000000) * 0.5);
+  return Math.max(200000, 500000 - (gross - 120000000) * 0.5);
+}
+
+/* 근로소득세액공제 금액 (산출세액 기준) */
+function laborCreditAmount(tax) {
+  if (tax <= 0) return 0;
+  return tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.30;
+}
+
+/* 월세 세액공제 */
+function rentCredit(gross, annualRent, isYouth) {
+  var inScope = gross > 0 && gross <= POLICY.rentSalaryLimit;
+  var rate = !inScope ? 0 : (gross <= POLICY.rentSalaryThreshold ? POLICY.rentRateLow : POLICY.rentRateHigh);
+  var eligible = Math.min(Math.max(0, annualRent), POLICY.rentCap);
+  var credit = Math.round(eligible * rate);
+
+  var rateReform = !inScope ? 0 : ((gross <= POLICY.rentSalaryThreshold || isYouth) ? 0.17 : 0.15);
+  var eligibleReform = Math.min(Math.max(0, annualRent), POLICY.rentCapReform);
+  var creditReform = Math.round(eligibleReform * rateReform);
+
+  return {
+    inScope: inScope,
+    rate: rate,
+    cap: POLICY.rentCap,
+    annualRent: Math.round(annualRent),
+    eligible: eligible,
+    credit: credit,
+    creditWithLocal: Math.round(credit * (1 + POLICY.localTaxRate)),
+    rateReform: rateReform,
+    eligibleReform: eligibleReform,
+    creditReform: creditReform,
+    creditReformWithLocal: Math.round(creditReform * (1 + POLICY.localTaxRate)),
+    extraFromReform: creditReform - credit
+  };
+}
+
+/* 종합소득공제 근사: 기본공제 + 국민연금 + 건강보험(근로자 부담) */
+function incomeDeductions(gross, dependents) {
+  var basic = POLICY.basicDeduction * (1 + Math.max(0, dependents || 0));
+  var pension = Math.round(gross * POLICY.pensionRate);
+  var health = Math.round(gross * POLICY.healthEmployeeRate);
+  return { basic: basic, pension: pension, health: health, total: basic + pension + health };
+}
+
+/* N잡: 3.3% 기납부 vs 5월 합산 신고 + 건보료 */
+function nJobCalc(o) {
+  var gross = Math.max(0, o.gross || 0);
+  var months = Math.min(12, Math.max(0, o.months == null ? 12 : o.months));
+  var annualRevenue = Math.max(0, o.monthlySide || 0) * months;
+  var expenseRatio = Math.min(0.95, Math.max(0, o.expenseRatio || 0));
+  var sideIncome = Math.round(annualRevenue * (1 - expenseRatio));
+
+  var laborIncome = Math.max(0, gross - laborDeduction(gross));
+  var ded = incomeDeductions(gross, o.dependents);
+
+  // 본업만 (연말정산으로 이미 정산된 것으로 봄)
+  var baseA = Math.max(0, laborIncome - ded.total);
+  var taxA = taxOnBase(baseA);
+  var credit = Math.min(Math.round(laborCreditAmount(taxA)), Math.round(laborCreditLimit(gross)));
+  var standard = gross > 0 ? POLICY.standardTaxCredit : 0;
+  var dueA = Math.max(0, taxA - credit - standard);
+
+  // 본업 + 부업 합산
+  var baseB = Math.max(0, laborIncome + sideIncome - ded.total);
+  var taxB = taxOnBase(baseB);
+  var dueB = Math.max(0, taxB - credit - standard);
+
+  var taxDelta = dueB - dueA;                       // 국세 차액
+  var localDelta = Math.round(taxDelta * POLICY.localTaxRate);
+  var withheld = Math.round(annualRevenue * POLICY.withholdTotal); // 3.3% 기납부
+  var withheldIncome = Math.round(annualRevenue * POLICY.withholdIncome);
+  var withheldLocal = withheld - withheldIncome;
+  var additional = taxDelta + localDelta - withheld; // 5월 추가납부(+)/환급(-)
+
+  // 건강보험료 (보수외소득 2,000만원 초과분, 사업소득 100% 평가)
+  var assessed = sideIncome;
+  var excess = Math.max(0, assessed - POLICY.sideIncomeThreshold);
+  var monthlyHealth = excess > 0 ? excess / 12 * POLICY.healthRate : 0;
+  var monthlyLtc = monthlyHealth * (POLICY.ltcRate / POLICY.healthRate);
+  var monthlyTotal = monthlyHealth + monthlyLtc;
+  var monthlyTotalRounded = Math.round(monthlyTotal);
+  var annualTotal = monthlyTotalRounded * 12; // 화면의 월 합계 × 12 와 일치시킴
+
+  // 한계세율(부업 소득이 놓이는 구간)
+  var marginal = 0.06;
+  for (var i = 0; i < BRACKETS.length; i++) {
+    if (baseB <= BRACKETS[i].upTo) { marginal = BRACKETS[i].rate; break; }
+  }
+
+  var burden = additional + annualTotal;
+  var burdenRate = annualRevenue > 0 ? burden / annualRevenue : 0;
+
+  return {
+    gross: gross, months: months, annualRevenue: annualRevenue,
+    expenseRatio: expenseRatio, sideIncome: sideIncome,
+    laborIncome: laborIncome, deductions: ded,
+    baseA: baseA, taxA: taxA, credit: credit, standard: standard, dueA: dueA,
+    baseB: baseB, taxB: taxB, dueB: dueB,
+    taxDelta: taxDelta, localDelta: localDelta,
+    withheld: withheld, withheldIncome: withheldIncome, withheldLocal: withheldLocal,
+    additional: additional,
+    marginal: marginal,
+    healthExcess: excess,
+    monthlyHealth: Math.round(monthlyHealth),
+    monthlyLtc: Math.round(monthlyLtc),
+    monthlyTotal: monthlyTotalRounded,
+    annualHealthTotal: Math.round(annualTotal),
+    burden: Math.round(burden),
+    burdenRate: burdenRate
+  };
+}
+/* ===CALC-CORE-END=== */
+
+/* ============================================================
+   화면
+   ============================================================ */
+function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+function wonUnit(n) {
+  var v = Math.round(n);
+  if (v === 0) return '0원';
+  var man = Math.floor(v / 10000), rest = v % 10000;
+  if (man === 0) return won(rest) + '원';
+  return won(man) + '만' + (rest ? ' ' + won(rest) : '') + '원';
+}
+function pct(x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%'; }
+
+function switchTab(which) {
+  var isRent = which === 'rent';
+  document.getElementById('panel-rent').classList.toggle('active', isRent);
+  document.getElementById('panel-njob').classList.toggle('active', !isRent);
+  document.getElementById('tab-rent').setAttribute('aria-selected', isRent ? 'true' : 'false');
+  document.getElementById('tab-njob').setAttribute('aria-selected', isRent ? 'false' : 'true');
+  if (history.replaceState) history.replaceState(null, '', isRent ? '#rent' : '#njob');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* 만원 단위 입력: 콤마 자동 포맷 / 소수점 허용 */
+function sanitize(raw) {
+  var s = (raw || '').replace(/[^\d.]/g, '');
+  var first = s.indexOf('.');
+  if (first !== -1) {
+    s = s.slice(0, first + 1) + s.slice(first + 1).replace(/\./g, '');
+    var parts = s.split('.');
+    s = parts[0] + '.' + (parts[1] || '').slice(0, 1);
+  }
+  if (s.length > 12) s = s.slice(0, 12);
+  return s;
+}
+function formatMan(s) {
+  if (!s) return '';
+  var parts = s.split('.');
+  var intPart = parts[0] ? Number(parts[0]).toLocaleString('ko-KR') : '0';
+  return parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+}
+function manValue(s) { return (Number(s) || 0) * 10000; }
+
+function bindManInput(id) {
+  var el = document.getElementById(id);
+  el.addEventListener('input', function () {
+    var caretEnd = el.selectionStart === el.value.length;
+    var s = sanitize(el.value);
+    el.value = formatMan(s);
+    el.dataset.raw = s;
+    if (caretEnd) { try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+    recompute();
+  });
+  el.addEventListener('blur', function () {
+    var s = sanitize(el.value);
+    if (s.endsWith('.')) s = s.slice(0, -1);
+    el.value = formatMan(s);
+    el.dataset.raw = s;
+    recompute();
+  });
+}
+function setVal(id, man) {
+  var el = document.getElementById(id);
+  el.dataset.raw = String(man);
+  el.value = Number(man).toLocaleString('ko-KR');
+  recompute();
+}
+function getMan(id) {
+  var el = document.getElementById(id);
+  if (el.dataset.raw === undefined) el.dataset.raw = sanitize(el.value);
+  return manValue(el.dataset.raw);
+}
+
+/* ---------- 월세 결과 ---------- */
+function renderRent() {
+  var gross = getMan('rGross');
+  var monthlyRent = getMan('rRent');
+  var months = Number(document.getElementById('rMonths').value);
+  var youth = document.getElementById('rYouth').checked;
+  var annualRent = monthlyRent * months;
+
+  var r = rentCredit(gross, annualRent, youth);
+  var out = document.getElementById('rOut');
+
+  if (!(gross > 0)) {
+    out.innerHTML = '<div class="card"><p class="note">총급여를 입력하면 결과가 바로 계산됩니다.</p></div>';
+    return;
+  }
+
+  var html = '';
+
+  if (!r.inScope) {
+    html += '<div class="result warn">' +
+      '<p class="rlabel">월세 세액공제 대상 아님</p>' +
+      '<p class="rnum">0<small>원</small></p>' +
+      '<p class="rsub">총급여 ' + wonUnit(gross) + '은(는) 기준(8,000만원)을 넘습니다. 종합소득금액 7,000만원 이하인 성실사업자 등은 별도 요건을 확인하세요.</p>' +
+      '</div>';
+  } else {
+    html += '<div class="result">' +
+      '<p class="rlabel">예상 환급액 (세액공제, 국세)</p>' +
+      '<p class="rnum">' + won(r.credit) + '<small>원</small></p>' +
+      '<p class="rsub">지방소득세 10% 포함 시 <b>' + won(r.creditWithLocal) + '원</b> · 공제율 ' + pct(r.rate) + '</p>' +
+      '</div>';
+
+    html += '<div class="card" style="margin-top:0">' +
+      '<h2>계산 내역</h2>' +
+      '<ul class="break">' +
+      '<li><span class="k">연간 월세액</span><span class="v">' + won(r.annualRent) + '원</span></li>' +
+      '<li><span class="k">공제 대상 월세 (연 한도 ' + wonUnit(r.cap) + ')</span><span class="v">' + won(r.eligible) + '원</span></li>' +
+      '<li><span class="k">공제율 (총급여 ' + (gross <= POLICY.rentSalaryThreshold ? '5,500만 이하' : '5,500만 초과') + ')</span><span class="v">' + pct(r.rate) + '</span></li>' +
+      '<li class="total"><span class="k">세액공제액</span><span class="v">' + won(r.credit) + '원</span></li>' +
+      '<li><span class="k">+ 지방소득세 효과 (10%)</span><span class="v pos">+' + won(r.creditWithLocal - r.credit) + '원</span></li>' +
+      '<li class="total"><span class="k">총 환급 효과</span><span class="v">' + won(r.creditWithLocal) + '원</span></li>' +
+      '</ul>' +
+      '</div>';
+
+    if (r.extraFromReform > 0) {
+      html += '<div class="reform">' +
+        '<span class="tag">개정안 반영 시 · 미확정</span>' +
+        '<p>한도가 연 <b>1,400만원</b>으로 오르는 세법개정안이 국회 본회의를 통과하면 ' +
+        '<b>' + won(r.creditReform) + '원</b>' +
+        (youth ? ' (청년 17% 적용)' : '') +
+        ' 으로 <b>+' + won(r.extraFromReform) + '원</b> 더 돌려받습니다.' +
+        (r.creditReformWithLocal > r.creditWithLocal ? ' (지방세 포함 ' + won(r.creditReformWithLocal) + '원)' : '') +
+        '</p>' +
+        '<p style="margin-top:8px;font-size:12.5px;color:#475569">2026년 11월 30일 국회 재정경제기획위원회 통과 · 본회의 의결·공포 전이라 아직 확정된 법이 아닙니다. 2027년 1월 1일 이후 지급분부터 적용 예정입니다.</p>' +
+        '</div>';
+    }
+  }
+
+  var unchecked = ['req1', 'req2', 'req3', 'req4'].filter(function (id) {
+    return !document.getElementById(id).checked;
+  });
+  if (r.inScope && unchecked.length > 0) {
+    html += '<div class="note amber"><strong>요건 확인 필요</strong> — 아래 항목을 체크하지 않으면 실제로는 공제받지 못할 수 있습니다. ' +
+      '<ul><li>무주택 세대주(세대원)</li><li>전입신고 완료</li><li>전용 85㎡ 이하 또는 기준시가 4억원 이하</li><li>본인 명의 계좌에서 월세 이체</li></ul>' +
+      '체크박스는 계산에 영향을 주지 않고, 안내만 표시합니다.</div>';
+  }
+
+  html += '<div class="note"><strong>환급 시점</strong> — 세액공제는 2월 연말정산(또는 다음 해 5월 경정청구) 때 이미 낸 소득세에서 차감됩니다. 원천징수로 낸 세금이 공제액보다 적으면 한도까지만 반영될 수 있습니다.</div>';
+
+  out.innerHTML = html;
+}
+
+/* ---------- N잡 결과 ---------- */
+function renderNJob() {
+  var gross = getMan('nGross');
+  var monthlySide = getMan('nSide');
+  var months = Number(document.getElementById('nMonths').value);
+  var dependents = Number(document.getElementById('nDependents').value);
+  var expenseRatio = Number(document.getElementById('nExpense').value) / 100;
+
+  var out = document.getElementById('nOut');
+
+  if (!(monthlySide > 0)) {
+    out.innerHTML = '<div class="card"><p class="note">부업 수입을 입력하면 5월 세금과 건강보험료가 계산됩니다.</p></div>';
+    return;
+  }
+
+  var n = nJobCalc({
+    gross: gross, monthlySide: monthlySide, months: months,
+    expenseRatio: expenseRatio, dependents: dependents
+  });
+
+  var html = '';
+
+  var positive = n.additional >= 0;
+  html += '<div class="result' + (positive ? '' : ' ok') + '">' +
+    '<p class="rlabel">' + (positive ? '5월에 더 낼 세금 (추정)' : '5월에 돌려받을 세금 (추정)') + '</p>' +
+    '<p class="rnum">' + won(Math.abs(n.additional)) + '<small>원</small></p>' +
+    '<p class="rsub">국세 + 지방소득세 − 3.3% 기납부 ' + won(n.withheld) + '원</p>' +
+    '</div>';
+
+  html += '<div class="metrics">' +
+    '<div class="metric"><p class="mk">부업에 붙는 실제 부담률</p><p class="mv">' + pct(n.burdenRate) + '</p><p class="ms">세금 + 건보료 ÷ 부업 수입</p></div>' +
+    '<div class="metric"><p class="mk">적용 한계세율</p><p class="mv">' + pct(n.marginal) + '</p><p class="ms">합산 과세표준 기준</p></div>' +
+    '</div>';
+
+  /* 건강보험료 */
+  if (n.healthExcess > 0) {
+    html += '<div class="card" style="margin-top:12px">' +
+      '<h2>건강보험료 추가 부과</h2>' +
+      '<p class="sub">보수외소득이 연 2,000만원을 넘어 피부양자·직장가입자 보험료가 추가됩니다.</p>' +
+      '<ul class="break">' +
+      '<li><span class="k">건강보험료 (월, 전액 본인)</span><span class="v">' + won(n.monthlyHealth) + '원</span></li>' +
+      '<li><span class="k">장기요양보험료 (월)</span><span class="v">' + won(n.monthlyLtc) + '원</span></li>' +
+      '<li class="total"><span class="k">월 합계</span><span class="v">' + won(n.monthlyTotal) + '원</span></li>' +
+      '<li class="total"><span class="k">연간 합계</span><span class="v">' + won(n.annualHealthTotal) + '원</span></li>' +
+      '</ul>' +
+      '<div class="note amber">보수외소득 평가액 ' + wonUnit(n.sideIncome) + ' − 2,000만원 = 초과 ' + wonUnit(n.healthExcess) +
+      ' → (초과분 ÷ 12) × 7.19% + 장기요양 13.14%. 급여분처럼 회사와 나누지 않고 본인이 전액 부담하며, ' +
+      '부업한 해의 <b>다음 해 11월분부터</b> 1년간 반영됩니다(그 전까지는 고지서가 조용합니다).</div>' +
+      '</div>';
+  } else {
+    html += '<div class="card" style="margin-top:12px">' +
+      '<h2>건강보험료 추가 부과</h2>' +
+      '<ul class="break">' +
+      '<li><span class="k">보수외소득 평가액</span><span class="v">' + won(n.sideIncome) + '원</span></li>' +
+      '<li><span class="k">부과 기준 (연 2,000만원)</span><span class="v">' + won(POLICY.sideIncomeThreshold) + '원</span></li>' +
+      '<li class="total"><span class="k">추가 부과</span><span class="v pos">없음</span></li>' +
+      '</ul>' +
+      '<div class="note green">보수외소득이 2,000만원 이하라 추가 건강보험료가 없습니다. 2,000만원을 넘는 순간부터 초과분 전체에 부과되니, 부업이 늘면 다시 계산해 보세요.</div>' +
+      '</div>';
+  }
+
+  /* 상세 */
+  html += '<div class="card">' +
+    '<h2>세금 계산 내역</h2>' +
+    '<ul class="break">' +
+    '<li><span class="k">부업 연 수입 (' + n.months + '개월)</span><span class="v">' + won(n.annualRevenue) + '원</span></li>' +
+    '<li><span class="k">필요경비 (' + pct(n.expenseRatio) + ')</span><span class="v">−' + won(n.annualRevenue - n.sideIncome) + '원</span></li>' +
+    '<li><span class="k">부업 소득금액</span><span class="v">' + won(n.sideIncome) + '원</span></li>' +
+    '<li><span class="k">3.3% 기납부 (소득세 ' + won(n.withheldIncome) + ' + 지방세 ' + won(n.withheldLocal) + ')</span><span class="v">' + won(n.withheld) + '원</span></li>' +
+    '<li><span class="k">본업만 결정세액</span><span class="v">' + won(n.dueA) + '원</span></li>' +
+    '<li><span class="k">본업+부업 합산 결정세액</span><span class="v">' + won(n.dueB) + '원</span></li>' +
+    '<li><span class="k">국세 차액</span><span class="v neg">+' + won(n.taxDelta) + '원</span></li>' +
+    '<li><span class="k">지방소득세 차액</span><span class="v neg">+' + won(n.localDelta) + '원</span></li>' +
+    '<li class="total"><span class="k">' + (positive ? '5월 추가납부' : '5월 환급') + '</span><span class="v ' + (positive ? 'neg' : 'pos') + '">' + won(Math.abs(n.additional)) + '원</span></li>' +
+    '</ul>' +
+    '<div class="note"><strong>계산 전제</strong>' +
+    '<ul>' +
+    '<li>본업분은 연말정산으로 이미 정산된 것으로 보고, 부업분만 5월에 합산 신고하는 차액을 계산했습니다.</li>' +
+    '<li>소득공제는 기본공제(본인 150만원 + 부양가족 1인당 150만원), 국민연금 4.75%, 건강보험 3.595%만 반영했습니다. 카드·의료비·교육비·연금저축 등은 반영하지 않았습니다.</li>' +
+    '<li>세액공제는 근로소득세액공제와 표준세액공제 7만원만 반영했습니다.</li>' +
+    '<li>부업이 <b>사업소득(3.3%)</b> 기준입니다. 기타소득(8.8%)이나 인적용역 외 소득은 계산 방식이 다릅니다.</li>' +
+    '</ul></div>' +
+    '<div class="note amber">3.3%는 종합소득세 최저세율 6%보다 낮습니다. 그래서 부업 소득이 있으면 <b>대부분 추가 납부</b>가 되고, 경비율을 크게 인정받거나 8.8%가 원천징수된 기타소득일 때만 환급이 됩니다.</div>' +
+    '</div>';
+
+  html += '<div class="note amber"><strong>5월 신고는 필수입니다</strong> — 근로소득 외 사업소득이 있으면 금액과 상관없이 종합소득세 신고 대상입니다(신고·납부 기한 5월 31일). 3.3%는 최소한만 미리 낸 것이라 차액이 남습니다. 신고하지 않으면 무신고 가산세가 붙습니다.</div>';
+
+  out.innerHTML = html;
+}
+
+/* ---------- 복사 ---------- */
+function copyResult(which) {
+  var text = '';
+  if (which === 'rent') {
+    var gross = getMan('rGross'), rent = getMan('rRent') * Number(document.getElementById('rMonths').value);
+    var r = rentCredit(gross, rent, document.getElementById('rYouth').checked);
+    text = '[월세 세액공제 계산]\n총급여 ' + wonUnit(gross) + ' / 연간 월세 ' + wonUnit(rent) +
+      '\n공제율 ' + pct(r.rate) + ' · 세액공제 ' + won(r.credit) + '원 (지방세 포함 ' + won(r.creditWithLocal) + '원)' +
+      (r.extraFromReform > 0 ? '\n개정안(1,400만원) 적용 시 ' + won(r.creditReform) + '원 (미확정)' : '') +
+      '\n* 2026년 세법 기준 · richdad80.github.io/kr-money-tools';
+  } else {
+    var n = nJobCalc({
+      gross: getMan('nGross'), monthlySide: getMan('nSide'),
+      months: Number(document.getElementById('nMonths').value),
+      expenseRatio: Number(document.getElementById('nExpense').value) / 100,
+      dependents: Number(document.getElementById('nDependents').value)
+    });
+    text = '[N잡 3.3% 계산]\n부업 수입 ' + wonUnit(n.annualRevenue) + ' / 3.3% 기납부 ' + won(n.withheld) + '원' +
+      '\n5월 ' + (n.additional >= 0 ? '추가납부 ' : '환급 ') + won(Math.abs(n.additional)) + '원' +
+      '\n건보료 추가 ' + (n.annualHealthTotal > 0 ? '연 ' + won(n.annualHealthTotal) + '원 (월 ' + won(n.monthlyTotal) + '원)' : '없음') +
+      '\n* 2026년 세법 기준 · richdad80.github.io/kr-money-tools';
+  }
+  var done = function () {
+    var t = document.createElement('div');
+    t.textContent = '결과를 복사했어요';
+    t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:99;box-shadow:0 8px 24px -6px rgba(0,0,0,.4)';
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { alert(text); });
+  } else { alert(text); }
+}
+
+/* ---------- 초기화 ---------- */
+function recompute() { renderRent(); renderNJob(); }
+
+(function init() {
+  ['rGross', 'rRent', 'nGross', 'nSide'].forEach(bindManInput);
+  ['rMonths', 'rYouth', 'req1', 'req2', 'req3', 'req4', 'nMonths', 'nDependents', 'nExpense'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('change', recompute);
+  });
+  if (location.hash === '#njob') switchTab('njob');
+  recompute();
+})();
+</script>
+</body>
+</html>
