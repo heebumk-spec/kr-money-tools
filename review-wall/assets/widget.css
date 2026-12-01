@@ -208,6 +208,20 @@
   .hd-nav { display: none; }
 }
 
+/* 컨테이너 폭 기준 — 좁은 사이드바·모바일 미리보기에서도 1열로 */
+@supports (container-type: inline-size) {
+  .hd-wall { container-type: inline-size; }
+
+  @container (max-width: 560px) {
+    .hd-grid { grid-template-columns: 1fr; gap: 12px; }
+    .hd-title { font-size: 18px; }
+    .hd-score { font-size: 23px; }
+    .hd-card { padding: 14px; }
+    .hd-slide { flex-basis: 94%; }
+    .hd-nav { display: none; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hd-carousel__track { scroll-behavior: auto; }
 }

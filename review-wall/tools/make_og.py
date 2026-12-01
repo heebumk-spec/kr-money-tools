@@ -30,7 +30,7 @@ def font(size, bold=False):
 
 # 브랜드
 draw.rounded_rectangle([80, 70, 144, 134], radius=17, fill="white")
-draw.text((90, 76), "”", font=font(52, True), fill=(79, 70, 229))
+draw.text((97, 79), "후", font=font(36, True), fill=(79, 70, 229))
 draw.text((160, 78), "후기담", font=font(42, True), fill="white")
 
 # 헤드라인 (두 줄)
