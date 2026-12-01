@@ -443,11 +443,11 @@
   function autoIframeSnippet(src, height) {
     var h = Math.max(120, Math.round(Number(height) || 520));
     return (
-      '<!-- 후기담 위젯: 높이가 내용에 맞춰 자동 조절됩니다 -->\n' +
-      '<div id="hugidam-embed"></div>\n' +
+      '<!-- 후기담 위젯: 높이가 내용에 맞춰 자동으로 늘어납니다 -->\n' +
+      '<div data-hugidam-widget></div>\n' +
       '<script>\n' +
       '(function () {\n' +
-      '  var host = document.getElementById("hugidam-embed");\n' +
+      '  var host = document.currentScript.previousElementSibling;\n' +
       '  var f = document.createElement("iframe");\n' +
       '  f.src = ' + JSON.stringify(src) + ';\n' +
       '  f.title = "고객 후기";\n' +
