@@ -662,10 +662,13 @@ function sevCalc(opt) {
   };
 }
 
-/* 퇴사일 기준 최근 3개월 총일수 (퇴사일 포함, 3개월 전 같은 날부터) */
+/* 퇴사일 기준 최근 3개월 총일수 (퇴사일 포함, 3개월 전 같은 날 다음 날부터)
+   말일 보정: 12/31 → 3개월 전 9/30(9월 말일) → 10/1 시작 → 92일 */
 function sevPeriodDays(leave) {
-  var start = new Date(leave.getTime());
-  start.setMonth(start.getMonth() - 3);
+  var y = leave.getFullYear(), m = leave.getMonth() - 3, d = leave.getDate();
+  var anchor = new Date(y, m, 1);
+  var lastDay = new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0).getDate();
+  var start = new Date(anchor.getFullYear(), anchor.getMonth(), Math.min(d, lastDay));
   start = sevAddDays(start, 1);
   return sevDaysBetween(start, leave) + 1;
 }

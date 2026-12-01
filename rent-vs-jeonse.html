@@ -601,11 +601,6 @@ function rvjCompare(opt) {
   var years = opt.years || 2;
   var diff = rent.net - jeonse.net;      /* 양수면 전세가 유리 */
   var cheaper = diff > 0 ? 'jeonse' : (diff < 0 ? 'rent' : 'same');
-  /* 월세 순부담과 같아지는 전세보증금 (전환 손익분기) */
-  var monthlyTotal = rent.net / 12;
-  var budgetPerYear = monthlyTotal;
-  /* 전세 연비용이 월세 순부담과 같아지는 대출금액 */
-  var fixed = jeonse.guarantee + jeonse.opportunity - (jeonse.loan * (opt.loanRate || 0) * 0);
   return {
     rent: rent,
     jeonse: jeonse,
