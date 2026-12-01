@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모아링크 스튜디오 — 링크·상품카드·QR 3분 만들기 (무료)</title>
+<meta name="description" content="프로필과 테마를 고르고 링크·상품 카드·SNS 아이콘을 담으면 공유 주소(ML1…), QR코드 PNG, A4 포스터, 단독 HTML이 바로 만들어집니다. 회원가입 없이 무료, 서버 저장 없음.">
+<meta name="author" content="AI Rich Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/link-hub/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모아링크">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/link-hub/studio.html">
+<meta property="og:title" content="모아링크 스튜디오 — 링크 허브 만들기">
+<meta property="og:description" content="프로필·테마 6종·상품 카드·SNS·QR·포스터·HTML 내보내기까지 한 화면에서. 무료.">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/link-hub/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="모아링크 스튜디오 — 링크 허브 만들기">
+<meta name="twitter:description" content="프로필·링크·상품 카드·QR까지 3분. 회원가입 없는 무료 링크인바이오.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/link-hub/assets/og-image.png">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/hub.css">
+</head>
+<body class="page-studio">
+
+<header class="studio-top">
+  <div class="container studio-top__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">🔗</span>모아링크</a>
+    <span class="studio-top__title">스튜디오 <span>· 링크 허브 만들기</span></span>
+    <div class="studio-top__actions">
+      <span class="field__hint" id="saveStatus" role="status">자동 저장 준비</span>
+      <button type="button" class="btn btn--ghost btn--sm" id="btnSample">예시 채우기</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btnReset">새로 시작</button>
+    </div>
+  </div>
+</header>
+
+<main class="container studio">
+
+  <div class="editor" id="editorCol">
+
+    <section class="panel" id="profilePanel">
+      <div class="panel__head">
+        <span class="panel__step">1</span>
+        <h2>프로필</h2>
+        <span class="panel__hint">이름·소개·아바타</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="pName">이름 또는 브랜드명</label>
+          <input class="input" id="pName" type="text" maxlength="24" placeholder="예: 부자아빠80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="pHandle">아이디 · 한 줄 표시</label>
+          <input class="input" id="pHandle" type="text" maxlength="30" placeholder="예: @heebumk80" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pBio">소개문</label>
+        <textarea class="textarea" id="pBio" maxlength="120" placeholder="예: 매일 아침 돈이 되는 정보 · AI·재테크·N잡 기록"></textarea>
+        <span class="field__hint"><span id="bioCount">0</span>/120자</span>
+      </div>
+
+      <div class="field">
+        <span class="label">아바타 이모지</span>
+        <div class="emoji-grid" id="avatarGrid" role="group" aria-label="아바타 이모지 선택"></div>
+      </div>
+
+      <div class="field">
+        <span class="label">아바타 배경색</span>
+        <div class="color-row" id="avatarColors" role="group" aria-label="아바타 배경색 선택"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="themePanel">
+      <div class="panel__head">
+        <span class="panel__step">2</span>
+        <h2>테마</h2>
+        <span class="panel__hint">6종 · 색이 한 번에 바뀝니다</span>
+      </div>
+      <div class="theme-grid" id="themeGrid" role="group" aria-label="테마 선택"></div>
+    </section>
+
+    <section class="panel" id="blockPanel">
+      <div class="panel__head">
+        <span class="panel__step">3</span>
+        <h2>링크 블록</h2>
+        <span class="panel__hint"><span id="blockCount">0</span>/20개</span>
+      </div>
+
+      <div class="block-toolbar" role="group" aria-label="블록 추가">
+        <button type="button" class="btn btn--ghost btn--sm" id="addLink">+ 일반 링크</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="addPromo">+ 강조 배지 버튼</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="addProduct">+ 상품/제휴 카드</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="addSocial">+ SNS 아이콘</button>
+      </div>
+
+      <div class="block-list" id="blockList"></div>
+    </section>
+
+    <section class="panel" id="checkPanel">
+      <div class="panel__head">
+        <span class="panel__step">4</span>
+        <h2>점검</h2>
+        <span class="panel__hint">오류가 있으면 공유 전에 알려 드립니다</span>
+      </div>
+      <ul class="warnlist" id="warnList" aria-live="polite"></ul>
+      <p class="legal"><b>참고용 무료 웹툴입니다.</b> 입력한 내용은 서버로 전송되지 않고 공유 주소와 이 브라우저에만 남습니다. 브라우저 저장소를 지우면 초안이 사라지니, 완성한 뒤 공유 주소나 단독 HTML 파일을 꼭 보관하세요. 인포크링크·리틀리 등 다른 서비스와 무관한 독립 도구입니다.</p>
+    </section>
+
+  </div>
+
+  <aside class="preview-col" id="previewCol">
+    <div class="preview-card">
+      <div class="preview-card__head">
+        <span class="dot-live" aria-hidden="true"></span>
+        <b>실시간 미리보기</b>
+        <span id="previewThemeName">미니멀 화이트</span>
+      </div>
+      <div class="phone phone--flat">
+        <div class="phone__bar"><span></span><span></span><span></span><em>휴대폰 화면</em></div>
+        <div class="phone__screen" id="previewHub" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="preview-card">
+      <div class="preview-card__head"><b>공유 · 내려받기</b><span>서버 저장 없음</span></div>
+      <div class="share-box">
+        <div class="share-url">
+          <label class="sr-only" for="shareUrl">공유 주소</label>
+          <input class="input" id="shareUrl" type="text" readonly value="">
+          <button type="button" class="btn btn--primary btn--sm" id="btnCopyUrl">복사</button>
+        </div>
+        <div class="share-meta">
+          <span>주소 길이</span><b id="shareLength">–</b>
+        </div>
+
+        <div class="qr-frame">
+          <canvas id="qrCanvas" width="200" height="200" aria-label="공유 주소 QR코드"></canvas>
+          <p class="qr-caption" id="qrNote">QR 4모듈 여백 포함 · 휴대폰 카메라로 인식</p>
+        </div>
+
+        <div class="tool-row">
+          <button type="button" class="btn btn--ghost btn--sm" id="btnQrPng">QR PNG 1024</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btnPosterPng">A4 포스터 PNG</button>
+        </div>
+        <div class="tool-row">
+          <button type="button" class="btn btn--ghost btn--sm" id="btnExportHtml">단독 HTML</button>
+          <a class="btn btn--ghost btn--sm" id="btnOpenView" href="view.html" target="_blank" rel="noopener">새 창에서 열기</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<div class="mobile-switch" role="group" aria-label="화면 전환">
+  <button type="button" id="mobileEdit" aria-pressed="true">편집</button>
+  <button type="button" id="mobilePreview" aria-pressed="false">미리보기</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="container" style="padding:0 22px 90px">
+  <p class="legal">모아링크 · 크리에이터와 1인 셀러를 위한 무료 링크 허브. <a href="index.html">소개</a> · <a href="../">무료 계산기 10종</a> · <a href="../quote-maker/">문서한장</a></p>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/hub-css.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>

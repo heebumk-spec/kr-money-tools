@@ -31,6 +31,14 @@ TOOLS = [
     ("saju-2027.html", "2027 만세력", "2027 무료 만세력·일간 오행", "사주 4주와 정미년 세운 맛보기"),
 ]
 
+# 계산기 10종 뒤에 붙는 별도 앱(별도 폴더). sitemap에 함께 넣습니다.
+APPS = [
+    ("quote-maker/", "0.9", "weekly"),
+    ("quote-maker/studio.html", "0.8", "monthly"),
+    ("link-hub/", "0.9", "weekly"),
+    ("link-hub/studio.html", "0.8", "monthly"),
+]
+
 BRAND = "AI Rich Lab"
 SITE = "https://heebumk-spec.github.io/kr-money-tools/"
 BLOG = "https://blog.naver.com/heebumk"
@@ -249,6 +257,13 @@ def write_sitemap():
     <loc>{loc}</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>{pri}</priority>
+  </url>""")
+    for path, pri, freq in APPS:
+        rows.append(f"""  <url>
+    <loc>{SITE}{path}</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>{freq}</changefreq>
     <priority>{pri}</priority>
   </url>""")
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'

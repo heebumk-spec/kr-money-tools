@@ -512,7 +512,13 @@ group('pages', () => {
     const url = 'https://heebumk-spec.github.io/kr-money-tools/' + (f === 'index.html' ? '' : f);
     ok(sm.indexOf('<loc>' + url + '</loc>') > -1, 'sitemap: ' + f);
   });
-  eq((sm.match(/<url>/g) || []).length, 10, 'sitemap URL 10개');
+  const locs = (sm.match(/<loc>([^<]+)<\/loc>/g) || []).map(function (m) { return m.slice(5, -6); });
+  eq(locs.length, new Set(locs).size, 'sitemap loc 중복 없음 (' + locs.length + '개)');
+  ok(locs.every(function (loc) {
+    const rel = loc.replace('https://heebumk-spec.github.io/kr-money-tools/', '').replace(/\/$/, '');
+    return rel === '' || fs.existsSync(path.join(ROOT, rel)) || fs.existsSync(path.join(ROOT, rel, 'index.html'));
+  }), 'sitemap loc 파일 존재');
+  ok(locs.indexOf('https://heebumk-spec.github.io/kr-money-tools/link-hub/') > -1, 'sitemap: link-hub');
   const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
   ok(robots.indexOf('Sitemap: https://heebumk-spec.github.io/kr-money-tools/sitemap.xml') > -1, 'robots.txt 사이트맵');
   const supp = fs.readFileSync(path.join(ROOT, 'supplement-check.html'), 'utf8');

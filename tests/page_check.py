@@ -302,7 +302,18 @@ for name in ["index.html", "dividend-tax.html", "seller-margin.html", "salary.ht
 check("og-image 1200×630", Image.open(ROOT / "og-image.png").size == (1200, 630))
 for page in PAGES:
     check(f"sitemap URL {page['file']}", page["url"] in SITEMAP)
-check("sitemap URL 10개", SITEMAP.count("<loc>") == 10, f"({SITEMAP.count('<loc>')}개)")
+locs = re.findall(r"<loc>([^<]+)</loc>", SITEMAP)
+check("sitemap loc 중복 없음", len(locs) == len(set(locs)), f"({len(locs)}개)")
+missing_locs = []
+for loc in locs:
+    rel = loc.replace("https://heebumk-spec.github.io/kr-money-tools/", "").strip("/")
+    if rel == "":
+        continue
+    target = ROOT / rel
+    if not (target.exists() or (target / "index.html").exists()):
+        missing_locs.append(rel)
+check("sitemap loc 파일 존재", not missing_locs, str(missing_locs))
+check("sitemap에 앱 페이지 포함", "link-hub/" in SITEMAP and "quote-maker/" in SITEMAP)
 check("robots.txt sitemap 안내", "sitemap.xml" in (ROOT / "robots.txt").read_text())
 
 print(f"\n결과: {passed} 통과 / {failed} 실패")

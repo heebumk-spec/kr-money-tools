@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공유된 링크 페이지 | 모아링크</title>
+<meta name="description" content="모아링크로 만든 링크 모음 페이지입니다. 프로필·상품 카드·SNS 링크를 한 화면에서 확인하고 바로 이동할 수 있습니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모아링크">
+<meta property="og:title" content="공유된 링크 페이지 | 모아링크">
+<meta property="og:description" content="링크·상품·SNS를 한 페이지에 모은 모아링크 페이지입니다.">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/link-hub/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/link-hub/assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/hub.css">
+</head>
+<body class="page-view">
+
+<div class="view-shell">
+  <header class="view-top">
+    <div class="container view-top__inner">
+      <a class="brand" href="index.html"><span class="brand__mark">🔗</span>모아링크</a>
+      <span class="view-top__note">공유 페이지</span>
+      <a class="btn btn--ghost btn--sm" href="studio.html" style="margin-left:10px">나도 만들기</a>
+    </div>
+  </header>
+
+  <div class="view-body">
+    <div id="hubMount"></div>
+
+    <div class="view-error" id="viewError" hidden>
+      <h1>링크를 열 수 없습니다</h1>
+      <p id="viewErrorMessage">공유 주소가 손상되었거나 일부가 잘렸습니다. 받은 주소를 전체 복사했는지 확인해 주세요.</p>
+      <a class="btn btn--primary" href="studio.html">내 링크 만들기</a>
+    </div>
+
+    <div class="view-stats" id="viewStatsWrap" hidden>
+      <details>
+        <summary>이 브라우저에서 누른 클릭 수 (서버 전송 없음)</summary>
+        <table>
+          <thead><tr><th>링크</th><th>클릭</th></tr></thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+        <p>클릭 수는 이 기기의 브라우저에만 남습니다. 방문자 전체 통계가 아닙니다.</p>
+      </details>
+    </div>
+
+    <div class="view-foot">
+      <a href="studio.html">모아링크로 내 링크 페이지 만들기 →</a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/view.js"></script>
+</body>
+</html>

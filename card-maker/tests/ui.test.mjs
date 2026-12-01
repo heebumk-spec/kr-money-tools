@@ -200,7 +200,12 @@ function bootstrap(pages, scriptFiles) {
     clear: () => store.clear()
   };
   global.history = { replaceState() {} };
-  global.navigator = { clipboard: { writeText: () => Promise.resolve() } };
+  // Node 21+ 에서 navigator는 getter-only 전역이라 defineProperty로 교체합니다
+  Object.defineProperty(global, 'navigator', {
+    value: { clipboard: { writeText: () => Promise.resolve() } },
+    configurable: true,
+    writable: true
+  });
   global.confirm = () => true;
   const blobs = [];
   global.Blob = class {
