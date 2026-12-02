@@ -183,9 +183,9 @@
     setText('sigAState', state.sig.a ? '서명됨 — 지우면 문서에서도 사라집니다.' : (state.sig.stampA.on ? '직인으로 대신합니다.' : '아직 서명하지 않았습니다.'));
     setText('sigBState', state.sig.b ? '서명됨 — 지우면 문서에서도 사라집니다.' : (state.sig.stampB.on ? '직인으로 대신합니다.' : '아직 서명하지 않았습니다.'));
     var a = $('stampAText');
-    if (a) a.value = state.sig.stampA.text || '';
+    if (a && document.activeElement !== a) a.value = state.sig.stampA.text || '';
     var b = $('stampBText');
-    if (b) b.value = state.sig.stampB.text || '';
+    if (b && document.activeElement !== b) b.value = state.sig.stampB.text || '';
     var aOn = $('stampAOn');
     if (aOn) aOn.checked = !!state.sig.stampA.on;
     var bOn = $('stampBOn');
@@ -392,11 +392,44 @@
     }
   }
 
+  /** 그린 획의 여백을 잘라 서명 PNG를 만든다. 실패하면 캔버스 전체를 쓴다. */
+  function signatureImage(pad) {
+    var pts = [];
+    for (var i = 0; i < pad.strokes.length; i += 1) {
+      for (var j = 0; j < pad.strokes[i].length; j += 1) pts.push(pad.strokes[i][j]);
+    }
+    if (!pts.length) return '';
+    var minX = pts[0].x, maxX = pts[0].x, minY = pts[0].y, maxY = pts[0].y;
+    for (var k = 1; k < pts.length; k += 1) {
+      minX = Math.min(minX, pts[k].x); maxX = Math.max(maxX, pts[k].x);
+      minY = Math.min(minY, pts[k].y); maxY = Math.max(maxY, pts[k].y);
+    }
+    var padPx = 10;
+    minX = Math.max(0, minX - padPx);
+    minY = Math.max(0, minY - padPx);
+    maxX = Math.min(pad.canvas.width, maxX + padPx);
+    maxY = Math.min(pad.canvas.height, maxY + padPx);
+    var w = Math.max(1, Math.round(maxX - minX));
+    var h = Math.max(1, Math.round(maxY - minY));
+    try {
+      var out = document.createElement('canvas');
+      if (!out || !out.getContext) throw new Error('canvas 없음');
+      out.width = w;
+      out.height = h;
+      var ctx = out.getContext('2d');
+      if (!ctx) throw new Error('2d 없음');
+      ctx.drawImage(pad.canvas, minX, minY, w, h, 0, 0, w, h);
+      return out.toDataURL('image/png');
+    } catch (e) {
+      return pad.canvas.toDataURL ? pad.canvas.toDataURL('image/png') : '';
+    }
+  }
+
   function storeSignature(pad) {
     if (!pad.dirty) return;
     var url = '';
     try {
-      url = pad.canvas.toDataURL ? pad.canvas.toDataURL('image/png') : '';
+      url = signatureImage(pad);
     } catch (e) {
       url = '';
     }
