@@ -29,7 +29,7 @@
   "description": "제목·부제·핵심 숫자만 입력하면 인스타 카드뉴스, 블로그·유튜브 썸네일, 쇼핑몰 상세·배너, OG 카드를 동시에 만들어 주는 무료 카드뉴스·썸네일 생성기.",
   "offers": [
     { "@type": "Offer", "name": "무료", "price": "0", "priceCurrency": "KRW", "description": "기본 템플릿 4종, 테마 6종, 4규격 동시 생성, PNG 저장" },
-    { "@type": "Offer", "name": "프로 (오픈 준비 중)", "priceCurrency": "KRW", "description": "맞춤형 템플릿 세트, 대량 자동화 세팅" }
+    { "@type": "Offer", "name": "맞춤 세팅 (크몽)", "price": "19000", "priceCurrency": "KRW", "url": "https://kmong.com/gig/887219", "description": "브랜드 전용 프리셋·업종별 카피 템플릿·PNG/ZIP 일괄 출력 세팅" }
   ],
   "inLanguage": "ko"
 }
@@ -42,7 +42,8 @@
     { "@type": "Question", "name": "정말 무료인가요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 기본 레이아웃 4종과 테마 6종, 4가지 규격 동시 생성, PNG 저장까지 모두 무료입니다. 회원가입도 없습니다." }},
     { "@type": "Question", "name": "사진을 올리면 서버로 전송되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이미지는 브라우저 안에서만 그립니다. 입력한 문구도 서버로 보내지 않고, 공유 링크를 직접 만들 때만 주소에 담깁니다." }},
     { "@type": "Question", "name": "다운로드한 PNG가 흐릿하지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "규격 원본 해상도(예: 1080×1080)로 실제 캔버스에 그린 뒤 PNG로 저장합니다. 화면에서 작게 보여도 저장 파일은 원본 크기입니다." }},
-    { "@type": "Question", "name": "한글 폰트가 깨지지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "Pretendard 웹폰트를 먼저 불러온 뒤 그립니다. 폰트 로딩이 끝나면 미리보기를 자동으로 다시 그립니다." }}
+    { "@type": "Question", "name": "한글 폰트가 깨지지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "Pretendard 웹폰트를 먼저 불러온 뒤 그립니다. 폰트 로딩이 끝나면 미리보기를 자동으로 다시 그립니다." }},
+    { "@type": "Question", "name": "브랜드 맞춤 세팅도 맡길 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 브랜드 컬러·폰트 프리셋과 업종별 카피 템플릿, PNG/ZIP 일괄 출력 세팅을 크몽(19,000원부터)에서 주문할 수 있습니다." }}
   ]
 }
 </script>
@@ -169,7 +170,7 @@
     <div class="container">
       <div class="section__head">
         <h2>요금제</h2>
-        <p>지금은 무료 플랜으로 모든 기본 기능을 씁니다. 프로 플랜은 준비 중입니다.</p>
+        <p>무료 플랜은 그대로, 브랜드 맞춤 세팅은 크몽에서 주문할 수 있습니다.</p>
       </div>
       <div class="grid grid--2">
         <article class="plan">
@@ -186,16 +187,16 @@
           <p class="small muted">회원가입 없음. 입력값은 내 브라우저에만 저장됩니다.</p>
         </article>
         <article class="plan plan--pro">
-          <span class="badge-soon">오픈 준비 중</span>
-          <div class="plan__price">맞춤 제작 <small>/ 별도 문의</small></div>
+          <span class="badge-soon">크몽 판매 중</span>
+          <div class="plan__price">19,000원부터 <small>/ 크몽</small></div>
           <ul>
-            <li>브랜드 전용 템플릿 세트 (로고·컬러·폰트 고정)</li>
-            <li>블로그 1일 3회 발행용 카드 자동 생성 세팅</li>
-            <li>상품 수백 개 일괄 이미지 생성 워크플로</li>
-            <li>쇼핑몰 상세 페이지용 템플릿 커스터마이징</li>
+            <li>브랜드 컬러·폰트·카피를 고정한 맞춤 프리셋</li>
+            <li>업종별 카피 템플릿 10종</li>
+            <li>PNG·ZIP 일괄 출력 세팅</li>
+            <li>전용 커스텀 레이아웃 · 원격 1:1 세팅 (PREMIUM)</li>
           </ul>
-          <button class="btn btn--ghost btn--block" type="button" id="proWaitBtn">오픈 알림 자리 (준비 중)</button>
-          <p class="small muted">판매 채널(크몽·스토어)은 심사·준비 후 열립니다. 아래 다른 도구도 함께 써 보세요.</p>
+          <a class="btn btn--primary btn--block" href="https://kmong.com/gig/887219" target="_blank" rel="noopener">크몽에서 맞춤 세팅 구매하기</a>
+          <p class="small muted">STANDARD 19,000 · DELUXE 39,000 · PREMIUM 69,000. 주문·결제·환불은 크몽에서 진행됩니다.</p>
         </article>
       </div>
       <div class="crosslink" style="margin-top:18px">
@@ -236,6 +237,10 @@
         <details>
           <summary>한글이 깨지지 않나요?</summary>
           <p>Pretendard 웹폰트를 불러온 뒤 그리고, 로딩이 끝나면 미리보기를 자동으로 다시 그립니다. 폰트가 막힌 환경에서는 시스템 한글 폰트로 대체됩니다.</p>
+        </details>
+        <details>
+          <summary>브랜드 맞춤 세팅도 맡길 수 있나요?</summary>
+          <p>네. 브랜드 컬러·폰트를 고정한 프리셋과 업종별 카피 템플릿, PNG·ZIP 일괄 출력 세팅을 크몽에서 주문할 수 있습니다(19,000원부터). 무료 플랜 기능은 그대로 쓰실 수 있습니다.</p>
         </details>
       </div>
     </div>

@@ -175,11 +175,26 @@ test('랜딩: 규격 4종·레이아웃 4종·테마 6종 문구가 있다', () 
   }
 });
 
-test('랜딩: 요금제에 무료 0원과 프로 오픈 준비 중 표기', () => {
+test('랜딩: 요금제에 무료 0원과 크몽 맞춤 세팅 링크', () => {
   const html = read('index.html');
   assert.ok(/0원/.test(html), '무료 가격');
-  assert.ok(html.includes('오픈 준비 중'), '프로 준비 중');
+  assert.ok(html.includes('https://kmong.com/gig/887219'), '크몽 판매 링크');
+  assert.ok(html.includes('19,000원'), '맞춤 세팅 시작가');
   assert.ok(html.includes('무료'), '무료 표기');
+});
+
+test('수익 연결: 프로 CTA가 크몽 판매 페이지로 연결된다', () => {
+  for (const page of PAGES) {
+    const html = read(page);
+    const links = [...html.matchAll(/<a\b[^>]*href="https:\/\/kmong\.com\/gig\/887219"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(links.length >= 1, page + ': 크몽 링크 없음');
+    for (const tag of links) {
+      assert.ok(/target="_blank"/.test(tag), page + ': 새 창 열기');
+      assert.ok(/rel="noopener"/.test(tag), page + ': rel=noopener');
+    }
+  }
+  assert.match(read('index.html'), /크몽에서 맞춤 세팅 구매하기/);
+  assert.match(read('studio.html'), /크몽에서 맞춤 세팅 구매하기/);
 });
 
 test('수익 연결: 후기담·셀러 마진 계산기 교차 링크', () => {
