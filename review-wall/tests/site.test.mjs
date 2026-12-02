@@ -122,6 +122,22 @@ test('랜딩에 가격표(무료 0원 / 월 9,900원)와 PIPA 문구가 있다',
   assert.ok(html.includes('Wall of Love'));
 });
 
+test('수익 연결: 1년 이용권 CTA가 크몽 판매 페이지로 연결된다', () => {
+  for (const page of ['index.html', 'studio.html']) {
+    const html = read(page);
+    const links = [...html.matchAll(/<a\b[^>]*href="https:\/\/kmong\.com\/gig\/887004"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(links.length >= 1, page + ': 크몽 링크 없음');
+    for (const tag of links) {
+      assert.ok(/target="_blank"/.test(tag), page + ': 새 창 열기');
+      assert.ok(/rel="noopener noreferrer"/.test(tag), page + ': rel=noopener noreferrer');
+    }
+  }
+  const html = read('index.html');
+  assert.match(html, /크몽에서 1년 이용권 구매하기/);
+  assert.match(html, /29,000원/);
+  assert.ok(!html.includes('곧 열립니다'), '준비 중 버튼 제거');
+});
+
 test('위젯은 부모 창에 높이를 알린다', () => {
   const html = read('widget.html');
   assert.ok(html.includes("'hugidam:height'"));

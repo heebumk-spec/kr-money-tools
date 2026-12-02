@@ -160,8 +160,8 @@ test('스튜디오 화면: 프리셋·항목 편집·링크·수거함 요소가
     assert.ok(html.includes('id="' + id + '"'), 'studio: #' + id);
   }
   assert.match(html, /무료 플랜은 항목 10개까지/, '무료 한도 안내');
-  assert.match(html, /오픈 준비 중/, '프로 플랜은 준비 중 표기');
-  assert.equal(/\d[\d,]{3,}원/.test(html), false, '스튜디오에 결제 금액 표기 없음');
+  assert.match(html, /크몽 판매 중/, '맞춤 세팅은 크몽 판매 중');
+  assert.ok(html.includes('https://kmong.com/gig/887264'), '스튜디오: 크몽 주문 링크');
 });
 
 test('작성 화면: 진행률·동의·결과 코드·오류 안내 요소가 있다', () => {
@@ -186,7 +186,7 @@ test('랜딩: 프리셋·비교·요금제·FAQ·구조화 데이터', () => {
   assert.match(html, /id="presetList"/);
   assert.match(html, /id="pricing"/);
   assert.match(html, /badge-free/);
-  assert.match(html, /오픈 준비 중/);
+  assert.match(html, /크몽 판매 중/);
   const faqs = [...html.matchAll(/<details[ >]/g)];
   assert.ok(faqs.length >= 6, 'FAQ 6개 이상');
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -197,7 +197,24 @@ test('랜딩: 프리셋·비교·요금제·FAQ·구조화 데이터', () => {
   assert.ok(faq.mainEntity.length >= 5);
   const app = JSON.parse(blocks.find((b) => b[1].includes('SoftwareApplication'))[1]);
   assert.equal(app.offers[0].price, '0');
-  assert.match(app.offers[1].name, /오픈 준비 중/);
+  assert.match(app.offers[1].name, /크몽/);
+  assert.ok(app.offers[1].url.includes('https://kmong.com/gig/887264'));
+});
+
+test('수익 연결: 맞춤 세팅 CTA가 크몽 판매 페이지로 연결된다', () => {
+  for (const page of ['index.html', 'studio.html']) {
+    const html = read(page);
+    const links = [...html.matchAll(/<a\b[^>]*href="https:\/\/kmong\.com\/gig\/887264"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(links.length >= 1, page + ': 크몽 링크 없음');
+    for (const tag of links) {
+      assert.ok(/target="_blank"/.test(tag), page + ': 새 창 열기');
+      assert.ok(/rel="noopener noreferrer"/.test(tag), page + ': rel=noopener noreferrer');
+    }
+  }
+  const html = read('index.html');
+  assert.match(html, /크몽에서 맞춤 세팅 주문하기/);
+  assert.ok(html.includes('19,000원'));
+  assert.ok(!html.includes('proWaitBtn'), '준비 중 버튼 제거');
 });
 
 test('인쇄 스타일: 표만 인쇄되도록 숨김 규칙이 있다', () => {

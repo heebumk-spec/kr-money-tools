@@ -112,11 +112,6 @@
         renderDemo();
       });
     }
-    if ($('proWaitBtn')) {
-      $('proWaitBtn').addEventListener('click', function () {
-        $('proWaitBtn').textContent = '오픈 준비 중입니다 · 준비되면 이 자리에 안내가 표시됩니다';
-      });
-    }
   }
 
   if (document.readyState && document.readyState !== 'loading') init();

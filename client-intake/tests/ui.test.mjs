@@ -717,11 +717,17 @@ test('랜딩: 예시 채우기·되돌리기', () => {
   assert.equal(doc.querySelectorAll('.mock__item').filter((el) => el.getAttribute('data-done') === '1').length, 2);
 });
 
-test('랜딩: 프로 플랜 버튼은 준비 중 안내만 바꾼다', () => {
+test('랜딩: 프로 CTA는 크몽 주문 링크로 나간다', () => {
   const { doc } = bootstrap(read('index.html'), ['assets/landing.js'], {
     href: 'https://heebumk.test/kr-money-tools/client-intake/'
   });
-  const btn = doc.getElementById('proWaitBtn');
-  btn.dispatch('click');
-  assert.match(btn.textContent, /오픈 준비 중/);
+  assert.equal(doc.getElementById('proWaitBtn'), null, '준비 중 버튼 없음');
+  const links = doc.querySelectorAll('a').filter((a) => a.getAttribute('href') === 'https://kmong.com/gig/887264');
+  assert.equal(links.length, 1, '크몽 주문 링크');
+  const link = doc.getElementById('kmongCta');
+  assert.ok(link, '크몽 주문 링크');
+  assert.equal(link.tagName, 'A');
+  assert.equal(link.getAttribute('href'), 'https://kmong.com/gig/887264');
+  assert.equal(link.getAttribute('target'), '_blank');
+  assert.match(link.getAttribute('rel'), /noopener/);
 });
