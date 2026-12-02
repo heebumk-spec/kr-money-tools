@@ -1259,7 +1259,7 @@
       (s.address ? '<br><span class="inv__soft">' + escapeHtml(s.address) + '</span>' : '') + '</p>' +
       (acts ? '<div class="inv__acts">' + acts + '</div>' : '') + '</div></div>');
     if (priceLine(s)) {
-      parts.push('<div class="inv__fact"><span class="inv__label">참가비·회비</span><p class="inv__value">' + escapeHtml(priceLine(s)) + '</p></div>');
+      parts.push('<div class="inv__fact"><span class="inv__label">비용</span><p class="inv__value">' + escapeHtml(priceLine(s)) + '</p></div>');
     }
     if (s.dressCode) {
       parts.push('<div class="inv__fact"><span class="inv__label">드레스코드</span><p class="inv__value">' + escapeHtml(s.dressCode) + '</p></div>');

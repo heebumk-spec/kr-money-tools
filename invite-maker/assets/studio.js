@@ -9,6 +9,7 @@
 
   var state = null;
   var saveTimer = null;
+  var qrTimer = null;
   var copied = 0;
 
   /* --------------------------------------------------------------- 저장 */
@@ -94,7 +95,7 @@
 
   /* --------------------------------------------------------------- 렌더 */
 
-  function renderPreview() {
+  function renderPreview(immediateQr) {
     var link = shareLink();
     var stage = $('previewStage');
     if (stage) stage.innerHTML = I.renderCard(state, { qrText: link, interactive: true });
@@ -110,16 +111,21 @@
       hintEl.textContent = hint.text;
       hintEl.className = hint.level === 'ok' ? 'is-ok' : (hint.level === 'warn' ? 'is-warn' : 'is-over');
     }
-    var qr = $('qrBox');
-    if (qr) {
-      try {
-        qr.innerHTML = I.qrSvg(link, { ecc: 'L', quiet: 2 });
-      } catch (e) {
-        qr.innerHTML = '<div class="muted" style="font-size:10.5px;text-align:center;padding:8px 2px">링크가 너무 길어 QR을 만들 수 없습니다</div>';
-      }
-    }
+    if (qrTimer) clearTimeout(qrTimer);
+    if (immediateQr) renderQr(link);
+    else qrTimer = setTimeout(function () { renderQr(link); }, 160);
     renderMeta();
     renderWarnings();
+  }
+
+  function renderQr(link) {
+    var qr = $('qrBox');
+    if (!qr) return;
+    try {
+      qr.innerHTML = I.qrSvg(link, { ecc: 'L', quiet: 2 });
+    } catch (e) {
+      qr.innerHTML = '<div class="muted" style="font-size:10.5px;text-align:center;padding:8px 2px">링크가 너무 길어 QR을 만들 수 없습니다</div>';
+    }
   }
 
   function renderMeta() {
@@ -314,7 +320,7 @@
     state = fromUrl || loadStored() || I.presetState('popup');
     setText('saveStatus', '자동 저장 켜짐 · 이 브라우저에만');
     syncControls();
-    renderPreview();
+    renderPreview(true);
     if (fromUrl) setStatus('공유 링크의 초대장을 불러왔습니다. 고친 뒤 새 링크로 다시 공유하세요.', 'ok');
     if (document.body) {
       document.body.addEventListener('input', onInput);
