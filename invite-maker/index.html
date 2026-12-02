@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초대한장 — 팝업·클래스·세미나·파티 모바일 초대장 3분 생성기</title>
+<meta name="description" content="팝업스토어 오픈, 원데이 클래스, 세미나·네트워킹, 프라이빗 파티 초대장을 3분 만에. 실무 프리셋 4종, 디자인 테마 5종, D-day 자동 계산, 카톡 공유 링크, 캘린더 저장(.ics), 주소·계좌 복사, QR 코드, 단독 HTML 저장까지 무료. 회원가입·서버 저장 없이 브라우저에서만.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/invite-maker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="초대한장 — 초대장 한 장, 3분이면 링크까지">
+<meta property="og:description" content="팝업·클래스·세미나·파티 초대장을 3분에. 카톡 공유 링크, D-day 자동, 캘린더 저장, QR까지 무료. 서버 저장 없이 브라우저에서만.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/invite-maker/">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/invite-maker/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="초대한장 — 초대장 한 장, 3분이면 링크까지">
+<meta name="twitter:description" content="팝업·클래스·세미나·파티 초대장 4종, 테마 5종, D-day·캘린더·QR까지 무료. 서버 저장 없음.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/invite-maker/assets/og-image.png">
+<meta name="theme-color" content="#2a211a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a211a'/%3E%3Cpath d='M14 20h36v10L32 42 14 30z' fill='%23f8ead4'/%3E%3Cpath d='M18 36v10h28V36l-14 8z' fill='%23b0522f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style id="cardCss"></style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "초대한장 (Chodaehanjang)",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://heebumk-spec.github.io/kr-money-tools/invite-maker/",
+  "description": "팝업스토어·오프라인 매장 행사, 원데이 클래스·워크숍, 세미나·네트워킹, 프라이빗 파티·소모임을 위한 모바일 초대장 생성기. 실무 프리셋 4종, 디자인 테마 5종, 서버 없는 공유 링크, D-day 자동 계산, 캘린더(.ics) 저장, 주소·계좌 원클릭 복사, 공유 QR 코드, 단독 HTML 저장을 지원합니다. 회원가입·서버 저장 없이 브라우저에서만 동작합니다.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "무료",
+      "price": "0",
+      "priceCurrency": "KRW",
+      "description": "초대장 4종, 테마 5종, 공유 링크, D-day, 캘린더 저장, QR, 단독 HTML 저장"
+    },
+    {
+      "@type": "Offer",
+      "name": "맞춤 제작 (상담)",
+      "priceCurrency": "KRW",
+      "description": "브랜드 로고·폰트·사진을 넣은 맞춤 초대장 페이지 제작 상담"
+    }
+  ],
+  "inLanguage": "ko",
+  "publisher": { "@type": "Organization", "name": "AI Rich Lab", "url": "https://blog.naver.com/heebumk" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "정말 무료인가요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 초대장 4종 생성, 디자인 테마 5종, 공유 링크, D-day 자동 계산, 캘린더 저장, 주소·계좌 복사, QR 코드, 단독 HTML 저장까지 모두 무료입니다. 회원가입도 결제도 필요 없습니다." } },
+    { "@type": "Question", "name": "초대장 링크는 어떻게 전달하나요?", "acceptedAnswer": { "@type": "Answer", "text": "스튜디오에서 링크 복사를 누른 뒤 카카오톡·문자·인스타그램 프로필 링크에 붙여 넣으면 됩니다. 링크 안에 초대장 내용이 압축되어 들어 있어 별도 서버나 업로드가 필요 없습니다." } },
+    { "@type": "Question", "name": "링크를 받은 사람도 앱을 설치해야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 받은 링크를 브라우저로 열면 바로 초대장이 보입니다. 앱 설치나 회원가입이 없고, 초대장 화면에서 주소 복사·캘린더 저장·지도 열기를 바로 할 수 있습니다." } },
+    { "@type": "Question", "name": "입력한 내용이 서버에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력값은 서버로 전송되지 않고 사용한 브라우저의 저장소에만 남습니다. 공유 링크에는 초대장 내용이 압축되어 담기며, 링크를 가진 사람만 그 내용을 볼 수 있습니다. 회비 계좌처럼 민감한 정보는 링크를 받을 사람을 확인하고 보내세요." } },
+    { "@type": "Question", "name": "링크가 너무 길면 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "내용이 많을수록 링크가 길어집니다. 화면에 링크 길이와 안내가 표시되며, 900자 이하면 대부분의 앱에서 문제없이 열립니다. 너무 길면 안내 문구나 타임테이블을 줄이거나, 단독 HTML 파일로 저장해 전달하세요." } },
+    { "@type": "Question", "name": "카카오톡 프로필이나 인스타그램에 올릴 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 공유 링크는 카카오톡 프로필 링크, 인스타그램 프로필·스토리 링크, 문자, 메일 어디에나 붙일 수 있습니다. 이미지가 필요하면 초대장 카드를 캡처하거나 단독 HTML을 인쇄해 PDF·이미지로 저장하세요." } },
+    { "@type": "Question", "name": "참석자 명단이나 회신은 관리되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 초대장을 만드는 데 집중합니다. 참석 신청은 구글 폼·네이버 폼·카카오톡 오픈채팅 링크를 초대장에 넣어 받으세요. 명단 관리가 필요하면 자료담 같은 수집 도구를 함께 쓰는 것이 편합니다." } },
+    { "@type": "Question", "name": "인쇄하거나 실물 카드로 쓸 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 브라우저 인쇄로 A4 PDF로 저장하거나, 단독 HTML 파일을 열어 인쇄하면 됩니다. 화면과 같은 색으로 나오도록 인쇄 설정에서 배경 그래픽을 켜 주세요. QR을 찍으면 모바일 초대장으로 바로 연결됩니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="legalbar">
+  <div class="container legalbar__inner">
+    <b>서버 저장 없음</b>
+    <span>입력한 내용은 서버로 전송되지 않고 브라우저에서만 처리됩니다. 공유 링크에는 초대장 내용이 압축되어 담깁니다.</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">✉</span>초대한장 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#kinds">초대장 4종</a>
+      <a href="#themes">디자인 5종</a>
+      <a href="#features">기능</a>
+      <a href="#pricing">무료·맞춤</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--primary btn--sm topbar__cta" href="studio.html">초대장 만들기</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <p class="hero__eyebrow">✉ 3분 완성 · 서버 없는 모바일 초대장</p>
+      <h1>초대장 한 장,<br><em>3분이면 링크까지</em></h1>
+      <p class="hero__lead">팝업스토어 오픈부터 원데이 클래스, 세미나, 프라이빗 파티까지. 내용을 넣으면 카톡·문자로 바로 보낼 수 있는 초대장이 됩니다. 디자인을 고르고, 링크만 복사하세요.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="studio.html">무료로 초대장 만들기</a>
+        <a class="btn btn--ghost" href="#kinds">4종 미리보기</a>
+      </div>
+      <div class="hero__meta">
+        <span>✓ 회원가입 없음</span>
+        <span>✓ 서버 저장 없음</span>
+        <span>✓ D-day 자동</span>
+        <span>✓ 캘린더·QR</span>
+      </div>
+    </div>
+    <div class="hero__demo">
+      <div class="demo-tabs" id="demoTabs" role="group" aria-label="초대장 종류 미리보기">
+        <button type="button" class="demo__tab" id="demoPopup" data-demo-kind="popup" aria-pressed="true">🛍️ 팝업</button>
+        <button type="button" class="demo__tab" id="demoClass" data-demo-kind="class" aria-pressed="false">🎨 클래스</button>
+        <button type="button" class="demo__tab" id="demoSeminar" data-demo-kind="seminar" aria-pressed="false">🎤 세미나</button>
+        <button type="button" class="demo__tab" id="demoParty" data-demo-kind="party" aria-pressed="false">🥂 파티</button>
+      </div>
+      <div class="hero__stage" id="demoStage"></div>
+      <p class="hero__caption">실제 공유 링크로 열리는 샘플입니다 · <a id="demoLink" href="view.html">초대장 열어보기</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kinds">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__eyebrow">Invitation types</p>
+      <h2>실무에서 바로 쓰는 초대장 4종</h2>
+      <p>행사 종류를 고르면 필요한 항목과 문구가 샘플로 채워집니다. 그대로 고쳐 쓰기만 하면 됩니다.</p>
+    </div>
+    <div class="kinds">
+      <a class="type-card" href="studio.html#preset">
+        <span class="type-card__emoji">🛍️</span>
+        <b>팝업스토어 · 오픈 초대장</b>
+        <span>기간·운영시간, 층수, 오픈 혜택 3줄, 사전 예약 링크</span>
+        <i>오픈 D-7에 딱 →</i>
+      </a>
+      <a class="type-card" href="studio.html#preset">
+        <span class="type-card__emoji">🎨</span>
+        <b>원데이 클래스 · 워크숍 안내장</b>
+        <span>일시, 정원·참가비, 준비물과 커리큘럼, 신청 폼 링크</span>
+        <i>정원 마감 전 공유 →</i>
+      </a>
+      <a class="type-card" href="studio.html#preset">
+        <span class="type-card__emoji">🎤</span>
+        <b>세미나 · 네트워킹 초대장</b>
+        <span>주제, 연사 소개, 타임테이블, 오시는 길, 참석 신청</span>
+        <i>연사 소개까지 한 장 →</i>
+      </a>
+      <a class="type-card" href="studio.html#preset">
+        <span class="type-card__emoji">🥂</span>
+        <b>프라이빗 파티 · 소모임</b>
+        <span>드레스코드, 회비 계좌 복사, 비공개 초대</span>
+        <i>12명 소모임에 딱 →</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="themes">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__eyebrow">Design themes</p>
+      <h2>브랜드에 맞는 디자인 5종</h2>
+      <p>테마를 누르면 위 미리보기가 바로 바뀝니다. 초대장 내용은 그대로 유지됩니다.</p>
+    </div>
+    <div class="theme-demo">
+      <div class="theme-demo__side">
+        <div class="themes" id="themeSwatches"></div>
+        <p>에디토리얼 크림 · 모던 다크 · 보태니컬 그린 · 파스텔 코랄 · 스카이 블루. 폰트는 무료 Pretendard를 쓰고, 단독 HTML은 시스템 폰트로 열려 오프라인에서도 깨지지 않습니다.</p>
+        <div class="theme-demo__chips">
+          <span class="pill">D-day 자동</span>
+          <span class="pill">주소 복사</span>
+          <span class="pill">계좌 복사</span>
+          <span class="pill">QR 자동</span>
+          <span class="pill">.ics 캘린더</span>
+        </div>
+      </div>
+      <div id="themeDemoStage"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__eyebrow">What you get</p>
+      <h2>초대장에 필요한 건 다 있습니다</h2>
+      <p>서버가 없어도 초대장이 그대로 열리는 이유는, 내용이 링크 안에 압축되어 들어가기 때문입니다.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <span class="feature__ico">🔗</span>
+        <b>서버 없는 공유 링크</b>
+        <p>초대장 내용을 압축해 링크 하나에 담습니다. 업로드도, 로그인도, 만료도 없습니다.</p>
+        <code>view.html?d=IV1.…</code>
+      </div>
+      <div class="feature">
+        <span class="feature__ico">⏳</span>
+        <b>D-day 자동 계산</b>
+        <p>오늘 날짜 기준으로 D-7, D-DAY, 진행 중, 종료를 알아서 표시합니다.</p>
+      </div>
+      <div class="feature">
+        <span class="feature__ico">📅</span>
+        <b>캘린더에 바로 저장</b>
+        <p>손님이 누르면 구글·애플 캘린더에 일정이 등록되는 .ics 파일을 만들어 줍니다.</p>
+      </div>
+      <div class="feature">
+        <span class="feature__ico">📋</span>
+        <b>주소·계좌 원클릭 복사</b>
+        <p>길게 눌러 긁을 필요 없이, 초대장 안의 버튼 한 번으로 복사됩니다.</p>
+      </div>
+      <div class="feature">
+        <span class="feature__ico">📱</span>
+        <b>공유 QR 자동 생성</b>
+        <p>같은 링크를 QR로도 만듭니다. 매장 테이블·현수막·명함에 붙이세요.</p>
+      </div>
+      <div class="feature">
+        <span class="feature__ico">💾</span>
+        <b>단독 HTML 저장</b>
+        <p>파일 하나로 내보내 자체 호스팅·인쇄·PDF로 쓸 수 있습니다. 외부 요청 0.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__eyebrow">How it works</p>
+      <h2>3분이면 끝나는 순서</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <b>프리셋을 고릅니다</b>
+        <p>팝업·클래스·세미나·파티 중 하나를 누르면 샘플 내용이 자동으로 채워집니다.</p>
+      </div>
+      <div class="step">
+        <b>내용만 고칩니다</b>
+        <p>제목·일시·장소·혜택만 바꾸면 미리보기에 바로 반영됩니다. 테마는 클릭 한 번.</p>
+      </div>
+      <div class="step">
+        <b>링크를 복사해 보냅니다</b>
+        <p>카톡·문자·인스타에 붙이면 끝. 필요하면 QR·캘린더 파일·HTML도 함께 저장하세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__eyebrow">Free</p>
+      <h2>무료로 쓰고, 필요하면 맞춤 제작</h2>
+      <p>초대장 만드는 기능은 전부 무료입니다. 브랜드 로고·사진이 들어간 페이지가 필요할 때만 상담하세요.</p>
+    </div>
+    <div class="plans">
+      <div class="plan plan--free">
+        <b>무료 생성기</b>
+        <p class="plan__price">0원 <small>· 회원가입 없음</small></p>
+        <ul>
+          <li>초대장 4종 (팝업·클래스·세미나·파티)</li>
+          <li>디자인 테마 5종</li>
+          <li>공유 링크 · QR 코드</li>
+          <li>D-day 자동 · 캘린더(.ics) 저장</li>
+          <li>주소·계좌 원클릭 복사</li>
+          <li>단독 HTML · 인쇄 PDF</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="studio.html">지금 만들기</a>
+      </div>
+      <div class="plan">
+        <b>맞춤 제작 (상담)</b>
+        <p class="plan__price">상담 <small>· 규모에 따라 안내</small></p>
+        <ul>
+          <li>브랜드 로고·컬러·폰트 적용</li>
+          <li>제품 사진·영상이 들어간 초대 페이지</li>
+          <li>예약 폼·정산 링크 연결</li>
+          <li>행사 종료 후 페이지 보관</li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">블로그로 문의</a>
+        <p class="plan__note">금액은 상담 후 안내합니다. 결제·계약은 상담 뒤에 진행합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="faq">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>정말 무료인가요?</summary>
+        <p>네. 초대장 4종 생성, 디자인 테마 5종, 공유 링크, D-day 자동 계산, 캘린더 저장, 주소·계좌 복사, QR 코드, 단독 HTML 저장까지 모두 무료입니다. 회원가입도 결제도 필요 없습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>초대장 링크는 어떻게 전달하나요?</summary>
+        <p>스튜디오에서 링크 복사를 누른 뒤 카카오톡·문자·인스타그램 프로필 링크에 붙여 넣으면 됩니다. 링크 안에 초대장 내용이 압축되어 들어 있어 별도 서버나 업로드가 필요 없습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>링크를 받은 사람도 앱을 설치해야 하나요?</summary>
+        <p>아니요. 받은 링크를 브라우저로 열면 바로 초대장이 보입니다. 앱 설치나 회원가입이 없고, 초대장 화면에서 주소 복사·캘린더 저장·지도 열기를 바로 할 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 내용이 서버에 저장되나요?</summary>
+        <p>아니요. 입력값은 서버로 전송되지 않고 사용한 브라우저의 저장소에만 남습니다. 공유 링크에는 초대장 내용이 압축되어 담기며, 링크를 가진 사람만 그 내용을 볼 수 있습니다. 회비 계좌처럼 민감한 정보는 링크를 받을 사람을 확인하고 보내세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>링크가 너무 길면 어떻게 되나요?</summary>
+        <p>내용이 많을수록 링크가 길어집니다. 화면에 링크 길이와 안내가 표시되며, 900자 이하면 대부분의 앱에서 문제없이 열립니다. 너무 길면 안내 문구나 타임테이블을 줄이거나, 단독 HTML 파일로 저장해 전달하세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>카카오톡 프로필이나 인스타그램에 올릴 수 있나요?</summary>
+        <p>네. 공유 링크는 카카오톡 프로필 링크, 인스타그램 프로필·스토리 링크, 문자, 메일 어디에나 붙일 수 있습니다. 이미지가 필요하면 초대장 카드를 캡처하거나 단독 HTML을 인쇄해 PDF·이미지로 저장하세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>참석자 명단이나 회신은 관리되나요?</summary>
+        <p>이 도구는 초대장을 만드는 데 집중합니다. 참석 신청은 구글 폼·네이버 폼·카카오톡 오픈채팅 링크를 초대장에 넣어 받으세요. 명단 관리가 필요하면 자료담 같은 수집 도구를 함께 쓰는 것이 편합니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>인쇄하거나 실물 카드로 쓸 수 있나요?</summary>
+        <p>네. 브라우저 인쇄로 A4 PDF로 저장하거나, 단독 HTML 파일을 열어 인쇄하면 됩니다. 화면과 같은 색으로 나오도록 인쇄 설정에서 배경 그래픽을 켜 주세요. QR을 찍으면 모바일 초대장으로 바로 연결됩니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cta">
+  <div class="container">
+    <h2>초대는 짧게, 준비는 3분</h2>
+    <p>제목과 날짜만 있어도 초대장이 완성됩니다. 디자인은 고르기만 하세요.</p>
+    <a class="btn btn--primary btn--lg" href="studio.html">초대장 만들기</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__eyebrow" style="text-align:center">같이 쓰면 좋은 도구</h2>
+    <div class="crosslinks" style="justify-content:center;margin-top:14px">
+      <a href="../store-pop/">매장판</a>
+      <a href="../link-hub/">모아링크</a>
+      <a href="../quote-maker/">문서한장</a>
+      <a href="../terms-maker/">약관한장</a>
+      <a href="../contract-maker/">서명한장</a>
+      <a href="../client-intake/">자료담</a>
+      <a href="../review-wall/">후기담</a>
+      <a href="../">무료 계산기 10종</a>
+    </div>
+    <div class="links" style="margin-top:26px">
+      <a class="linkcard" href="../store-pop/"><b>매장판</b><span>와이파이·리뷰·이벤트 QR 안내판</span></a>
+      <a class="linkcard" href="../link-hub/"><b>모아링크</b><span>프로필 링크·상품 카드·QR</span></a>
+      <a class="linkcard" href="../quote-maker/"><b>문서한장</b><span>견적서·거래명세서·청구서</span></a>
+      <a class="linkcard" href="../contract-maker/"><b>서명한장</b><span>계약서·동의서·전자서명</span></a>
+      <a class="linkcard" href="../client-intake/"><b>자료담</b><span>고객에게 받을 자료를 링크 하나로</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="legalbar legalbar--bottom">
+  <div class="container legalbar__inner">
+    <b>서버 저장 없음</b>
+    <span>입력한 내용은 서버로 전송되지 않고 브라우저에서만 처리됩니다. 공유 링크에는 초대장 내용이 압축되어 담깁니다.</span>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand"><span class="brand__mark brand__mark--sm">✉</span> 초대한장</p>
+      <p class="footer__note">행사·팝업·클래스·소모임을 위한 모바일 초대장 생성기. 서버·회원가입 없이 브라우저에서만 동작하며, 입력값과 초대장 내용은 서버로 전송되지 않습니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="관련 링크">
+      <a href="studio.html">초대장 만들기</a>
+      <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">블로그</a>
+      <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a>
+      <a href="../">무료 계산기</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="fineprint">ⓒ 2026 AI Rich Lab · 초대한장은 무료로 배포되는 초대장 생성기입니다. 입력한 정보는 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/landing.js"></script>
+</body>
+</html>

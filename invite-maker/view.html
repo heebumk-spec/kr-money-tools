@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초대장 · 초대한장</title>
+<meta name="description" content="초대한장으로 만든 모바일 초대장입니다. 일시와 장소, 오픈 혜택·타임테이블을 확인하고 주소 복사·캘린더 저장·QR·인쇄를 한 화면에서 바로 할 수 있습니다.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/invite-maker/view.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="초대장이 도착했습니다 · 초대한장">
+<meta property="og:description" content="초대한장으로 만든 모바일 초대장. 일시·장소·주소 복사·캘린더 저장·QR을 한 화면에서.">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/invite-maker/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="초대장이 도착했습니다 · 초대한장">
+<meta name="twitter:description" content="모바일 초대장 — 일시·장소·주소 복사·캘린더 저장.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/invite-maker/assets/og-image.png">
+<meta name="theme-color" content="#2a211a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a211a'/%3E%3Cpath d='M14 20h36v10L32 42 14 30z' fill='%23f8ead4'/%3E%3Cpath d='M18 36v10h28V36l-14 8z' fill='%23b0522f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style id="cardCss"></style>
+</head>
+<body class="page-view">
+
+<div class="legalbar no-print">
+  <div class="container legalbar__inner">
+    <b>서버 저장 없음</b>
+    <span>이 초대장은 서버로 전송되지 않습니다. 링크 안에 담긴 내용을 브라우저에서 여는 방식입니다.</span>
+  </div>
+</div>
+
+<main class="view">
+  <div class="container container--narrow">
+
+    <div class="view__top no-print">
+      <a class="brand" href="index.html"><span class="brand__mark">✉</span>초대한장</a>
+      <a class="btn btn--ghost btn--sm" href="studio.html">나도 초대장 만들기</a>
+    </div>
+
+    <div class="view__bar no-print" id="viewBar">
+      <button type="button" class="btn btn--ghost btn--sm" id="btnCopyLink">🔗 링크 복사</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btnIcs">📅 캘린더 저장</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btnQr">📱 QR 보기</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btnPrint">🖨 인쇄</button>
+      <a class="btn btn--ghost btn--sm" id="btnEdit" href="studio.html">✏️ 내용 고쳐서 다시 만들기</a>
+    </div>
+
+    <div class="panel no-print" id="qrPanel" hidden style="margin-bottom:14px">
+      <div class="qrrow" style="margin-top:0">
+        <div class="qrrow__box" id="qrBox"></div>
+        <div>
+          <p><b>이 초대장의 QR</b><br>휴대폰 카메라로 찍으면 같은 초대장이 열립니다. 화면을 캡처해 현수막·테이블에 붙여도 됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="view__stage" id="inviteRoot"></div>
+
+    <div class="view__error" id="errorBox" hidden>
+      <h1>초대장을 열 수 없습니다</h1>
+      <p id="errorMsg">링크가 손상되었거나 일부가 빠졌습니다. 보낸 사람에게 새 링크를 요청하세요.</p>
+      <a class="btn btn--primary" href="studio.html">내 초대장 만들기</a>
+    </div>
+
+    <p class="view__policy no-print" id="viewPolicy">이 페이지는 초대한장(무료 웹툴)으로 만든 공유 초대장입니다. 내용은 링크에만 담기며 서버에 저장되지 않습니다.</p>
+    <p class="view__foot no-print">이 초대장이 마음에 들면 <a href="studio.html">3분 만에 내 초대장</a>도 만들어 보세요 · <a href="../">무료 계산기 10종</a></p>
+
+  </div>
+</main>
+
+<div class="legalbar legalbar--bottom no-print">
+  <div class="container legalbar__inner">
+    <b>서버 저장 없음</b>
+    <span>이 초대장은 서버로 전송되지 않고 저장되지도 않습니다. 링크에 담긴 내용을 브라우저에서 여는 방식이며, 링크를 받은 사람만 볼 수 있습니다.</span>
+  </div>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/view.js"></script>
+</body>
+</html>

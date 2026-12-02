@@ -43,6 +43,8 @@ APPS = [
     ("store-pop/studio.html", "0.8", "monthly"),
     ("contract-maker/", "0.9", "weekly"),
     ("contract-maker/studio.html", "0.8", "monthly"),
+    ("invite-maker/", "0.9", "weekly"),
+    ("invite-maker/studio.html", "0.8", "monthly"),
 ]
 
 BRAND = "AI Rich Lab"

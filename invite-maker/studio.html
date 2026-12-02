@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초대한장 스튜디오 — 초대장 3분 작성, 링크·QR까지</title>
+<meta name="description" content="팝업스토어·원데이 클래스·세미나·프라이빗 파티 초대장을 3분에. 프리 4종과 테마 5종을 고르고 내용만 넣으면 카톡 공유 링크, QR 코드, 캘린더(.ics), 단독 HTML이 바로 만들어집니다. 회원가입·서버 저장 없이 브라우저에서만.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/invite-maker/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="초대한장 스튜디오 — 초대장 한 장, 3분이면 링크까지">
+<meta property="og:description" content="초대장 4종, 테마 5종, D-day 자동, 캘린더·QR·단독 HTML까지. 서버 저장 없이 브라우저에서만.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/invite-maker/studio.html">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/invite-maker/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="초대한장 스튜디오 — 초대장 3분 작성">
+<meta name="twitter:description" content="초대장 4종, 테마 5종, 공유 링크·QR·캘린더·단독 HTML. 무료, 서버 저장 없음.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/invite-maker/assets/og-image.png">
+<meta name="theme-color" content="#2a211a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a211a'/%3E%3Cpath d='M14 20h36v10L32 42 14 30z' fill='%23f8ead4'/%3E%3Cpath d='M18 36v10h28V36l-14 8z' fill='%23b0522f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style id="cardCss"></style>
+</head>
+<body class="page-studio">
+
+<div class="legalbar no-print">
+  <div class="container legalbar__inner">
+    <b>서버 저장 없음</b>
+    <span>입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 공유 링크에는 초대장 내용이 압축되어 담깁니다.</span>
+  </div>
+</div>
+
+<header class="topbar no-print">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">✉</span>초대한장 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">소개</a>
+      <a href="index.html#kinds">초대장 4종</a>
+      <a href="index.html#themes">디자인 5종</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm topbar__cta" href="#sharePanel">공유 링크</a>
+  </div>
+</header>
+
+<main class="studio">
+  <div class="container">
+
+    <div class="studio__head no-print">
+      <div>
+        <h1>초대장 한 장, <span class="hl">3분이면 링크까지</span></h1>
+        <p class="studio__sub">종류와 테마를 고르고 내용만 고치세요. 오른쪽 미리보기가 바로 바뀌고, 공유 링크·QR·캘린더 파일이 함께 만들어집니다. 입력값은 이 브라우저에만 저장됩니다.</p>
+      </div>
+      <p class="savestate"><span id="saveStatus">자동 저장 켜짐</span></p>
+    </div>
+
+    <div class="studio__grid">
+
+      <!-- ================================ 편집 ================================ -->
+      <section class="editor no-print" aria-label="초대장 정보 입력">
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">1</span> 어떤 초대장인가요?</h2>
+            <p class="card__hint">종류를 고르면 필요한 항목 이름과 샘플 문구가 바뀝니다.</p>
+          </div>
+          <div class="chips" id="presetChips" role="group" aria-label="초대장 종류">
+            <button type="button" class="chip" id="kindPopup" data-kind="popup" aria-pressed="true">🛍️ 팝업스토어<small>오픈 · 기간 · 혜택</small></button>
+            <button type="button" class="chip" id="kindClass" data-kind="class" aria-pressed="false">🎨 원데이 클래스<small>정원 · 참가비 · 준비물</small></button>
+            <button type="button" class="chip" id="kindSeminar" data-kind="seminar" aria-pressed="false">🎤 세미나·네트워킹<small>연사 · 타임테이블</small></button>
+            <button type="button" class="chip" id="kindParty" data-kind="party" aria-pressed="false">🥂 프라이빗 파티<small>드레스코드 · 회비</small></button>
+          </div>
+          <p class="hint">처음이면 <b>예시 채우기</b>로 샘플을 불러온 뒤 필요한 곳만 고쳐도 됩니다.</p>
+          <button type="button" class="btn btn--soft btn--sm" id="btnSample">예시로 채우기</button>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">2</span> 디자인 테마</h2>
+            <p class="card__hint">5가지 중 하나를 고르세요. 내용은 그대로 유지됩니다.</p>
+          </div>
+          <div class="themes themes--studio" id="themeChips" role="group" aria-label="디자인 테마">
+            <button type="button" class="theme-card" id="themeCream" data-theme="cream" aria-pressed="true"><span class="theme-card__swatch"><i style="background:#faf4e9"></i><i style="background:#f3e8d5"></i><i style="background:#9a5b32"></i></span><span class="theme-card__body"><b>크림</b><span>에디토리얼</span></span></button>
+            <button type="button" class="theme-card" id="themeDark" data-theme="dark" aria-pressed="false"><span class="theme-card__swatch"><i style="background:#15120f"></i><i style="background:#241e18"></i><i style="background:#e8b04b"></i></span><span class="theme-card__body"><b>다크</b><span>모던</span></span></button>
+            <button type="button" class="theme-card" id="themeGreen" data-theme="green" aria-pressed="false"><span class="theme-card__swatch"><i style="background:#eef4ec"></i><i style="background:#e5efe3"></i><i style="background:#2f6b45"></i></span><span class="theme-card__body"><b>그린</b><span>보태니컬</span></span></button>
+            <button type="button" class="theme-card" id="themeCoral" data-theme="coral" aria-pressed="false"><span class="theme-card__swatch"><i style="background:#fff1ec"></i><i style="background:#ffe8e0"></i><i style="background:#d9573f"></i></span><span class="theme-card__body"><b>코랄</b><span>파스텔</span></span></button>
+            <button type="button" class="theme-card" id="themeSky" data-theme="sky" aria-pressed="false"><span class="theme-card__swatch"><i style="background:#eef4fb"></i><i style="background:#e6f0fb"></i><i style="background:#2f6bab"></i></span><span class="theme-card__body"><b>블루</b><span>스카이</span></span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">3</span> 기본 정보</h2>
+            <p class="card__hint">제목과 한 줄 소개가 초대장의 첫인상을 만듭니다.</p>
+          </div>
+          <div class="fieldgrid">
+            <div class="field field--full">
+              <label for="fTitle">초대장 제목 *</label>
+              <input class="input" id="fTitle" data-bind="title" type="text" maxlength="50" placeholder="예: 무드 팝업 스토어 오픈" autocomplete="off">
+            </div>
+            <div class="field field--full">
+              <label for="fSubtitle">한 줄 소개</label>
+              <input class="input" id="fSubtitle" data-bind="subtitle" type="text" maxlength="90" placeholder="예: 겨울 한정, 크리스마스 에디션을 가장 먼저." autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fHostName">주최 · 호스트</label>
+              <input class="input" id="fHostName" data-bind="hostName" type="text" maxlength="30" placeholder="예: 무드 (MOOD)" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fHostDesc">호스트 한 줄 소개</label>
+              <input class="input" id="fHostDesc" data-bind="hostDesc" type="text" maxlength="60" placeholder="예: 성수동 리빙 편집숍" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 일시 · 장소</h2>
+            <p class="card__hint">날짜를 넣으면 D-day가 자동으로 계산됩니다. 팝업은 종료일까지 넣어 주세요.</p>
+          </div>
+          <div class="fieldgrid">
+            <div class="field">
+              <label for="fStartDate">시작일 *</label>
+              <input class="input" id="fStartDate" data-bind="startDate" type="date">
+            </div>
+            <div class="field">
+              <label for="fStartTime">시작 시간</label>
+              <input class="input" id="fStartTime" data-bind="startTime" type="time">
+            </div>
+            <div class="field">
+              <label for="fEndDate">종료일</label>
+              <input class="input" id="fEndDate" data-bind="endDate" type="date">
+            </div>
+            <div class="field">
+              <label for="fEndTime">종료 시간</label>
+              <input class="input" id="fEndTime" data-bind="endTime" type="time">
+            </div>
+            <div class="field field--full">
+              <label for="fVenue">장소 이름</label>
+              <input class="input" id="fVenue" data-bind="venue" type="text" maxlength="40" placeholder="예: 무드 성수 쇼룸" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fAddress">도로명 주소</label>
+              <input class="input" id="fAddress" data-bind="address" type="text" maxlength="60" placeholder="예: 서울 성동구 연무장길 42" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fFloor">층 · 호수</label>
+              <input class="input" id="fFloor" data-bind="floor" type="text" maxlength="18" placeholder="예: 1층 102호" autocomplete="off">
+            </div>
+            <div class="field field--full">
+              <label for="fMapUrl">지도 링크 (선택)</label>
+              <input class="input" id="fMapUrl" data-bind="mapUrl" type="url" maxlength="400" placeholder="https://map.naver.com/…" autocomplete="off">
+              <small>네이버·카카오 지도에서 장소를 검색한 뒤 주소창 링크를 붙여 넣으면 “지도 열기” 버튼이 생깁니다.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">5</span> 상세 안내</h2>
+            <p class="card__hint">오픈 혜택 3줄, 준비물·커리큘럼, 타임테이블, 저녁 순서 — 종류에 맞게 최대 4줄까지 넣을 수 있습니다.</p>
+          </div>
+          <div class="itemrow">
+            <div class="field"><label for="itemLabel1">1번째 제목</label><input class="input" id="itemLabel1" data-bind="items.0.label" type="text" maxlength="16" placeholder="오픈 20% 할인" autocomplete="off"></div>
+            <div class="field"><label for="itemText1">1번째 내용</label><input class="input" id="itemText1" data-bind="items.0.text" type="text" maxlength="70" placeholder="12.05–12.07 전 품목 20%" autocomplete="off"></div>
+          </div>
+          <div class="itemrow">
+            <div class="field"><label for="itemLabel2">2번째 제목</label><input class="input" id="itemLabel2" data-bind="items.1.label" type="text" maxlength="16" placeholder="선착순 굿즈" autocomplete="off"></div>
+            <div class="field"><label for="itemText2">2번째 내용</label><input class="input" id="itemText2" data-bind="items.1.text" type="text" maxlength="70" placeholder="하루 100명 에코백 증정" autocomplete="off"></div>
+          </div>
+          <div class="itemrow">
+            <div class="field"><label for="itemLabel3">3번째 제목</label><input class="input" id="itemLabel3" data-bind="items.2.label" type="text" maxlength="16" placeholder="포토 부스" autocomplete="off"></div>
+            <div class="field"><label for="itemText3">3번째 내용</label><input class="input" id="itemText3" data-bind="items.2.text" type="text" maxlength="70" placeholder="크리스마스 포토존" autocomplete="off"></div>
+          </div>
+          <div class="itemrow">
+            <div class="field"><label for="itemLabel4">4번째 제목</label><input class="input" id="itemLabel4" data-bind="items.3.label" type="text" maxlength="16" placeholder="(선택)" autocomplete="off"></div>
+            <div class="field"><label for="itemText4">4번째 내용</label><input class="input" id="itemText4" data-bind="items.3.text" type="text" maxlength="70" placeholder="(선택)" autocomplete="off"></div>
+          </div>
+          <div class="fieldgrid" style="margin-top:14px">
+            <div class="field">
+              <label for="fPrice">참가비 · 회비</label>
+              <input class="input" id="fPrice" data-bind="price" type="text" maxlength="30" placeholder="예: 참가비 65,000원" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fCapacity">정원</label>
+              <input class="input" id="fCapacity" data-bind="capacity" type="text" maxlength="30" placeholder="예: 정원 8명 · 선착순" autocomplete="off">
+            </div>
+            <div class="field field--full">
+              <label for="fDress">드레스코드 · 준비물</label>
+              <input class="input" id="fDress" data-bind="dressCode" type="text" maxlength="40" placeholder="예: 스마트 캐주얼 / 앞치마" autocomplete="off">
+            </div>
+            <div class="field field--full">
+              <label for="fNote">유의사항</label>
+              <textarea class="textarea" id="fNote" data-bind="note" maxlength="160" placeholder="예: 주차 공간이 없습니다. 대중교통을 이용해 주세요."></textarea>
+            </div>
+            <div class="field field--full">
+              <label for="fContact">문의</label>
+              <input class="input" id="fContact" data-bind="contact" type="text" maxlength="40" placeholder="예: 카카오톡 @studiomorae" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">6</span> 회비 계좌 <span class="muted" style="font-weight:600;font-size:12px">(파티·클래스에서 자주 씀)</span></h2>
+            <p class="card__hint">계좌를 넣으면 손님이 초대장에서 “계좌번호 복사” 한 번으로 입금할 수 있습니다.</p>
+          </div>
+          <div class="fieldgrid fieldgrid--3">
+            <div class="field">
+              <label for="fBank">은행</label>
+              <input class="input" id="fBank" data-bind="bank" type="text" maxlength="16" placeholder="국민은행" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fAccount">계좌번호</label>
+              <input class="input" id="fAccount" data-bind="account" type="text" maxlength="40" placeholder="123-45-678901" inputmode="numeric" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fHolder">예금주</label>
+              <input class="input" id="fHolder" data-bind="holder" type="text" maxlength="16" placeholder="홍길동" autocomplete="off">
+            </div>
+          </div>
+          <div class="noticebox noticebox--info" style="margin-top:12px">계좌 정보는 공유 링크를 받은 사람에게 그대로 보입니다. 필요한 사람에게만 보내세요.</div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">7</span> 예약 · 신청 링크</h2>
+            <p class="card__hint">구글 폼·네이버 폼·오픈채팅 링크를 넣으면 초대장 아래에 신청 버튼이 생깁니다.</p>
+          </div>
+          <div class="fieldgrid">
+            <div class="field">
+              <label for="fReserveLabel">버튼 이름</label>
+              <input class="input" id="fReserveLabel" data-bind="reserveLabel" type="text" maxlength="20" placeholder="사전 예약하기" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fReserveUrl">링크 주소</label>
+              <input class="input" id="fReserveUrl" data-bind="reserveUrl" type="url" maxlength="400" placeholder="https://forms.gle/…" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================ 미리보기 ================================ -->
+      <aside class="preview" aria-label="초대장 미리보기와 공유">
+
+        <div class="preview__bar no-print">
+          <div class="preview__meta">
+            <b id="previewKind">팝업스토어</b>
+            <span>·</span>
+            <span id="previewTheme">에디토리얼 크림</span>
+            <span class="badge-dday" id="previewDday">D-3</span>
+          </div>
+          <div class="preview__tools">
+            <button type="button" class="btn btn--ghost btn--sm" id="btnPrint">🖨 인쇄·PDF</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnHtml">💾 단독 HTML</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnNew">새로 만들기</button>
+          </div>
+        </div>
+
+        <div class="stage" id="previewStage"></div>
+
+        <div class="panel no-print" id="sharePanel">
+          <h3>🔗 공유 링크</h3>
+          <div class="sharebox">
+            <input class="input" id="shareLink" type="text" readonly aria-label="공유 링크">
+            <button type="button" class="btn btn--primary btn--sm" id="btnCopyLink">복사</button>
+          </div>
+          <div class="sharemeta">
+            <span id="linkLen" class="count">0자</span>
+            <span id="linkHint"></span>
+          </div>
+          <div class="qrrow" id="qrRow">
+            <div class="qrrow__box" id="qrBox"></div>
+            <div>
+              <p><b>QR도 자동으로</b> 만들어집니다. 매장 테이블·현수막·명함에 붙이면 같은 초대장이 열립니다.</p>
+              <button type="button" class="btn btn--soft btn--sm" id="btnIcs" style="margin-top:8px">📅 캘린더 파일(.ics)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel no-print">
+          <h3>✅ 보내기 전 확인 <span class="count" id="warnCount"></span></h3>
+          <ul class="warnlist" id="warnList"></ul>
+          <p class="status" id="status"></p>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<div class="legalbar legalbar--bottom no-print">
+  <div class="container legalbar__inner">
+    <b>서버 저장 없음</b>
+    <span>입력한 내용은 서버로 전송되지 않고 브라우저에만 저장됩니다. 공유 링크에는 초대장 내용이 압축되어 담기며, 링크를 받은 사람만 내용을 볼 수 있습니다.</span>
+  </div>
+</div>
+
+<footer class="footer no-print">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand"><span class="brand__mark brand__mark--sm">✉</span> 초대한장</p>
+      <p class="footer__note">행사·팝업·클래스·소모임을 위한 모바일 초대장 생성기. 서버·회원가입 없이 브라우저에서만 동작하며, 입력값과 초대장 내용은 서버로 전송되지 않습니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="관련 링크">
+      <a href="index.html">소개</a>
+      <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">블로그</a>
+      <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a>
+      <a href="../">무료 계산기</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="fineprint">ⓒ 2026 AI Rich Lab · 초대한장은 무료로 배포되는 초대장 생성기입니다. 입력한 정보는 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>
