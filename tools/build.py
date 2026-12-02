@@ -41,6 +41,8 @@ APPS = [
     ("terms-maker/studio.html", "0.8", "monthly"),
     ("store-pop/", "0.9", "weekly"),
     ("store-pop/studio.html", "0.8", "monthly"),
+    ("contract-maker/", "0.9", "weekly"),
+    ("contract-maker/studio.html", "0.8", "monthly"),
 ]
 
 BRAND = "AI Rich Lab"

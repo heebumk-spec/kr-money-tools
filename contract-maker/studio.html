@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서명한장 스튜디오 — 계약서·동의서 3분 작성, 손글씨 서명까지</title>
+<meta name="description" content="프리랜서 외주 계약서, 초상권·촬영 동의서, 비밀유지서약서, 단기 스태프 확인서를 3분에. 당사자·조건을 입력하고 캔버스에 손글씨 서명을 그리면 A4 PDF·단독 HTML 파일로 바로 저장됩니다. 회원가입·서버 저장 없이 브라우저에서만.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/contract-maker/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서명한장 스튜디오 — 계약서에 바로 서명까지">
+<meta property="og:description" content="4종 계약서·동의서를 3분에. 손글씨 서명 패드, 자동 직인, A4 PDF, 단독 HTML 저장. 서버 저장 없이 브라우저에서만.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/contract-maker/studio.html">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/contract-maker/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서명한장 스튜디오 — 계약서에 바로 서명까지">
+<meta name="twitter:description" content="4종 계약서·동의서, 손글씨 서명 패드, 자동 직인, A4 PDF·단독 HTML 저장. 무료, 서버 저장 없음.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/contract-maker/assets/og-image.png">
+<meta name="theme-color" content="#2a3446">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a3446'/%3E%3Ctext x='32' y='45' font-size='30' text-anchor='middle' fill='%23ffffff' font-family='serif' font-weight='700'%3E%E7%BD%B2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="page-studio">
+
+<div class="legalbar no-print">
+  <div class="container legalbar__inner">
+    <b>참고용 초안</b>
+    <span>본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며, 법률 자문이 아닙니다. 계약 내용과 특약은 실제 거래에 맞게 검토하고, 분쟁 가능성이 있는 계약은 변호사·노무사 등 전문가의 확인을 받으세요.</span>
+  </div>
+</div>
+
+<header class="topbar no-print">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html"><span class="brand__mark">署</span>서명한장 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">소개</a>
+      <a href="index.html#docs">문서 4종</a>
+      <a href="index.html#presets">실무 프리셋</a>
+      <a href="index.html#pricing">무료·맞춤</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm topbar__cta" href="#preview">미리보기</a>
+  </div>
+</header>
+
+<main class="studio">
+  <div class="container">
+
+    <div class="studio__head no-print">
+      <div>
+        <h1>계약서 한 장, <span class="hl">서명까지 3분</span></h1>
+        <p class="studio__sub">문서 종류를 고르고 당사자·조건을 적은 뒤, 서명 패드에 손글씨로 서명하세요. 작성 내용은 이 브라우저에만 자동 저장되고 서버로 전송되지 않습니다.</p>
+      </div>
+      <p class="savestate"><span id="saveStatus">자동 저장 켜짐</span></p>
+    </div>
+
+    <div class="studio__grid">
+
+      <!-- ============================ 편집 ============================ -->
+      <section class="editor no-print" aria-label="계약서 정보 입력">
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">1</span> 어떤 문서인가요?</h2>
+            <p class="card__hint">문서를 고르면 그 문서에 필요한 조항과 입력 항목이 바뀝니다. 당사자 정보는 그대로 유지됩니다.</p>
+          </div>
+          <div class="chips" id="presetChips" role="group" aria-label="문서 종류">
+            <button type="button" class="chip" id="typeFreelance" data-type="freelance" aria-pressed="true">🧑‍💻 외주·용역</button>
+            <button type="button" class="chip" id="typeConsent" data-type="consent" aria-pressed="false">📸 촬영·초상권</button>
+            <button type="button" class="chip" id="typeNda" data-type="nda" aria-pressed="false">🔒 NDA</button>
+            <button type="button" class="chip" id="typeStaff" data-type="staff" aria-pressed="false">🎪 단기 스태프</button>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <label class="field"><span class="field__label">작성일</span>
+              <input type="date" id="docDate" data-bind="date"></label>
+            <div class="field field--inline"><span class="field__label">빠른 채우기</span>
+              <button type="button" class="btn btn--soft btn--block btn--sm" id="btnSample">예시 값으로 채워 보기</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">2</span> 갑 — <span id="roleALabel">발주처(갑)</span></h2>
+            <p class="card__hint">일을 맡기는 쪽(사업자·발주처)입니다. 상호와 대표자명만 있어도 초안이 만들어집니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">상호·이름 *</span>
+              <input type="text" id="aName" data-bind="partyA.name" autocomplete="organization" placeholder="예: 하루브랜드 주식회사"></label>
+            <label class="field"><span class="field__label">대표자·담당자 *</span>
+              <input type="text" id="aOwner" data-bind="partyA.owner" autocomplete="name" placeholder="예: 최민지"></label>
+            <label class="field"><span class="field__label">사업자등록번호 <em>(선택)</em></span>
+              <input type="text" id="aBizNo" data-bind="partyA.bizNo" inputmode="numeric" placeholder="000-00-00000"></label>
+            <label class="field"><span class="field__label">연락처 <em>(선택)</em></span>
+              <input type="tel" id="aPhone" data-bind="partyA.phone" autocomplete="tel" placeholder="02-0000-0000"></label>
+          </div>
+          <label class="field"><span class="field__label">주소 <em>(선택)</em></span>
+            <input type="text" id="aAddr" data-bind="partyA.addr" autocomplete="street-address" placeholder="예: 서울 마포구 월드컵로 12, 3층"></label>
+          <label class="field"><span class="field__label">이메일 <em>(선택)</em></span>
+            <input type="email" id="aEmail" data-bind="partyA.email" autocomplete="email" placeholder="hello@example.kr"></label>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">3</span> 을 — <span id="roleBLabel">수급인(을)</span></h2>
+            <p class="card__hint">일을 받는 쪽(프리랜서·동의자·스태프)입니다.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">이름·상호 *</span>
+              <input type="text" id="bName" data-bind="partyB.name" autocomplete="name" placeholder="예: 김서연"></label>
+            <label class="field"><span class="field__label">대표자 <em>(선택)</em></span>
+              <input type="text" id="bOwner" data-bind="partyB.owner" placeholder="법인·사업자일 때"></label>
+            <label class="field"><span class="field__label">사업자등록번호 <em>(선택)</em></span>
+              <input type="text" id="bBizNo" data-bind="partyB.bizNo" inputmode="numeric" placeholder="000-00-00000"></label>
+            <label class="field"><span class="field__label">연락처 <em>(선택)</em></span>
+              <input type="tel" id="bPhone" data-bind="partyB.phone" autocomplete="tel" placeholder="010-0000-0000"></label>
+          </div>
+          <label class="field"><span class="field__label">주소 <em>(선택)</em></span>
+            <input type="text" id="bAddr" data-bind="partyB.addr" autocomplete="street-address" placeholder="예: 서울 은평구 통일로 88"></label>
+          <label class="field"><span class="field__label">이메일 <em>(선택)</em></span>
+            <input type="email" id="bEmail" data-bind="partyB.email" autocomplete="email" placeholder="name@example.kr"></label>
+        </div>
+
+        <!-- ======================= 조건: 외주 ======================= -->
+        <div class="card" data-group="freelance">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 업무와 대금</h2>
+            <p class="card__hint">업무 범위를 구체적으로 쓸수록 분쟁이 줄어듭니다. 선금·잔금과 지체상금은 자동 계산됩니다.</p>
+          </div>
+          <label class="field"><span class="field__label">업무명 *</span>
+            <input type="text" id="fJobTitle" data-bind="freelance.jobTitle" placeholder="예: 브랜드 로고·패키지 디자인"></label>
+          <label class="field"><span class="field__label">업무 범위 *</span>
+            <textarea id="fScope" data-bind="freelance.scope" rows="3" placeholder="예: 로고 1종, 패키지 3종, 인쇄용 파일 제작"></textarea></label>
+          <label class="field"><span class="field__label">산출물</span>
+            <input type="text" id="fDeliverables" data-bind="freelance.deliverables" placeholder="예: AI·PDF 원본, PNG 미리보기"></label>
+          <div class="grid2">
+            <label class="field"><span class="field__label">착수일</span>
+              <input type="date" id="fStart" data-bind="freelance.startDate"></label>
+            <label class="field"><span class="field__label">납품일</span>
+              <input type="date" id="fDue" data-bind="freelance.dueDate"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">총 대금(원) *</span>
+              <input type="number" id="fTotal" data-bind="freelance.total" min="0" step="10000" inputmode="numeric" placeholder="3000000"></label>
+            <label class="field"><span class="field__label">선금 비율(%)</span>
+              <input type="number" id="fDepositRate" data-bind="freelance.depositRate" min="0" max="100" step="5" inputmode="numeric"></label>
+          </div>
+          <p class="calcnote" id="payNote">대금을 입력하면 선금·잔금이 계산됩니다.</p>
+          <div class="grid2">
+            <label class="field"><span class="field__label">잔금 지급(검수 후, 일)</span>
+              <input type="number" id="fBalanceDays" data-bind="freelance.balanceDays" min="0" max="90" step="1" inputmode="numeric"></label>
+            <label class="field"><span class="field__label">무상 수정(회)</span>
+              <input type="number" id="fRevisions" data-bind="freelance.revisions" min="0" max="10" step="1" inputmode="numeric"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">지체상금(%/일)</span>
+              <input type="number" id="fDelayRate" data-bind="freelance.delayRate" min="0" max="5" step="0.05" inputmode="decimal"></label>
+            <label class="field"><span class="field__label">지체상금 상한(%)</span>
+              <input type="number" id="fDelayCap" data-bind="freelance.delayCap" min="0" max="100" step="1" inputmode="numeric"></label>
+          </div>
+          <label class="field"><span class="field__label">저작권 귀속</span>
+            <select id="fCopyright" data-bind="freelance.copyright">
+              <option value="a">갑(발주처)에게 귀속 — 대금 완납 시</option>
+              <option value="b">을(수급인) 보유 + 갑에게 사용권</option>
+              <option value="joint">공동 소유</option>
+            </select></label>
+          <label class="field"><span class="field__label">중도 해지 시 보상</span>
+            <input type="text" id="fKillFee" data-bind="freelance.killFee" placeholder="예: 진행된 업무량에 해당하는 대금의 30%"></label>
+          <label class="switch"><input type="checkbox" id="fNda" data-bind="freelance.nda"> <span>비밀유지 조항 포함</span></label>
+        </div>
+
+        <!-- ======================= 조건: 촬영 동의 ======================= -->
+        <div class="card" data-group="consent" hidden>
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 촬영과 활용 조건</h2>
+            <p class="card__hint">활용 채널·기간·2차 가공 범위가 초상권 분쟁의 핵심입니다. 실제로 쓸 곳만 고르세요.</p>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">촬영일 *</span>
+              <input type="date" id="cShootDate" data-bind="consent.shootDate"></label>
+            <label class="field"><span class="field__label">사용 기간(개월)</span>
+              <input type="number" id="cUseMonths" data-bind="consent.useMonths" min="1" max="120" step="1" inputmode="numeric"></label>
+          </div>
+          <label class="field"><span class="field__label">촬영 장소 *</span>
+            <input type="text" id="cShootPlace" data-bind="consent.shootPlace" placeholder="예: 서울 성수동 하루스튜디오 A홀"></label>
+          <div class="field"><span class="field__label">활용 채널 *</span>
+            <div class="checks" id="channelChecks" role="group" aria-label="활용 채널">
+              <label class="check" for="chInstagram"><input type="checkbox" id="chInstagram" data-channel="instagram"> <span>인스타그램</span></label>
+              <label class="check" for="chYoutube"><input type="checkbox" id="chYoutube" data-channel="youtube"> <span>유튜브·릴스</span></label>
+              <label class="check" for="chBlog"><input type="checkbox" id="chBlog" data-channel="blog"> <span>블로그·티스토리</span></label>
+              <label class="check" for="chHomepage"><input type="checkbox" id="chHomepage" data-channel="homepage"> <span>홈페이지·스마트스토어</span></label>
+              <label class="check" for="chOffline"><input type="checkbox" id="chOffline" data-channel="offline"> <span>매장·오프라인</span></label>
+              <label class="check" for="chAd"><input type="checkbox" id="chAd" data-channel="ad"> <span>유료 광고 집행</span></label>
+            </div>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">2차 가공 범위</span>
+              <select id="cEditScope" data-bind="consent.editScope">
+                <option value="original">원본 그대로 사용</option>
+                <option value="edit">색보정·자막 등 편집</option>
+                <option value="crop">일부 크롭·부분 사용</option>
+                <option value="second">2차 창작(밈·광고 소재)</option>
+              </select></label>
+            <label class="field"><span class="field__label">보상 조건</span>
+              <select id="cCompensation" data-bind="consent.compensation">
+                <option value="none">무상(체험·제품 제공)</option>
+                <option value="product">제품·서비스 제공</option>
+                <option value="fee">원고료·촬영비 지급</option>
+              </select></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">지급액(원)</span>
+              <input type="number" id="cFeeAmount" data-bind="consent.feeAmount" min="0" step="10000" inputmode="numeric" placeholder="300000"></label>
+            <label class="field"><span class="field__label">철회 시 삭제 기한(일)</span>
+              <input type="number" id="cRevokeDays" data-bind="consent.revokeDays" min="0" max="90" step="1" inputmode="numeric"></label>
+          </div>
+          <label class="switch" style="margin-top:8px"><input type="checkbox" id="cPrivacy" data-bind="consent.privacy"> <span>개인정보 수집·이용 조항 포함</span></label>
+          <label class="switch" style="margin-top:6px"><input type="checkbox" id="cMinor" data-bind="consent.minor"> <span>미성년자(법정대리인 동의 필요)</span></label>
+        </div>
+
+        <!-- ======================= 조건: NDA ======================= -->
+        <div class="card" data-group="nda" hidden>
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 비밀정보와 기간</h2>
+            <p class="card__hint">무엇이 비밀인지 구체적으로 적을수록 나중에 다투기 쉽습니다.</p>
+          </div>
+          <label class="field"><span class="field__label">비밀정보를 주고받는 목적 *</span>
+            <input type="text" id="nPurpose" data-bind="nda.purpose" placeholder="예: 신규 브랜드 캠페인 협업 검토와 견적 산출"></label>
+          <label class="field"><span class="field__label">비밀정보의 범위 *</span>
+            <textarea id="nSecretScope" data-bind="nda.secretScope" rows="3" placeholder="예: 기획안, 견적·단가표, 거래처 정보, 디자인 시안"></textarea></label>
+          <div class="grid2">
+            <label class="field"><span class="field__label">유지 기간(년)</span>
+              <input type="number" id="nYears" data-bind="nda.years" min="1" max="20" step="1" inputmode="numeric"></label>
+            <label class="field"><span class="field__label">반환·파기(일 이내)</span>
+              <input type="number" id="nReturnDays" data-bind="nda.returnDays" min="0" max="90" step="1" inputmode="numeric"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">손해배상 방식</span>
+              <select id="nPenaltyMode" data-bind="nda.penaltyMode">
+                <option value="actual">실제 손해액 배상</option>
+                <option value="fixed">위약금 정액</option>
+              </select></label>
+            <label class="field"><span class="field__label">위약금(원)</span>
+              <input type="number" id="nPenaltyAmount" data-bind="nda.penaltyAmount" min="0" step="1000000" inputmode="numeric" placeholder="10000000"></label>
+          </div>
+        </div>
+
+        <!-- ======================= 조건: 스태프 ======================= -->
+        <div class="card" data-group="staff" hidden>
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">4</span> 근무와 급여</h2>
+            <p class="card__hint">최저임금과 휴게시간은 자동으로 확인합니다. 예상 급여와 3.3% 공제액이 바로 계산됩니다.</p>
+          </div>
+          <label class="field"><span class="field__label">업무 내용 *</span>
+            <input type="text" id="sRole" data-bind="staff.role" placeholder="예: 팝업스토어 운영·고객 응대"></label>
+          <label class="field"><span class="field__label">근무 장소 *</span>
+            <input type="text" id="sWorkPlace" data-bind="staff.workPlace" placeholder="예: 서울 성수동 팝업스토어 1층"></label>
+          <div class="grid2">
+            <label class="field"><span class="field__label">근무 시작일</span>
+              <input type="date" id="sWorkStart" data-bind="staff.workStart"></label>
+            <label class="field"><span class="field__label">근무 종료일</span>
+              <input type="date" id="sWorkEnd" data-bind="staff.workEnd"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">근무 일수</span>
+              <input type="number" id="sDays" data-bind="staff.days" min="1" max="60" step="1" inputmode="numeric"></label>
+            <label class="field"><span class="field__label">1일 근무시간</span>
+              <input type="number" id="sHours" data-bind="staff.hoursPerDay" min="1" max="16" step="1" inputmode="numeric"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">급여 기준</span>
+              <select id="sPayType" data-bind="staff.payType">
+                <option value="hourly">시급</option>
+                <option value="daily">일당</option>
+              </select></label>
+            <label class="field"><span class="field__label">금액(원) *</span>
+              <input type="number" id="sPayAmount" data-bind="staff.payAmount" min="0" step="1000" inputmode="numeric" placeholder="12000"></label>
+          </div>
+          <p class="calcnote" id="staffNote">시급·시간을 입력하면 예상 급여가 계산됩니다.</p>
+          <div class="grid2">
+            <label class="field"><span class="field__label">임금 지급일</span>
+              <input type="text" id="sPayDate" data-bind="staff.payDate" placeholder="예: 근무 종료 후 7일 이내"></label>
+            <label class="field"><span class="field__label">휴게시간(분)</span>
+              <input type="number" id="sBreak" data-bind="staff.breakMinutes" min="0" max="180" step="10" inputmode="numeric"></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span class="field__label">식사·지원</span>
+              <input type="text" id="sMeal" data-bind="staff.meal" placeholder="예: 도시락 제공"></label>
+            <label class="field"><span class="field__label">보험 처리</span>
+              <select id="sInsurance" data-bind="staff.insurance">
+                <option value="none">사업소득 3.3% 원천징수</option>
+                <option value="four">4대보험 가입</option>
+              </select></label>
+          </div>
+        </div>
+
+        <!-- ======================= 서명 ======================= -->
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">5</span> 손글씨 서명 · 직인</h2>
+            <p class="card__hint">서명 패드에 마우스나 손가락으로 그리세요. 인쇄 후 자필 서명할 계획이면 비워 두어도 됩니다.</p>
+          </div>
+
+          <div class="sigpad" data-pad="a">
+            <div class="sigpad__head">
+              <span class="sigpad__label"><b id="sigALabel">갑</b> 서명</span>
+              <span class="sigpad__tools">
+                <button type="button" class="btn btn--ghost btn--sm" id="sigAUndo" data-pad-act="undo" data-pad="a">한 획 되돌리기</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="sigAClear" data-pad-act="clear" data-pad="a">지우기</button>
+              </span>
+            </div>
+            <canvas id="sigACanvas" class="sigpad__canvas" width="900" height="260" aria-label="갑 서명 패드"></canvas>
+            <p class="sigpad__state" id="sigAState">아직 서명하지 않았습니다.</p>
+          </div>
+
+          <div class="sigpad" data-pad="b">
+            <div class="sigpad__head">
+              <span class="sigpad__label"><b id="sigBLabel">을</b> 서명</span>
+              <span class="sigpad__tools">
+                <button type="button" class="btn btn--ghost btn--sm" id="sigBUndo" data-pad-act="undo" data-pad="b">한 획 되돌리기</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="sigBClear" data-pad-act="clear" data-pad="b">지우기</button>
+              </span>
+            </div>
+            <canvas id="sigBCanvas" class="sigpad__canvas" width="900" height="260" aria-label="을 서명 패드"></canvas>
+            <p class="sigpad__state" id="sigBState">아직 서명하지 않았습니다.</p>
+          </div>
+
+          <div class="grid2" style="margin-top:6px">
+            <label class="field"><span class="field__label">직인 모양</span>
+              <select id="stampShape" data-bind="sig.shape">
+                <option value="circle">원형 인감</option>
+                <option value="square">사각 법인인감</option>
+              </select></label>
+            <label class="field"><span class="field__label">인주 색</span>
+              <select id="stampColor" data-bind="sig.color">
+                <option value="#b3342c">인주 빨강</option>
+                <option value="#1b2230">먹색</option>
+                <option value="#1d3f8f">청색</option>
+              </select></label>
+          </div>
+          <div class="stamprow">
+            <label class="switch"><input type="checkbox" id="stampAOn" data-stamp="a"> <span>갑 서명 대신 직인</span></label>
+            <input type="text" id="stampAText" data-stamp-text="a" maxlength="12" placeholder="도장 글자(비우면 대표자명)" aria-label="갑 직인 글자">
+          </div>
+          <div class="stamprow">
+            <label class="switch"><input type="checkbox" id="stampBOn" data-stamp="b"> <span>을 서명 대신 직인</span></label>
+            <input type="text" id="stampBText" data-stamp-text="b" maxlength="12" placeholder="도장 글자(비우면 이름)" aria-label="을 직인 글자">
+          </div>
+          <p class="calcnote">직인은 이름만으로 그려지는 그림입니다. 실제 인감도장과 같은 법적 효력을 보장하지 않습니다.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title"><span class="step">6</span> 저장과 정리</h2>
+            <p class="card__hint">입력은 이 브라우저에 자동 저장됩니다. 다른 기기로 옮기려면 아래 “HTML 파일”로 내려받으세요.</p>
+          </div>
+          <div class="chips">
+            <button type="button" class="btn btn--soft btn--sm" id="btnNew">새 문서 시작</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnPrint2">A4 인쇄 · PDF</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnDownload2">HTML 파일 저장</button>
+          </div>
+          <p class="calcnote">“새 문서 시작”은 이 브라우저에 저장된 내용을 지웁니다. 필요한 문서는 먼저 HTML 파일로 저장하세요.</p>
+        </div>
+
+      </section>
+
+      <!-- ============================ 미리보기 ============================ -->
+      <aside class="preview" id="preview" aria-label="계약서 미리보기">
+        <div class="preview__bar no-print">
+          <div class="preview__meta">
+            <span class="pill" id="previewDoc">외주·용역 계약서</span>
+            <span class="pill pill--ghost" id="previewSig">서명 전</span>
+          </div>
+          <div class="preview__tools">
+            <button type="button" class="btn btn--primary btn--sm" id="btnPrint">A4 인쇄 · PDF</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnCopyText">텍스트 복사</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnDownloadHtml">HTML 파일</button>
+          </div>
+        </div>
+
+        <p class="status no-print" id="status" role="status" aria-live="polite"></p>
+
+        <div class="sheet-wrap">
+          <div id="docSheet"></div>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>문서 요약 <span class="sidecard__count" id="summaryCount">초안</span></h2>
+          </div>
+          <div class="docstats">
+            <div class="docstat"><b id="statArticles">0</b><span>조항</span></div>
+            <div class="docstat"><b id="statChars">0</b><span>글자</span></div>
+            <div class="docstat"><b id="statSign">0/2</b><span>서명</span></div>
+          </div>
+          <dl class="sumlist" id="summaryLines"></dl>
+          <p class="sidecard__sub" id="summaryNote">당사자와 조건을 입력하면 문서가 완성됩니다.</p>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>확인할 것 <span class="sidecard__count" id="warnCount"></span></h2>
+          </div>
+          <div class="hints" id="warnList"></div>
+        </div>
+
+        <div class="sidecard no-print">
+          <div class="sidecard__head">
+            <h2>카톡·메일로 보낼 초안</h2>
+            <p class="sidecard__sub">상대방에게 조건을 먼저 확인받을 때 붙여 넣으세요. 서명 이미지는 빠진 텍스트 버전입니다.</p>
+          </div>
+          <textarea id="previewBox" class="kakao" rows="6" readonly aria-label="계약서 텍스트"></textarea>
+          <div class="chips chips--sm">
+            <button type="button" class="chip" id="btnCopyAll">텍스트 전체 복사</button>
+          </div>
+        </div>
+
+        <div class="legalnote no-print">
+          <b>꼭 확인하세요</b>
+          본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며, 법률 자문이 아닙니다. 계약 내용과 특약은 실제 거래에 맞게 검토하고, 분쟁 가능성이 있는 계약은 변호사·노무사 등 전문가의 확인을 받으세요. 입력한 정보와 서명은 서버로 전송되지 않습니다.
+        </div>
+
+        <p class="printnote no-print">인쇄 창에서 <b>PDF로 저장</b>을 고르면 A4 문서가 됩니다. 여백은 기본값으로 두세요. 서명 이미지는 문서 안에 포함됩니다.</p>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<div class="legalbar legalbar--bottom no-print">
+  <div class="container legalbar__inner">
+    <b>참고용 초안</b>
+    <span>본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며, 법률 자문이 아닙니다. 계약 내용과 특약은 실제 거래에 맞게 검토하고, 분쟁 가능성이 있는 계약은 변호사·노무사 등 전문가의 확인을 받으세요.</span>
+  </div>
+</div>
+
+<footer class="footer no-print">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand"><span class="brand__mark brand__mark--sm">署</span> 서명한장</p>
+      <p class="footer__note">프리랜서·소상공인·크리에이터를 위한 계약서·동의서 생성기. 서버·회원가입 없이 브라우저에서만 동작하며, 입력값과 서명은 전송되지 않습니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="관련 도구">
+      <a href="index.html">소개·FAQ</a>
+      <a href="../terms-maker/">약관한장 — 약관 3종</a>
+      <a href="../quote-maker/">문서한장 — 견적서</a>
+      <a href="../client-intake/">자료담 — 자료 수집</a>
+      <a href="../review-wall/">후기담 — 후기 위젯</a>
+      <a href="../">무료 계산기 10종</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>

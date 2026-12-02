@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서명한장 — 프리랜서·소상공인 계약서·동의서 3분 무료 생성기</title>
+<meta name="description" content="프리랜서 외주·용역 계약서, 초상권·촬영·체험단 동의서, 비밀유지서약서(NDA), 단기 스태프 확인서를 3분 만에. 실무 프리셋 4종, 손글씨 전자서명 패드, 자동 직인, A4 인쇄·PDF, 단독 HTML 저장. 회원가입·서버 저장 없이 무료.">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/contract-maker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서명한장 — 계약서 한 장, 서명까지 3분">
+<meta property="og:description" content="외주 계약서·촬영 동의서·NDA·스태프 확인서를 3분에. 손글씨 서명, 자동 직인, A4 PDF·단독 HTML 저장까지 무료. 서버 저장 없이 브라우저에서만.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/contract-maker/">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/contract-maker/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서명한장 — 계약서 한 장, 서명까지 3분">
+<meta name="twitter:description" content="외주 계약서·촬영 동의서·NDA·스태프 확인서 4종. 손글씨 서명·직인·A4 PDF. 무료, 서버 저장 없음.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/contract-maker/assets/og-image.png">
+<meta name="theme-color" content="#2a3446">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a3446'/%3E%3Ctext x='32' y='45' font-size='30' text-anchor='middle' fill='%23ffffff' font-family='serif' font-weight='700'%3E%E7%BD%B2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "서명한장 (Seomyeong Hanjang)",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://heebumk-spec.github.io/kr-money-tools/contract-maker/",
+  "description": "프리랜서·1인 대행사·촬영 스튜디오·소상공인을 위한 계약서·동의서 생성기. 프리랜서 외주·용역 계약서, 초상권·촬영·체험단 활용 동의서, 비밀유지서약서(NDA), 단기 스태프·행사 지원 확인서 4종을 실무 프리셋과 함께 만들고, 캔버스 손글씨 전자서명·자동 직인·A4 인쇄·PDF·단독 HTML 저장을 지원합니다. 서버·회원가입 없이 브라우저에서만 동작합니다.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "무료",
+      "price": "0",
+      "priceCurrency": "KRW",
+      "description": "문서 4종, 실무 프리셋 4종, 손글씨 서명·직인, A4 인쇄·PDF, 단독 HTML 저장"
+    },
+    {
+      "@type": "Offer",
+      "name": "맞춤 세팅 (상담)",
+      "priceCurrency": "KRW",
+      "description": "업종·거래 구조에 맞춘 특약 보완과 계약 세트 상담"
+    }
+  ],
+  "inLanguage": "ko",
+  "publisher": { "@type": "Organization", "name": "AI Rich Lab", "url": "https://blog.naver.com/heebumk" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "정말 무료인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 문서 4종 생성, 실무 프리셋, 손글씨 서명 패드, 자동 직인, A4 인쇄·PDF, 단독 HTML 파일 저장까지 모두 무료입니다. 회원가입도 결제도 필요 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "만든 계약서에 법적 효력이 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며 법률 자문이 아닙니다. 계약서는 당사자가 합의한 내용을 문서로 남기는 것이므로, 실제 거래 조건과 특약을 정확히 적고 서명하면 계약의 증거로 쓸 수 있습니다. 다만 조항의 해석과 분쟁 가능성은 변호사 등 전문가의 검토를 받으세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "캔버스에 그린 손글씨 서명도 전자서명으로 인정되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전자문서법상 전자서명은 문서의 내용을 확인하는 표시로 인정될 수 있지만, 상대방과 용도에 따라 요구 수준이 다릅니다. 서명 이미지가 들어간 PDF나 HTML 파일은 간이한 전자서명으로 볼 수 있고, 중요한 계약은 인쇄 후 자필 서명·날인하거나 공인전자서명을 함께 쓰는 것이 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "상대방에게 어떻게 보내나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "HTML 파일로 저장해 카톡·메일로 보내면 상대방이 브라우저에서 열어 확인하고 인쇄할 수 있습니다. PDF가 필요하면 인쇄 창에서 PDF로 저장해 보내세요. 먼저 조건을 확인받을 때는 텍스트 복사로 카톡에 붙여 넣는 방법이 빠릅니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 정보와 서명이 서버에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력값과 서명은 서버로 전송되지 않고 사용한 브라우저의 저장소에만 남습니다. 문서 생성, 서명, PDF·HTML 저장도 브라우저 안에서 끝납니다. 다른 기기로 옮기려면 HTML 파일로 저장해 옮기세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "4종 문서 중 어떤 것을 써야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "일을 맡기고 대금을 주고받으면 외주·용역 계약서, 촬영물이나 협찬 콘텐츠를 받아 쓰면 초상권·촬영 동의서, 기획·견적·단가를 먼저 공유하면 NDA, 행사나 매장에서 하루 이틀 단기로 사람을 쓰면 스태프 확인서를 쓰세요. 여러 개가 필요하면 각각 만들어 한 세트로 보관하면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "미성년자 촬영 동의서는 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "동의서의 '미성년자' 항목을 켜면 법정대리인 동의 조항이 추가됩니다. 만 19세 미만 동의자는 법정대리인의 동의와 함께 서명란에 법정대리인 성명·서명을 받아야 하며, 법정대리인은 언제든지 동의를 철회할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "단기 스태프 확인서가 근로계약서를 대신하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 확인서는 근무 조건을 확인하는 문서로, 근로계약서를 대신하지 않습니다. 1주 소정근로시간이 15시간 이상이면 주휴수당·연차 등 근로기준법상 권리가 적용될 수 있고, 5인 이상 사업장은 가산수당 규정도 적용됩니다. 근로조건은 법정 기준보다 낮게 정할 수 없습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="legalbar">
+  <div class="container legalbar__inner">
+    <b>참고용 초안</b>
+    <span>본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며, 법률 자문이 아닙니다. 계약 내용과 특약은 실제 거래에 맞게 검토하고, 분쟁 가능성이 있는 계약은 변호사·노무사 등 전문가의 확인을 받으세요.</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="./"><span class="brand__mark">署</span>서명한장 <span class="brand__tag">무료</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#docs">문서 4종</a>
+      <a href="#presets">실무 프리셋</a>
+      <a href="#how">사용법</a>
+      <a href="#pricing">무료·맞춤</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--primary btn--sm topbar__cta" href="studio.html">무료로 만들기</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <p class="eyebrow">프리랜서 · 1인 대행사 · 촬영 스튜디오 · 소상공인</p>
+      <h1>계약서 한 장,<br><span class="hl">서명까지 3분</span></h1>
+      <p class="hero__lead">외주 계약서부터 촬영 동의서, NDA, 단기 스태프 확인서까지. 당사자와 조건을 적고 <b>서명 패드에 손글씨로 서명</b>하면, 바로 보낼 수 있는 A4 계약서가 완성됩니다. 회원가입도, 서버 저장도 없습니다.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="studio.html">무료로 계약서 만들기</a>
+        <a class="btn btn--ghost btn--lg" href="#docs">문서 4종 보기</a>
+      </div>
+      <ul class="hero__facts">
+        <li><b>4종</b> 실무 문서</li>
+        <li><b>손글씨</b> 전자서명</li>
+        <li><b>자동</b> 직인 생성</li>
+        <li><b>0</b> 서버 저장</li>
+      </ul>
+    </div>
+
+    <div class="hero__demo">
+      <div class="demo__tabs" role="group" aria-label="문서 예시 선택">
+        <button type="button" class="demo__tab" id="demoFreelance" data-demo="freelance" aria-pressed="true">외주 계약서</button>
+        <button type="button" class="demo__tab" id="demoConsent" data-demo="consent" aria-pressed="false">촬영 동의서</button>
+        <button type="button" class="demo__tab" id="demoNda" data-demo="nda" aria-pressed="false">NDA</button>
+        <button type="button" class="demo__tab" id="demoStaff" data-demo="staff" aria-pressed="false">스태프 확인서</button>
+      </div>
+      <div class="demo__sheet" id="demoSheet"></div>
+      <p class="demo__note">예시 값으로 만든 미리보기입니다 · 스크롤하면 서명까지 보입니다</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="docs">
+  <div class="container">
+    <div class="section__head">
+      <h2>현장에서 바로 쓰는 <span class="hl">문서 4종</span></h2>
+      <p class="section__lead">인터넷에 돌는 서식은 조항이 빠져 있거나 우리 거래에 맞지 않습니다. 서명한장은 실제로 문제가 되는 조항을 넣고, 금액·기간·비율은 자동으로 계산합니다.</p>
+    </div>
+    <div class="types">
+      <article class="type-card">
+        <p class="type-card__step">DOCUMENT 01</p>
+        <h3>프리랜서 외주·용역 계약서</h3>
+        <p>디자인·영상·개발·글쓰기 외주. 업무 범위와 납품일, 선금·잔금, 수정 횟수까지 한 장에.</p>
+        <ul>
+          <li>업무 범위·산출물·납품일</li>
+          <li>선금/잔금 비율 자동 계산</li>
+          <li>무상 수정 횟수·추가 업무</li>
+          <li>지체상금·해지·저작권 귀속</li>
+        </ul>
+      </article>
+      <article class="type-card">
+        <p class="type-card__step">DOCUMENT 02</p>
+        <h3>초상권·촬영·체험단 동의서</h3>
+        <p>촬영·협찬 콘텐츠를 받아 쓸 때. 활용 채널과 기간, 2차 가공 범위를 분명히 적습니다.</p>
+        <ul>
+          <li>촬영 일시·장소·촬영물 범위</li>
+          <li>활용 채널·기간(종료일 자동)</li>
+          <li>2차 가공 범위·보상 조건</li>
+          <li>철회·삭제 요청 절차</li>
+        </ul>
+      </article>
+      <article class="type-card">
+        <p class="type-card__step">DOCUMENT 03</p>
+        <h3>비밀유지서약서(NDA)</h3>
+        <p>기획·견적·단가를 먼저 공유할 때. 무엇이 비밀인지, 언제까지 지키는지 적습니다.</p>
+        <ul>
+          <li>비밀정보의 범위와 예외</li>
+          <li>목적 외 사용·제3자 제공 금지</li>
+          <li>유지 기간·반환·파기</li>
+          <li>손해배상·위약금 기준</li>
+        </ul>
+      </article>
+      <article class="type-card">
+        <p class="type-card__step">DOCUMENT 04</p>
+        <h3>단기 스태프·행사 지원 확인서</h3>
+        <p>팝업·행사에서 하루 이틀 사람을 쓸 때. 시급·일당과 휴게시간을 확인합니다.</p>
+        <ul>
+          <li>근무 일시·장소·업무 내용</li>
+          <li>시급/일당·예상 급여 계산</li>
+          <li>3.3% 공제 후 실지급액</li>
+          <li>휴게시간·안전·불참 처리</li>
+        </ul>
+      </article>
+    </div>
+    <p class="fineprint">계약서의 조항은 「민법」, 「근로기준법」, 「부정경쟁방지법」 등 일반적인 기준을 참고해 구성했습니다. 조문과 법령 내용은 참고용이며, 개정 여부와 사안의 특수성은 적용 전에 확인하세요.</p>
+  </div>
+</section>
+
+<section class="section section--soft" id="presets">
+  <div class="container">
+    <div class="section__head">
+      <h2>업종을 고르면 <span class="hl">조건이 채워집니다</span></h2>
+      <p class="section__lead">빈칸을 처음부터 채우지 않아도 됩니다. 가까운 프리셋을 누르면 그 일에서 실제로 문제가 되는 조항과 예시 값이 들어갑니다.</p>
+    </div>
+    <div class="presets">
+      <article class="preset">
+        <div class="preset__head"><span class="preset__emoji">🎨</span><h3>디자인·영상 외주</h3></div>
+        <p class="preset__title">로고·패키지·영상 편집을 맡길 때</p>
+        <ul>
+          <li>수정 2회 무상·추가 견적</li>
+          <li>저작권 갑 귀속(완납 시)</li>
+          <li>지체상금 1일 0.1%</li>
+        </ul>
+        <a class="btn btn--soft btn--sm" href="studio.html">이 문서로 시작</a>
+      </article>
+      <article class="preset">
+        <div class="preset__head"><span class="preset__emoji">📸</span><h3>촬영 스튜디오·체험단</h3></div>
+        <p class="preset__title">촬영물을 브랜드 채널에 쓸 때</p>
+        <ul>
+          <li>인스타·유튜브·블로그 12개월</li>
+          <li>색보정·자막 편집 허용</li>
+          <li>원고료 30만원 예시</li>
+        </ul>
+        <a class="btn btn--soft btn--sm" href="studio.html">이 문서로 시작</a>
+      </article>
+      <article class="preset">
+        <div class="preset__head"><span class="preset__emoji">🤝</span><h3>제안·견적 단계 협업</h3></div>
+        <p class="preset__title">기획안과 단가를 먼저 보여줄 때</p>
+        <ul>
+          <li>기획·견적·거래처 정보 보호</li>
+          <li>3년 유지·7일 내 파기</li>
+          <li>실제 손해 배상 기준</li>
+        </ul>
+        <a class="btn btn--soft btn--sm" href="studio.html">이 문서로 시작</a>
+      </article>
+      <article class="preset">
+        <div class="preset__head"><span class="preset__emoji">🎪</span><h3>팝업·행사 운영</h3></div>
+        <p class="preset__title">하루 이틀 스태프를 쓸 때</p>
+        <ul>
+          <li>시급 12,000원·3일 예시</li>
+          <li>휴게 60분 자동 확인</li>
+          <li>3.3% 공제 후 실지급액</li>
+        </ul>
+        <a class="btn btn--soft btn--sm" href="studio.html">이 문서로 시작</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section__head">
+      <h2>입력은 <span class="hl">세 단계</span>, 서명까지 한 화면</h2>
+      <p class="section__lead">회원가입도, 파일 첨부도 없습니다. 브라우저에서 만들고 그대로 가져가세요.</p>
+    </div>
+    <ol class="steps">
+      <li class="step-card">
+        <div class="step-card__no">1</div>
+        <h3>문서 선택 · 당사자 입력</h3>
+        <p>외주·촬영·NDA·스태프 중 하나를 고르고 갑과 을의 이름·연락처를 적습니다. 예시 값으로 먼저 둘러볼 수 있습니다.</p>
+      </li>
+      <li class="step-card">
+        <div class="step-card__no">2</div>
+        <h3>조건 입력 · 자동 계산</h3>
+        <p>업무 범위·대금·선금 비율·수정 횟수를 적으면 선금·잔금, 지체상금, 예상 급여가 바로 계산되고 미리보기에 반영됩니다.</p>
+      </li>
+      <li class="step-card">
+        <div class="step-card__no">3</div>
+        <h3>손글씨 서명 · 저장</h3>
+        <p>서명 패드에 그리거나 직인을 켠 뒤, A4 인쇄·PDF 또는 단독 HTML 파일로 저장합니다. 서명 이미지까지 파일 하나에 들어갑니다.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head">
+      <h2>종이 계약서의 번거로움을 <span class="hl">그대로 줄였습니다</span></h2>
+      <p class="section__lead">서명·날인·보관·전달까지 한 화면에서 끝나도록 만들었습니다.</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <span class="feature__icon" aria-hidden="true">✍️</span>
+        <h3>캔버스 손글씨 서명</h3>
+        <p>마우스·터치·펜으로 갑과 을의 서명을 각각 그립니다. 한 획 되돌리기와 지우기를 지원합니다.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon" aria-hidden="true">🔴</span>
+        <h3>자동 직인 생성</h3>
+        <p>이름만 있으면 원형 인감·사각 법인인감을 SVG로 그려 문서에 찍습니다. 인주 색도 바꿀 수 있습니다.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon" aria-hidden="true">🖨️</span>
+        <h3>A4 인쇄 · PDF</h3>
+        <p>인쇄 창에서 PDF로 저장하면 서식이 그대로 남습니다. 서명 이미지도 함께 인쇄됩니다.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon" aria-hidden="true">📄</span>
+        <h3>단독 HTML 파일</h3>
+        <p>스타일과 서명까지 들어간 파일 하나로 저장됩니다. 상대방에게 보내면 브라우저에서 바로 열립니다.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon" aria-hidden="true">🔒</span>
+        <h3>서버 저장 없음</h3>
+        <p>당사자 정보와 서명은 내 브라우저에만 남습니다. 계약서를 만드는 도구이니만큼 전송하지 않습니다.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon" aria-hidden="true">⚖️</span>
+        <h3>법적 가드</h3>
+        <p>모든 문서에 참고용 초안·전문가 확인 안내를 넣고, 최저임금·휴게시간·과도한 위약금을 입력 단계에서 알려 줍니다.</p>
+      </article>
+    </div>
+    <ul class="checklist" style="margin-top:26px">
+      <li>선금·잔금 비율과 지체상금 자동 계산</li>
+      <li>초상권 활용 종료일 자동 계산</li>
+      <li>스태프 최저임금·휴게시간 점검</li>
+      <li>필수 항목을 비우면 인쇄 전에 알림</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section__head">
+      <h2>무료로 쓰고, <span class="hl">필요하면 맞춤 세팅</span></h2>
+      <p class="section__lead">생성기는 계속 무료입니다. 거래 구조가 특수하거나 특약이 필요한 경우만 상담으로 안내합니다.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>무료 <span class="plan__badge">지금 바로</span></h3>
+        <p class="plan__price">0원</p>
+        <p class="plan__sub">회원가입 없이, 횟수 제한 없이</p>
+        <ul>
+          <li>문서 4종 · 실무 프리셋</li>
+          <li>손글씨 서명 패드 · 자동 직인</li>
+          <li>A4 인쇄 · PDF · 단독 HTML 저장</li>
+          <li>금액·기간 자동 계산</li>
+          <li>입력값 브라우저 자동 저장</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="studio.html">무료로 만들기</a>
+        <p class="plan__note">결제 정보를 받지 않습니다. 광고·제휴 링크가 없습니다.</p>
+      </article>
+      <article class="plan plan--pro">
+        <h3>맞춤 세팅 <span class="plan__badge">상담</span></h3>
+        <p class="plan__price">계약 구조 상담</p>
+        <p class="plan__sub">특약·정산·재사용 조건이 복잡할 때</p>
+        <ul>
+          <li>업종·거래 구조에 맞춘 특약 보완</li>
+          <li>외주 계약 + NDA + 촬영 동의서 세트 정리</li>
+          <li>반복 거래용 계약 세트 구성 안내</li>
+          <li>정산·세금 처리 체크리스트</li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">블로그로 맞춤 세팅 문의</a>
+        <p class="plan__note">상담은 무료이며, 진행 시 일정과 범위를 먼저 안내합니다. 결제 버튼은 없습니다.</p>
+      </article>
+    </div>
+    <p class="fineprint">맞춤 세팅은 계약서 작성 보조이며 법률 자문이 아닙니다. 소송·분쟁 가능성이 있는 사안은 변호사·노무사의 검토를 받으세요.</p>
+  </div>
+</section>
+
+<section class="section section--soft" id="faq">
+  <div class="container container--narrow">
+    <div class="section__head">
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <details class="faq">
+      <summary>정말 무료인가요?</summary>
+      <p>네. 문서 4종 생성, 실무 프리셋, 손글씨 서명 패드, 자동 직인, A4 인쇄·PDF, 단독 HTML 파일 저장까지 모두 무료입니다. 회원가입도 결제도 필요 없습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>만든 계약서에 법적 효력이 있나요?</summary>
+      <p>본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며 법률 자문이 아닙니다. 계약서는 당사자가 합의한 내용을 문서로 남기는 것이므로, 실제 거래 조건과 특약을 정확히 적고 서명하면 계약의 증거로 쓸 수 있습니다. 다만 조항의 해석과 분쟁 가능성은 변호사 등 전문가의 검토를 받으세요.</p>
+    </details>
+    <details class="faq">
+      <summary>캔버스에 그린 손글씨 서명도 전자서명으로 인정되나요?</summary>
+      <p>전자문서법상 전자서명은 문서의 내용을 확인하는 표시로 인정될 수 있지만, 상대방과 용도에 따라 요구 수준이 다릅니다. 서명 이미지가 들어간 PDF나 HTML 파일은 간이한 전자서명으로 볼 수 있고, 중요한 계약은 인쇄 후 자필 서명·날인하거나 공인전자서명을 함께 쓰는 것이 안전합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>상대방에게 어떻게 보내나요?</summary>
+      <p>HTML 파일로 저장해 카톡·메일로 보내면 상대방이 브라우저에서 열어 확인하고 인쇄할 수 있습니다. PDF가 필요하면 인쇄 창에서 PDF로 저장해 보내세요. 먼저 조건을 확인받을 때는 텍스트 복사로 카톡에 붙여 넣는 방법이 빠릅니다.</p>
+    </details>
+    <details class="faq">
+      <summary>입력한 정보와 서명이 서버에 저장되나요?</summary>
+      <p>아니요. 입력값과 서명은 서버로 전송되지 않고 사용한 브라우저의 저장소에만 남습니다. 문서 생성, 서명, PDF·HTML 저장도 브라우저 안에서 끝납니다. 다른 기기로 옮기려면 HTML 파일로 저장해 옮기세요.</p>
+    </details>
+    <details class="faq">
+      <summary>4종 문서 중 어떤 것을 써야 하나요?</summary>
+      <p>일을 맡기고 대금을 주고받으면 외주·용역 계약서, 촬영물이나 협찬 콘텐츠를 받아 쓰면 초상권·촬영 동의서, 기획·견적·단가를 먼저 공유하면 NDA, 행사나 매장에서 하루 이틀 단기로 사람을 쓰면 스태프 확인서를 쓰세요. 여러 개가 필요하면 각각 만들어 한 세트로 보관하면 됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>미성년자 촬영 동의서는 어떻게 하나요?</summary>
+      <p>동의서의 ‘미성년자’ 항목을 켜면 법정대리인 동의 조항이 추가됩니다. 만 19세 미만 동의자는 법정대리인의 동의와 함께 서명란에 법정대리인 성명·서명을 받아야 하며, 법정대리인은 언제든지 동의를 철회할 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>단기 스태프 확인서가 근로계약서를 대신하나요?</summary>
+      <p>아니요. 이 확인서는 근무 조건을 확인하는 문서로, 근로계약서를 대신하지 않습니다. 1주 소정근로시간이 15시간 이상이면 주휴수당·연차 등 근로기준법상 권리가 적용될 수 있고, 5인 이상 사업장은 가산수당 규정도 적용됩니다. 근로조건은 법정 기준보다 낮게 정할 수 없습니다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section section--cta">
+  <div class="container">
+    <h2>일은 시작했는데, 계약서가 없다면</h2>
+    <p>당사자 이름과 대금만 있으면 3분 뒤에 서명할 수 있는 계약서가 완성됩니다.</p>
+    <a class="btn btn--primary btn--lg" href="studio.html">무료로 계약서 만들기</a>
+  </div>
+</section>
+
+<section class="section section--links">
+  <div class="container">
+    <h2 class="links__title">같이 쓰면 좋은 도구</h2>
+    <div class="links">
+      <a class="linkcard" href="../terms-maker/"><b>약관한장</b><span>개인정보처리방침·이용약관·환불규정</span></a>
+      <a class="linkcard" href="../quote-maker/"><b>문서한장</b><span>견적서·거래명세서·청구서 3분 PDF</span></a>
+      <a class="linkcard" href="../client-intake/"><b>자료담</b><span>고객에게 받을 자료를 링크 하나로</span></a>
+      <a class="linkcard" href="../review-wall/"><b>후기담</b><span>후기 수집·위젯·카드뉴스</span></a>
+      <a class="linkcard" href="../"><b>무료 계산기 10종</b><span>마진·부가세·연봉 실수령액</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="legalbar legalbar--bottom">
+  <div class="container legalbar__inner">
+    <b>참고용 초안</b>
+    <span>본 생성기는 일반적인 표준 양식을 바탕으로 한 참고용 초안이며, 법률 자문이 아닙니다. 계약 내용과 특약은 실제 거래에 맞게 검토하고, 분쟁 가능성이 있는 계약은 변호사·노무사 등 전문가의 확인을 받으세요.</span>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand"><span class="brand__mark brand__mark--sm">署</span> 서명한장</p>
+      <p class="footer__note">프리랜서·소상공인·크리에이터를 위한 계약서·동의서 생성기. 서버·회원가입 없이 브라우저에서만 동작하며, 입력값과 서명은 전송되지 않습니다.</p>
+    </div>
+    <nav class="footer__links" aria-label="관련 링크">
+      <a href="studio.html">계약서 만들기</a>
+      <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">블로그</a>
+      <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a>
+      <a href="../">무료 계산기</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="fineprint">ⓒ 2026 AI Rich Lab · 서명한장은 무료로 배포되는 계약서 생성기입니다. 입력한 정보와 서명은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/landing.js"></script>
+</body>
+</html>
