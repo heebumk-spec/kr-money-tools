@@ -193,14 +193,16 @@ test('구조화 데이터: FAQPage 8문항 + SoftwareApplication (가격 0원)',
   const faq = graph.find((g) => g['@type'] === 'FAQPage');
   const app = graph.find((g) => g['@type'] === 'SoftwareApplication');
   assert.ok(faq && app);
-  assert.equal(faq.mainEntity.length, 8);
+  assert.equal(faq.mainEntity.length, 9);
   for (const q of faq.mainEntity) {
     assert.ok(q.name.length > 4 && q.acceptedAnswer.text.length > 10, '질문/답 길이');
   }
   const details = [...html.matchAll(/<summary>([^<]+)<\/summary>/g)].map((m) => m[1]);
   assert.deepEqual(details, faq.mainEntity.map((q) => q.name), '화면 FAQ와 구조화 데이터가 같다');
-  assert.equal(app.offers.price, '0');
-  assert.equal(app.offers.priceCurrency, 'KRW');
+  assert.equal(app.offers[0].price, '0');
+  assert.equal(app.offers[0].priceCurrency, 'KRW');
+  assert.equal(app.offers[1].price, '19000', '크몽 맞춤 세팅');
+  assert.equal(app.offers[1].url, 'https://kmong.com/gig/888429');
   assert.equal(app.inLanguage, 'ko-KR');
 });
 

@@ -173,7 +173,9 @@ test('랜딩 구성: 즉시 체험·테마 6종·기능·요금·법적 고지',
   assert.ok(html.includes('id="themeCards"'), '테마 소개');
   assert.equal((html.match(/class="feature"/g) || []).length, 6);
   assert.equal((html.match(/class="step-card"/g) || []).length, 3);
-  assert.match(html, /오픈 준비 중/);
+  assert.match(html, /kmong\.com\/gig\/888347/);
+  assert.match(html, /rel="noopener noreferrer"/);
+  assert.doesNotMatch(html, /오픈 준비 중/);
   assert.match(html, /서버에 저장되지 않습니다/);
   assert.match(html, /참고용 무료 웹툴/);
   assert.match(html, /인포크링크/);

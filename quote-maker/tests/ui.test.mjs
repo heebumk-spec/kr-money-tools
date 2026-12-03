@@ -602,9 +602,11 @@ test('랜딩: 업종 샘플 카드 4개와 시작 링크(#p=)', () => {
   assert.match(html, /2,369,150원/, '3.3% 샘플은 실지급액');
 });
 
-test('랜딩: 프로 버튼은 준비 중 안내만 바꾼다', () => {
+test('랜딩: 프로 플랜은 크몽 주문 링크로 이어진다', () => {
   const { doc } = landingBoot();
-  const btn = doc.getElementById('proWaitBtn');
-  btn.dispatch('click');
-  assert.match(btn.textContent, /오픈 준비 중/);
+  assert.equal(doc.getElementById('proWaitBtn'), null, '준비 중 버튼은 없다');
+  const link = doc.querySelector('#pricing a[href="https://kmong.com/gig/888328"]');
+  assert.ok(link, '크몽 주문 링크');
+  assert.equal(link.getAttribute('target'), '_blank');
+  assert.equal(link.getAttribute('rel'), 'noopener noreferrer');
 });

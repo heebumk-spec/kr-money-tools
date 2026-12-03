@@ -203,7 +203,9 @@ test('랜딩 구성: 문서 3종·세무 3종·업종 4종·요금제', () => {
   assert.ok(html.includes('id="presetList"'), '업종 샘플 자리');
   assert.ok(html.includes('id="demoSheet"'), '예시 문서 자리');
   assert.equal((html.match(/class="plan /g) || []).length >= 1, true);
-  assert.match(html, /오픈 준비 중/);
+  assert.match(html, /kmong\.com\/gig\/888328/);
+  assert.match(html, /rel="noopener noreferrer"/);
+  assert.doesNotMatch(html, /오픈 준비 중/);
   assert.match(html, /크몽/);
 });
 

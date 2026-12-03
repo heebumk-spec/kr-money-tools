@@ -40,12 +40,17 @@
       "operatingSystem": "Any (웹 브라우저)",
       "inLanguage": "ko-KR",
       "description": "카페·음식점·미용실·팝업스토어·무인매장용 안내판을 만드는 무료 웹 도구. 와이파이 표준 QR, 리뷰·SNS QR, 계좌이체·이용안내, 이벤트 QR을 A4·A5·테이블 텐트 판형으로 인쇄·PDF·PNG 저장합니다.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "offers": [
+        { "@type": "Offer", "name": "무료", "price": "0", "priceCurrency": "KRW" },
+        { "@type": "Offer", "name": "맞춤 세팅 (크몽 STANDARD)", "price": "19000", "priceCurrency": "KRW", "url": "https://kmong.com/gig/888429", "description": "매장 로고·사진 맞춤 안내판과 여러 지점 세트 세팅. STANDARD 19,000원부터" }
+      ],
       "publisher": { "@type": "Organization", "name": "AI Rich Lab", "url": "https://blog.naver.com/heebumk" }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
+        { "@type": "Question", "name": "맞춤 세팅은 어디서 주문하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "크몽에서 주문할 수 있습니다(STANDARD 19,000원부터). 무료 생성기는 지금처럼 쓰시고, 매장 로고·사진을 넣은 안내판이나 여러 지점 세트가 필요할 때만 주문하시면 됩니다. 주문·결제·환불은 크몽에서 진행됩니다." } },
         { "@type": "Question", "name": "정말 무료인가요?",
           "acceptedAnswer": { "@type": "Answer", "text": "네. 안내판 생성·미리보기·인쇄·PDF·PNG·단독 HTML 저장까지 모두 무료입니다. 회원가입도 필요 없습니다." } },
         { "@type": "Question", "name": "와이파이 비밀번호가 서버로 올라가나요?",
@@ -280,7 +285,7 @@
   <div class="container">
     <div class="section__head">
       <h2>무료로 쓰고, 필요하면 맞춤 제작</h2>
-      <p class="section__lead">기본 생성기는 계속 무료입니다. 매장 로고·사진이 들어간 판이나 여러 지점용 세트가 필요하면 문의해 주세요.</p>
+      <p class="section__lead">기본 생성기는 계속 무료입니다. 매장 로고·사진이 들어간 판이나 여러 지점용 세트가 필요하면 크몽에서 맞춤 세팅으로 주문할 수 있습니다.</p>
     </div>
     <div class="plans">
       <article class="plan">
@@ -297,17 +302,17 @@
         <p class="plan__note">요금은 바뀌지 않습니다. 광고나 유료 결제를 붙이지 않습니다.</p>
       </article>
       <article class="plan plan--pro">
-        <h3>맞춤 제작 <span class="plan__badge">문의</span></h3>
-        <p class="plan__price">매장별 견적</p>
-        <p class="plan__sub">로고·사진·여러 지점 세트</p>
+        <h3>맞춤 제작 <span class="plan__badge">크몽</span></h3>
+        <p class="plan__price">19,000원부터</p>
+        <p class="plan__sub">STANDARD 19,000 · DELUXE 39,000 · PREMIUM 69,000원</p>
         <ul>
           <li>매장 로고·사진이 들어간 판 디자인</li>
           <li>여러 지점 일괄 제작(엑셀 목록)</li>
           <li>테이블 텐트·스탠드·스티커 시안</li>
           <li>인쇄소 전달용 PDF 묶음</li>
         </ul>
-        <a class="btn btn--ghost btn--block" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">블로그로 문의하기</a>
-        <p class="plan__note">문의는 블로그 댓글·쪽지로 받습니다. 결제·계약은 상담 후 진행합니다.</p>
+        <a class="btn btn--primary btn--block" href="https://kmong.com/gig/888429" target="_blank" rel="noopener noreferrer">크몽에서 맞춤 세팅 주문하기</a>
+        <p class="plan__note">STANDARD 19,000 · DELUXE 39,000 · PREMIUM 69,000원. 주문·결제·환불은 크몽에서 진행됩니다.</p>
       </article>
     </div>
   </div>
@@ -318,6 +323,10 @@
     <div class="section__head">
       <h2>자주 묻는 질문</h2>
     </div>
+    <details class="faq">
+      <summary>맞춤 세팅은 어디서 주문하나요?</summary>
+      <p>크몽에서 주문할 수 있습니다(STANDARD 19,000원부터). 무료 생성기는 지금처럼 쓰시고, 매장 로고·사진을 넣은 안내판이나 여러 지점 세트가 필요할 때만 주문하시면 됩니다. 주문·결제·환불은 크몽에서 진행됩니다.</p>
+    </details>
     <details class="faq"><summary>정말 무료인가요?</summary><p>네. 안내판 생성·미리보기·인쇄·PDF·PNG·단독 HTML 저장까지 모두 무료입니다. 회원가입도 필요 없습니다.</p></details>
     <details class="faq"><summary>와이파이 비밀번호가 서버로 올라가나요?</summary><p>아니요. 입력한 와이파이 이름·비밀번호·계좌번호는 브라우저 안에서만 처리되고 서버로 전송되거나 저장되지 않습니다. QR도 외부 API 없이 브라우저에서 직접 만듭니다.</p></details>
     <details class="faq"><summary>와이파이 QR은 어떤 형식인가요?</summary><p>스마트폰이 인식하는 표준 형식인 <code>WIFI:T:WPA;S:와이파이이름;P:비밀번호;;</code>로 만듭니다. 아이폰·갤럭시 카메라로 찍으면 접속 화면이 바로 뜹니다.</p></details>

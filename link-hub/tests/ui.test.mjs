@@ -320,11 +320,13 @@ test('랜딩: 테마 버튼을 누르면 미리보기와 예시 링크가 함께
   assert.equal(doc.getElementById('demoThemes').querySelectorAll('button[data-theme]')[1].getAttribute('aria-pressed'), 'true');
 });
 
-test('랜딩: 프로 플랜 버튼은 준비 중 안내만 띄운다', () => {
+test('랜딩: 프로 플랜은 크몽 주문 링크로 이어진다', () => {
   const { doc } = landingBoot();
-  doc.getElementById('proWaitBtn').dispatch('click');
-  assert.match(doc.getElementById('toast').textContent, /준비 중/);
-  assert.equal(doc.getElementById('proWaitBtn').disabled, false);
+  assert.equal(doc.getElementById('proWaitBtn'), null, '준비 중 버튼은 없다');
+  const link = doc.querySelector('#pricing a[href="https://kmong.com/gig/888347"]');
+  assert.ok(link, '크몽 주문 링크');
+  assert.equal(link.getAttribute('target'), '_blank');
+  assert.equal(link.getAttribute('rel'), 'noopener noreferrer');
 });
 
 /* ------------------------------------------------------------- 스튜디오 */

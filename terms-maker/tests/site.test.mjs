@@ -215,7 +215,8 @@ test('랜딩: 예시 미리보기·업종 4종·요금 안내·FAQ 8개·구조�
   const app = parsed.find((p) => p['@type'] === 'SoftwareApplication');
   assert.equal(app.offers[0].price, '0');
   assert.match(app.offers[1].name, /맞춤 세팅/);
-  assert.equal(app.offers[1].price, undefined, '상담 상품은 금액을 표시하지 않는다');
+  assert.equal(app.offers[1].price, '19000', '크몽 STANDARD 가격');
+  assert.equal(app.offers[1].url, 'https://kmong.com/gig/888402');
   assert.equal((html.match(/3분/g) || []).length >= 2, true, '핵심 메시지');
 });
 

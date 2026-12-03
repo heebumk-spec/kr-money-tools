@@ -29,7 +29,7 @@
   "description": "프리랜서·1인사업자를 위한 견적서·거래명세서·청구서 생성기. 부가세 10% 별도·포함과 3.3% 원천징수를 자동 계산하고, 한글 금액 표기와 전자 직인을 넣어 A4 한 장으로 인쇄·PDF 저장합니다. 서버·회원가입 없이 브라우저에서만 동작합니다.",
   "offers": [
     { "@type": "Offer", "name": "무료", "price": "0", "priceCurrency": "KRW", "description": "문서 3종, 세무 계산 3종, 품목 10개, 전자 직인, 인쇄·PDF, JSON 저장·복원" },
-    { "@type": "Offer", "name": "프로 (오픈 준비 중)", "priceCurrency": "KRW", "description": "회사 전용 양식, 자동화·일괄 발행 세팅, 크몽 상점 연계" }
+    { "@type": "Offer", "name": "프로 맞춤 세팅 (크몽 STANDARD)", "price": "19000", "priceCurrency": "KRW", "url": "https://kmong.com/gig/888328", "description": "회사 전용 양식, 품목 무제한, 엑셀·거래처 연동, 정기 청구 자동화 세팅. STANDARD 19,000원부터" }
   ],
   "inLanguage": "ko"
 }
@@ -39,6 +39,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    { "@type": "Question", "name": "프로 맞춤 세팅은 어디서 주문하나요?", "acceptedAnswer": { "@type": "Answer", "text": "크몽에서 주문할 수 있습니다(STANDARD 19,000원부터). 무료 생성기는 지금처럼 쓰시고, 회사 전용 양식·엑셀 연동·정기 청구 자동화 세팅이 필요할 때만 주문하시면 됩니다. 주문·결제·환불은 크몽에서 진행됩니다." } },
     { "@type": "Question", "name": "정말 무료인가요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 문서 3종 전환, 세무 계산 3종, 품목 10개까지, 전자 직인, 인쇄·PDF 저장, JSON 백업·복원까지 모두 무료입니다. 회원가입과 결제가 없습니다." } },
     { "@type": "Question", "name": "부가세 별도·포함·3.3% 중 무엇을 골라야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "일반과세자로 세금계산서를 발행한다면 '부가세 10% 별도', 간이과세자이거나 소비자에게 총액으로 견적한다면 '부가세 포함', 사업소득으로 원천징수되는 프리랜서라면 '3.3% 원천징수'를 고르세요." } },
     { "@type": "Question", "name": "3.3% 원천징수는 어떻게 계산되나요?", "acceptedAnswer": { "@type": "Answer", "text": "소득세 3%와 지방소득세(소득세의 10%인 0.3%)를 합친 3.3%입니다. 100만원이면 소득세 30,000원, 지방소득세 3,000원을 빼고 967,000원을 받습니다. 원 미만은 버립니다." } },
@@ -243,17 +244,17 @@
           <a class="btn btn--primary btn--block" href="studio.html">지금 만들기</a>
         </article>
         <article class="plan plan--pro">
-          <h3>프로 <span class="plan__badge">오픈 준비 중</span></h3>
-          <p class="plan__price">맞춤 견적</p>
+          <h3>프로 <span class="plan__badge">크몽</span></h3>
+          <p class="plan__price">19,000원부터</p>
           <ul>
             <li>회사 전용 양식(로고·색·항목 고정)</li>
             <li>품목 무제한 · 자주 쓰는 세트 저장</li>
             <li>엑셀·거래처 목록 연결 세팅</li>
             <li>정기 청구 자동화 세팅</li>
-            <li>크몽 상점 연계 안내</li>
+            <li>STANDARD 19,000 · DELUXE 39,000 · PREMIUM 69,000원</li>
           </ul>
-          <button type="button" class="btn btn--ghost btn--block" id="proWaitBtn">오픈 준비 중</button>
-          <p class="plan__note">판매 채널 심사 전이라 결제 버튼 없이 준비 중으로만 표기합니다.</p>
+          <a class="btn btn--primary btn--block" href="https://kmong.com/gig/888328" target="_blank" rel="noopener noreferrer">크몽에서 맞춤 세팅 주문하기</a>
+          <p class="plan__note">주문·결제·환불은 크몽에서 진행됩니다. 무료 기능은 지금처럼 그대로 쓸 수 있습니다.</p>
         </article>
       </div>
     </div>
@@ -265,6 +266,10 @@
         <p class="eyebrow">자주 묻는 질문</p>
         <h2>궁금한 것들</h2>
       </header>
+      <details class="faq">
+        <summary>프로 맞춤 세팅은 어디서 주문하나요?</summary>
+        <p>크몽에서 주문할 수 있습니다(STANDARD 19,000원부터). 무료 생성기는 지금처럼 쓰시고, 회사 전용 양식·엑셀 연동·정기 청구 자동화 세팅이 필요할 때만 주문하시면 됩니다. 주문·결제·환불은 크몽에서 진행됩니다.</p>
+      </details>
       <details class="faq">
         <summary>정말 무료인가요?</summary>
         <p>네. 문서 3종, 세무 계산 3종, 품목 10개, 전자 직인, 인쇄·PDF, JSON 백업까지 모두 무료입니다. 회원가입과 결제가 없습니다.</p>
