@@ -189,6 +189,7 @@ details.more[open] summary::before{content:"－ "}
 .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
 .metric .mk{font-size:12.5px;color:var(--ink-3);font-weight:600;margin:0 0 5px}
 .metric .mv{font-size:19px;font-weight:800;letter-spacing:-0.03em;margin:0;font-variant-numeric:tabular-nums}
+.metric .mv small{font-size:12.5px;font-weight:700;margin-left:2px;letter-spacing:0}
 .metric .ms{font-size:12px;color:var(--ink-3);margin:3px 0 0}
 .metric.ok{background:var(--green-bg);border-color:#bbf7d0}
 .metric.ok .mv{color:var(--green)}
@@ -548,7 +549,7 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
           <td class="num">3,344만</td>
           <td class="num">334.5만<br><small>90% 저감</small></td>
           <td class="num">9회<br><small>45회차</small></td>
-          <td>총 31.4㎡ 중 15.7 지분, 현황이 도로입니다. 가압류 2건·공유자가 등기 주요정보에 있고, 단독 사용·처분이 어렵습니다.</td>
+          <td>총 31.4㎡ 중 15.7 지분, 현황이 도로입니다. 등기 주요정보에 가압류와 공유자 관련 기재가 있고, 단독 사용·처분이 어렵습니다.</td>
           <td><button class="exbtn" type="button" data-appr="33441000" data-min="3345000" data-tax="4.6" data-repair="0">계산</button></td>
         </tr>
         <tr>
@@ -893,9 +894,9 @@ function render(){
 
     '<div class="metrics">' +
       '<div class="metric ' + (r.marginRate >= 15 ? 'ok' : (r.marginRate >= 10 ? 'hit' : 'bad')) + '"><p class="mk">안전마진율</p><p class="mv">' + pct(r.marginRate) + '</p><p class="ms">처분가 대비</p></div>' +
-      '<div class="metric ' + (r.bid <= r.bep ? 'ok' : 'bad') + '"><p class="mk">손익분기 낙찰가</p><p class="mv">' + won(r.bep) + '</p><p class="ms">이 가격 넘으면 이익 0</p></div>' +
+      '<div class="metric ' + (r.bid <= r.bep ? 'ok' : 'bad') + '"><p class="mk">손익분기 낙찰가</p><p class="mv">' + won(r.bep) + '<small>원</small></p><p class="ms">이 가격 넘으면 이익 0</p></div>' +
       '<div class="metric"><p class="mk">감정가 대비 낙찰률</p><p class="mv">' + pct(r.bidVsAppr) + '</p><p class="ms">감정 ' + won(r.appr) + '원</p></div>' +
-      '<div class="metric"><p class="mk">목표 ' + (Math.round(o.target * 10) / 10) + '% 최대 입찰가</p><p class="mv">' + won(r.maxBid) + '</p><p class="ms">여기까지만 쓰기</p></div>' +
+      '<div class="metric"><p class="mk">목표 ' + (Math.round(o.target * 10) / 10) + '% 최대 입찰가</p><p class="mv">' + won(r.maxBid) + '<small>원</small></p><p class="ms">여기까지만 쓰기</p></div>' +
     '</div>' +
 
     '<h3>낙찰가를 올리면 어떻게 되나</h3>' +
