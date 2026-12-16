@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소액 경매·공매 안전마진 계산기 (온비드 공매 권리 함정 체크) | 무료</title>
+<meta name="description" content="감정평가금액·최저입찰가·예상 시세·취득세·명도·수리비를 넣으면 소액 경매·온비드 공매의 실제 안전마진(금액·%)과 손익분기 낙찰가가 바로 나옵니다. 등기·임차인 보증금 인수·농지 자격·지분물건 등 권리 함정 체크리스트와 2026년 12월 온비드 실측 사례 5건 포함. 회원가입 없이 무료.">
+<meta name="keywords" content="온비드 공매, 소액 경매, 안전마진 계산기, 공매 물건 검색, 유찰 물건, 경매 권리분석, 취득세 계산, 농지취득자격증명, 지분물건, 배분요구, 공매예정가격">
+<meta name="author" content="AI Rich Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/auction-safety.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Rich Lab 무료 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/auction-safety.html">
+<meta property="og:title" content="소액 경매·공매 안전마진 계산기 | 권리 함정 체크">
+<meta property="og:description" content="최저입찰가 334만원대 온비드 유찰 물건이 정말 싼 걸까요? 세금·명도·수리까지 빼고 실제 남는 돈을 계산합니다.">
+<meta property="og:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="소액 경매·공매 안전마진 계산기 (온비드)">
+<meta name="twitter:description" content="유찰 9회 물건의 실제 안전마진과 손익분기 낙찰가를 30초에 계산.">
+<meta name="twitter:image" content="https://heebumk-spec.github.io/kr-money-tools/og-image.png">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext y='72' x='50' font-size='58' text-anchor='middle'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "소액 경매·공매 안전마진·권리 함정 체크 계산기",
+      "url": "https://heebumk-spec.github.io/kr-money-tools/auction-safety.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "description": "감정평가금액·최저입찰가(공매예정가격)·예상 처분가·취득세·등기·명도·수리·금융비용을 반영해 소액 경매·온비드 공매의 안전마진과 손익분기 낙찰가, 목표 마진별 최대 입찰가를 계산하는 무료 웹 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "AI Rich Lab", "url": "https://blog.naver.com/heebumk" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "무료 계산기", "item": "https://heebumk-spec.github.io/kr-money-tools/" },
+        { "@type": "ListItem", "position": 2, "name": "경매·공매 안전마진", "item": "https://heebumk-spec.github.io/kr-money-tools/auction-safety.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "온비드 공매는 로그인 없이 물건을 볼 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "볼 수 있습니다. 2026년 12월 16일 확인 기준으로 온비드 조건검색과 물건 상세는 로그인 없이 열립니다. 목록에서 재산유형·용도·감정평가금액·최저입찰가격·유찰횟수·회차·입찰기간이 보이고, 상세에서는 면적·감정평가기관·임대차 정보·등기사항증명서 주요정보(권리종류·설정일자·설정금액)·공고문·이전 입찰내역까지 확인됩니다. 다만 실제 입찰은 회원가입과 전자서명 인증서 등록이 필요하고, 배분요구·채권신고 현황과 공매재산명세서는 입찰서 제출 시작 7일 전부터 공개됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "유찰이 여러 번 된 물건은 왜 싸게 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "회차가 쌓일수록 공매예정가격이 떨어지기 때문입니다. 온비드 상세의 입찰일정을 보면 같은 물건이 036회 3,344만원 → 044회 669만원 → 045회 334만원처럼 회차마다 내려가고, 뒤로 갈수록 저감 폭이 커집니다. 싸진 이유는 대개 권리·현황·처분 난이도이므로, 값이 싼 것 자체를 기회로 보지 말고 왜 아무도 입찰하지 않았는지를 먼저 확인해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "낙찰받으면 잔금은 언제까지 내야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "온비드 압류재산 공매공고문 기준으로 낙찰가격 3,000만원 이상이면 매각결정기일로부터 30일 이내, 3,000만원 미만이면 7일 이내에 일시납부해야 합니다. 입찰 전에 공매예정가격의 10%를 공매보증금으로 현금 납부해야 하고, 물건에 따라 전자보증서 사용이 불가능할 수 있습니다. 대금을 기한 안에 내지 못하면 공매보증금이 반환되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "임차인 보증금을 낙찰자가 떠안는 경우가 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "있습니다. 공고문은 주거용·상가건물에서 등기사항증명서상 최선순위 권리자보다 먼저 대항요건을 갖춘 임차인이 있으면 매수인이 매수대금과 별도로 임차보증금을 인수할 수 있다고 안내합니다. 임차인이 배분요구 종기까지 배분요구를 하면 배당으로 처리되지만, 하지 않으면 인수될 수 있습니다. 온비드의 임대차 정보 표는 감정평가서·배분요구서 기준이라 누락될 수 있으므로 공매재산명세서와 등기부를 함께 봐야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지분물건은 무엇이 위험한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공유물의 지분만 사는 것이어서 다른 공유자의 동의 없이 단독으로 처분·개발하기 어렵고, 공고문상 공유자는 매각결정기일 전까지 우선매수 신청을 할 수 있어 최고가로 입찰해도 매각되지 않을 수 있습니다. 실제로 온비드에는 도로 15.7㎡ 지분(총 31.4㎡의 15.7 지분)처럼 단독 사용이 어려운 물건이 90% 저감 상태로 반복 유찰되고 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "농지와 임야는 무엇을 준비해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "전·답·과수원 같은 농지는 농지법에 따라 농지취득자격증명을 발급받을 수 있는 사람만 소유권이전등기를 받을 수 있고, 공고문도 매각결정기일 전까지 증명서류를 내지 않으면 매각불허가 될 수 있다고 안내합니다. 임야는 자격증명은 필요 없지만 취득세가 4.6%이고 개발행위 제한·진입로·경계 확인이 필요합니다. 농지 매매 취득세는 3.4%입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#111827; --ink-2:#4b5563; --ink-3:#6b7280;
+  --line:#e5e7eb; --brand:#0f172a; --brand-2:#1d4ed8; --accent:#0e7490;
+  --green:#047857; --green-bg:#ecfdf5; --amber:#b45309; --amber-bg:#fffbeb;
+  --red:#b91c1c; --red-bg:#fef2f2; --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.sitenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 0;flex-wrap:wrap}
+.sitenav-brand{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.sitenav-brand span{font-weight:600;color:var(--ink-3);font-size:11.5px;margin-left:4px}
+.sitenav-links{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.sitenav-links a{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.sitenav-links a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sitenav-links a:hover{text-decoration:none;border-color:#cbd5e1}
+
+header{padding:24px 0 16px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin:0 0 8px}
+h1{font-size:clamp(23px,6.2vw,30px);line-height:1.32;margin:0 0 10px;font-weight:800;letter-spacing:-0.035em}
+.lead{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.badge{font-size:12px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.badge.live{color:var(--green);border-color:#a7f3d0;background:var(--green-bg)}
+
+.notice{border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.6;margin:0 0 14px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.notice b{color:var(--ink)}
+.notice.aff{background:#f0f9ff;border-color:#bae6fd;color:#075985}
+.notice.aff a{color:#0369a1;font-weight:700}
+.notice.warn{background:var(--amber-bg);border-color:#fde68a;color:#78350f}
+.notice.info{background:#f8fafc}
+.notice.small{font-size:12px;padding:10px 12px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:800;letter-spacing:-0.02em}
+.card .sub{margin:0 0 16px;color:var(--ink-3);font-size:13.5px}
+.card h3{font-size:14.5px;margin:20px 0 8px;font-weight:800;letter-spacing:-0.02em}
+.card h3:first-of-type{margin-top:4px}
+
+.field{margin:0 0 14px}
+.field:last-child{margin-bottom:0}
+.field label,.field .label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.field .hint{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:-3px;margin-bottom:7px}
+.inputwrap{position:relative;display:flex;align-items:center}
+.inputwrap input{
+  width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--ink);
+  padding:13px 54px 13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+  min-height:52px;text-align:right;
+}
+.inputwrap select{
+  width:100%;font:inherit;font-size:15.5px;font-weight:600;padding:13px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:#fff;min-height:52px;appearance:none;
+}
+.inputwrap input:focus,.inputwrap select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.unit{position:absolute;right:14px;font-size:13.5px;font-weight:700;color:var(--ink-3);pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#f3f4f6;border:1px solid transparent;border-radius:999px;padding:7px 11px;cursor:pointer;min-height:34px}
+.chip:hover{background:#e5e7eb}
+details.more{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+details.more summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink-2);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ ";color:var(--ink-3)}
+details.more[open] summary::before{content:"－ "}
+
+.result{background:linear-gradient(165deg,#0f172a,#1e293b);color:#fff;border-radius:var(--radius);padding:20px;margin:14px 0}
+.result .rlabel{font-size:13px;font-weight:600;color:#cbd5e1;margin:0 0 6px}
+.result .rnum{font-size:clamp(29px,8.6vw,38px);font-weight:800;letter-spacing:-0.04em;line-height:1.12;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.result .rnum small{font-size:17px;font-weight:700;margin-left:2px}
+.result .rsub{font-size:13.5px;color:#cbd5e1;margin:0}
+.result.warn{background:linear-gradient(165deg,#7f1d1d,#991b1b)}
+.result.ok{background:linear-gradient(165deg,#065f46,#047857)}
+.result.mid{background:linear-gradient(165deg,#78350f,#92400e)}
+
+.verdict{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px;margin:0 0 10px}
+.verdict.ok{background:#a7f3d0;color:#065f46}
+.verdict.mid{background:#fde68a;color:#78350f}
+.verdict.bad{background:#fecaca;color:#7f1d1d}
+
+.break{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.break li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.break li:last-child{border-bottom:0}
+.break .k{color:var(--ink-2)}
+.break .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.break .v.pos{color:var(--green)}
+.break .v.neg{color:var(--red)}
+.break li.total{border-top:2px solid var(--ink);border-bottom:0;margin-top:2px;padding-top:13px;font-size:15px}
+.break li.total .k{color:var(--ink);font-weight:800}
+.break li.total .v{font-size:17px}
+.break li.sub .k{padding-left:10px;color:var(--ink-3);font-size:13px}
+.break li.sub .v{color:var(--ink-2);font-size:13px}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.metric .mk{font-size:12.5px;color:var(--ink-3);font-weight:600;margin:0 0 5px}
+.metric .mv{font-size:19px;font-weight:800;letter-spacing:-0.03em;margin:0;font-variant-numeric:tabular-nums}
+.metric .ms{font-size:12px;color:var(--ink-3);margin:3px 0 0}
+.metric.ok{background:var(--green-bg);border-color:#bbf7d0}
+.metric.ok .mv{color:var(--green)}
+.metric.hit{background:var(--amber-bg);border-color:#fde68a}
+.metric.hit .mv{color:var(--amber)}
+.metric.bad{background:var(--red-bg);border-color:#fecaca}
+.metric.bad .mv{color:var(--red)}
+
+.note{font-size:13px;color:var(--ink-2);background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.note strong{color:var(--ink)}
+.note.amber{background:var(--amber-bg);border-color:#fde68a}
+.note.red{background:var(--red-bg);border-color:#fecaca;color:#7f1d1d}
+.note.green{background:var(--green-bg);border-color:#bbf7d0;color:#065f46}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin:3px 0}
+
+.actions{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.btn{flex:1;min-width:130px;appearance:none;font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:13px 10px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.scorebar{height:12px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:12px 0 6px}
+.scorebar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#b91c1c,#f59e0b 45%,#047857);transition:width .2s}
+.scoreline{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-3);font-weight:600;margin:0}
+
+.chk{list-style:none;margin:0;padding:0}
+.chk-group{margin:18px 0 0}
+.chk-group h4{font-size:13px;font-weight:800;color:var(--ink-3);letter-spacing:.02em;margin:0 0 8px;text-transform:none}
+.chk-item{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:0 0 8px;background:#fff;transition:.15s}
+.chk-item label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk-item input[type=checkbox]{appearance:none;flex:0 0 auto;width:22px;height:22px;border:2px solid #cbd5e1;border-radius:7px;margin:1px 0 0;background:#fff;cursor:pointer;position:relative}
+.chk-item input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+.chk-item input[type=checkbox]:checked::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:14px;font-weight:900;line-height:18px;text-align:center}
+.chk-item.on{border-color:#a7f3d0;background:var(--green-bg)}
+.chk-item.off.critical{border-color:#fecaca;background:var(--red-bg)}
+.chk-title{display:block;font-size:14px;font-weight:700;line-height:1.45}
+.chk-why{display:block;font-size:12.5px;color:var(--ink-3);margin-top:4px;line-height:1.55}
+.lvl{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+.lvl.c{background:#fee2e2;color:#991b1b}
+.lvl.m{background:#fef3c7;color:#92400e}
+.lvl.n{background:#e0f2fe;color:#075985}
+
+.cta{background:#0f172a;color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.cta .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#a5b4fc;letter-spacing:.02em;margin-bottom:8px}
+.cta h2{font-size:19px;margin:0 0 8px;font-weight:800;letter-spacing:-0.03em;color:#fff}
+.cta p{margin:0 0 14px;font-size:14px;color:#cbd5e1}
+.cta .buy{display:block;background:#facc15;color:#1c1917;text-align:center;font-weight:800;font-size:15.5px;border-radius:12px;padding:15px 12px;min-height:52px;transition:.15s}
+.cta .buy:hover{background:#fde047;text-decoration:none}
+.cta .alt{display:block;text-align:center;color:#cbd5e1;font-size:13.5px;margin-top:11px;text-decoration:underline;text-underline-offset:3px}
+.cta .fine{font-size:11.5px;color:#94a3b8;margin:12px 0 0;line-height:1.5}
+
+.faq{margin:26px 0 0}
+.faq h2{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin:0 0 12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;line-height:1.5}
+.faq p{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 0}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--ink-3);font-weight:700;font-size:12.5px;background:#f9fafb}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.hi td{background:#f0f9ff}
+.tbl td b{font-weight:800}
+.exbtn{appearance:none;font:inherit;font-size:12px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:6px 9px;cursor:pointer;white-space:nowrap}
+.exbtn:hover{background:#dbeafe}
+.steps{counter-reset:s;list-style:none;margin:8px 0 0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 34px;font-size:14px;color:var(--ink-2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800;text-align:center;line-height:23px}
+.steps li b{color:var(--ink)}
+
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.toolgrid a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.35}
+.toolgrid a small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;margin-top:3px}
+.toolgrid a[aria-current="page"]{border-color:var(--brand);background:#0f172a;color:#fff}
+.toolgrid a[aria-current="page"] small{color:#cbd5e1}
+.toolgrid a:hover{border-color:#cbd5e1;text-decoration:none}
+
+footer{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.7}
+footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.footlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.footlinks a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none}
+.disclaimer{font-size:12px;color:var(--ink-3);margin:10px 0 0}
+@media (max-width:420px){
+  .row2{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr}
+  .wrap{padding:0 14px 56px}
+  .toolgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="sitenav" aria-label="무료 계산기 11종 이동">
+  <a class="sitenav-brand" href="./">AI Rich Lab <span>무료 계산기 11종</span></a>
+  <div class="sitenav-links">
+      <a href="./index.html">월세·N잡</a>
+      <a href="./dividend-tax.html">배당·양도세</a>
+      <a href="./seller-margin.html">셀러 마진</a>
+      <a href="./salary.html">연봉 실수령</a>
+      <a href="./severance.html">퇴직금</a>
+      <a href="./unemployment.html">실업급여</a>
+      <a href="./loan-dsr.html">DSR·취득세</a>
+      <a href="./rent-vs-jeonse.html">전세vs월세</a>
+      <a href="./supplement-check.html">영양제 가성비</a>
+      <a href="./auction-safety.html" aria-current="page">경매·공매</a>
+      <a href="./saju-2027.html">2027 만세력</a>
+  </div>
+</nav>
+
+<header>
+  <p class="eyebrow">온비드 공매 · 법원경매 · 소자본</p>
+  <h1>소액 경매·공매<br>안전마진 &amp; 권리 함정 체크</h1>
+  <p class="lead">최저입찰가 334만원짜리 45회차 물건이 정말 싼 걸까요? 취득세·명도·수리·금융비용까지 다 빼고 <b>실제로 남는 돈</b>을 계산하고, 입찰 전에 반드시 봐야 하는 권리 함정 12개를 같이 점검합니다.</p>
+  <div class="badges">
+    <span class="badge live">계산은 내 브라우저에서만</span>
+    <span class="badge">회원가입 없음</span>
+    <span class="badge">온비드 공고문·공개 정보 기준</span>
+  </div>
+</header>
+
+<div class="notice warn">
+  <b>참고용 1차 필터입니다.</b> 이 계산기와 사례는 공적장부·공개 공고문 기준의 1차 점검 도구이고, 법률·세무·감정 자문이 아닙니다. 실제 입찰 전 등기사항증명서·토지이용계획·건축물대장·공매재산명세서와 현장 확인이 필요합니다.
+</div>
+
+<!-- ================= 1. 입력 ================= -->
+<section class="card" id="calc">
+  <h2>1. 숫자 넣기</h2>
+  <p class="sub">기본값은 아래 사례 2번(제주 도시형생활주택, 최저입찰가 4,280만원)입니다. 감정가와 최저입찰가는 온비드 물건 상세에서 그대로 옮겨 적으면 됩니다. 나머지 비용은 모르면 기본값으로 두고 나중에 조정하세요.</p>
+
+  <h3>물건 정보</h3>
+  <div class="row2">
+    <div class="field">
+      <label for="aAppr">감정평가금액</label>
+      <div class="inputwrap"><input id="aAppr" type="text" inputmode="numeric" value="54,900,000"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="aMin">최저입찰가(공매예정가격)</label>
+      <div class="inputwrap"><input id="aMin" type="text" inputmode="numeric" value="42,800,000"><span class="unit">원</span></div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label for="aBid">내 예상 낙찰가</label>
+      <span class="hint">최저입찰가 이상 최고가 낙찰입니다. 경쟁을 예상해 올려보세요.</span>
+      <div class="inputwrap"><input id="aBid" type="text" inputmode="numeric" value="42,800,000"><span class="unit">원</span></div>
+      <div class="chips">
+        <button class="chip" type="button" data-bid="min">최저입찰가</button>
+        <button class="chip" type="button" data-bid="p10">+10%</button>
+        <button class="chip" type="button" data-bid="p20">+20%</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="aSale">예상 처분가(급매 시세)</label>
+      <span class="hint">실거래가가 아니라 ‘지금 급하게 팔 때 받을 수 있는 금액’으로 잡으세요. 아래 사례 버튼을 누르면 감정가의 90%가 임시로 들어가니 실제 시세로 바꿔야 합니다.</span>
+      <div class="inputwrap"><input id="aSale" type="text" inputmode="numeric" value="58,000,000"><span class="unit">원</span></div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label for="aTax">취득세 등 총세율</label>
+      <div class="inputwrap">
+        <select id="aTax">
+          <option value="1.1" selected>주택 6억 이하 · 85㎡ 이하 (1.1%)</option>
+          <option value="1.3">주택 6억 이하 · 85㎡ 초과 (1.3%)</option>
+          <option value="2.2">주택 6억 초과~9억 · 85㎡ 이하 (2.2%)</option>
+          <option value="3.5">주택 9억 초과 · 85㎡ 초과 (3.5%)</option>
+          <option value="4.6">상가·업무용 오피스텔·토지·임야 (4.6%)</option>
+          <option value="3.4">농지 매매 (3.4%)</option>
+          <option value="8.4">다주택 중과 8% (8.4%)</option>
+          <option value="custom">직접입력</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" id="taxCustomWrap" style="display:none">
+      <label for="aTaxCustom">총세율 직접입력</label>
+      <div class="inputwrap"><input id="aTaxCustom" type="text" inputmode="decimal" value="4.6"><span class="unit">%</span></div>
+    </div>
+  </div>
+  <p class="hint" style="margin:-6px 0 14px;font-size:12px;color:var(--ink-3)">주거용 오피스텔·도시형생활주택은 주택 세율입니다. 취득세 본세 + 지방교육세 + 농어촌특별세를 합친 실효 세율이며, 생애최초 감면·조례 조정은 반영하지 않습니다.</p>
+
+  <h3>부대비용</h3>
+  <div class="row2">
+    <div class="field">
+      <label for="aReg">등기·법무 비용</label>
+      <div class="inputwrap"><input id="aReg" type="text" inputmode="numeric" value="400,000"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="aMove">명도 비용</label>
+      <div class="inputwrap">
+        <select id="aMove">
+          <option value="0">공실 · 명도 불필요 (0원)</option>
+          <option value="1500000" selected>임차인 협의 퇴거 (150만원)</option>
+          <option value="4000000">소송·강제집행 필요 (400만원)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label for="aRepair">수리·원상복구·폐기물</label>
+      <span class="hint">공고문상 폐기물(지하매몰 포함) 처리비는 매수인 부담입니다.</span>
+      <div class="inputwrap"><input id="aRepair" type="text" inputmode="numeric" value="2,000,000"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="aBroker">매도 중개·부대비율</label>
+      <div class="inputwrap"><input id="aBroker" type="text" inputmode="decimal" value="0.4"><span class="unit">%</span></div>
+    </div>
+  </div>
+
+  <details class="more">
+    <summary>자금(금융) 비용 넣기 — 대출·기간</summary>
+    <div class="row2" style="margin-top:12px">
+      <div class="field">
+        <label for="aRate">연 이자율</label>
+        <div class="inputwrap"><input id="aRate" type="text" inputmode="decimal" value="0"><span class="unit">%</span></div>
+      </div>
+      <div class="field">
+        <label for="aMonth">보유 기간</label>
+        <div class="inputwrap"><input id="aMonth" type="text" inputmode="numeric" value="6"><span class="unit">개월</span></div>
+      </div>
+    </div>
+    <p class="hint" style="font-size:12px">자금비용 = 낙찰가 × 연이자율 × 보유개월 ÷ 12. 자기자금만 쓰면 0%로 두세요.</p>
+  </details>
+
+  <details class="more">
+    <summary>목표 마진 조정 — 최대 입찰가 계산</summary>
+    <div class="field" style="margin-top:12px">
+      <label for="aTarget">목표 안전마진율</label>
+      <div class="inputwrap"><input id="aTarget" type="text" inputmode="decimal" value="15"><span class="unit">%</span></div>
+    </div>
+    <p class="hint" style="font-size:12px">이 마진을 지키려면 얼마까지만 입찰해야 하는지 계산합니다. 소액 공매는 20% 이상을 권합니다.</p>
+  </details>
+</section>
+
+<!-- ================= 2. 결과 ================= -->
+<section id="out" aria-live="polite"></section>
+
+<!-- ================= 3. 체크리스트 ================= -->
+<section class="card" id="check">
+  <h2>3. 권리 함정 체크리스트</h2>
+  <p class="sub">‘확인했다’에 체크하세요. 체크하지 않은 항목은 감점되고, 치명 항목이 남아 있으면 계산 결과와 상관없이 <b>입찰 보류</b>로 표시됩니다.</p>
+
+  <div class="scorebar"><span id="scoreFill" style="width:0%"></span></div>
+  <p class="scoreline"><span id="scoreText">0 / 100</span><span id="scoreSub">항목을 확인하면 점수가 올라갑니다</span></p>
+
+  <div class="chk-group">
+    <h4>권리 — 여기서 대부분이 갈립니다</h4>
+    <ul class="chk">
+      <li class="chk-item" data-lvl="c" data-w="20">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl c">치명</span>등기사항증명서로 최선순위 권리와 말소 여부를 확인했다</span>
+          <span class="chk-why">온비드 상세의 ‘등기사항증명서 주요정보’는 공매 의뢰 시점 스냅샷이라 그 뒤에 붙은 권리가 빠져 있을 수 있습니다. 상세 화면의 <b>등기열람</b> 또는 인터넷등기소에서 현재 등기부를 직접 봐야 합니다.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="c" data-w="20">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl c">치명</span>대항력 있는 임차인과 보증금 인수 여부를 확인했다</span>
+          <span class="chk-why">공고문은 최선순위 권리자보다 먼저 대항요건을 갖춘 임차인이 있으면 낙찰자가 보증금을 별도 인수할 수 있다고 안내합니다. 상세의 ‘임대차 정보’는 감정평가서·배분요구서 기준이라 누락될 수 있어, <b>공매재산명세서</b>(입찰 시작 7일 전부터 공개)를 따로 봐야 합니다.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="c" data-w="20">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl c">치명</span>점유자·현황을 확인했다 (명도 책임은 매수자)</span>
+          <span class="chk-why">공고문에 “부동산 명도책임은 매수인 부담”으로 명시됩니다. 상세의 ‘점유관계’ 표가 비어 있어도 현장에 사람·적치물이 있을 수 있으니 답사와 이웃·관리사무소 확인이 필요합니다.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="m" data-w="10">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl m">중대</span>배분요구 종기를 확인했다</span>
+          <span class="chk-why">배분요구 종기(상세 화면에 날짜 표시)까지 배분요구를 하지 않은 채권은 낙찰자가 떠안을 수 있습니다. 종기가 이미 지난 물건은 인수 위험을 전제로 가격을 낮춰 잡아야 합니다.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="m" data-w="10">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl m">중대</span>지분물건 여부와 공유자 우선매수를 확인했다</span>
+          <span class="chk-why">공유물 지분은 단독 처분·개발이 어렵고, 공유자는 매각결정기일 전까지 우선매수 신청을 할 수 있습니다. 목록의 <b>#지분물건</b> 표시와 상세 면적표의 지분(예: 31.4분의 15.7)을 보세요.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="m" data-w="10">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl m">중대</span>가압류·가처분·유치권 등 소송 리스크를 확인했다</span>
+          <span class="chk-why">등기 주요정보의 가압류·가처분, 공고문의 인수 권리 항목을 확인하세요. 유치권 신고가 있으면 명도와 별도로 공사대금 협상이 필요합니다.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <div class="chk-group">
+    <h4>공법·자격 — 모르면 낙찰 자체가 안 됩니다</h4>
+    <ul class="chk">
+      <li class="chk-item" data-lvl="m" data-w="10">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl m">중대</span>농지(전·답·과수원)면 농지취득자격증명을 준비했다</span>
+          <span class="chk-why">공고문은 자격을 증명하는 서류를 매각결정기일 전까지 내지 않으면 <b>매각불허</b>가 될 수 있다고 안내합니다. 자격이 없으면 아예 입찰하지 마세요.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="m" data-w="10">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl m">중대</span>토지이용계획·건축물대장(위반건축물)을 확인했다</span>
+          <span class="chk-why">토지이음에서 용도지역·행위제한을, 정부24에서 건축물대장의 위반건축물 표기를 확인하세요. 지목과 현황이 다르면(도로·구거·묘지 등) 활용도가 크게 떨어집니다.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <div class="chk-group">
+    <h4>물건·시세·자금</h4>
+    <ul class="chk">
+      <li class="chk-item" data-lvl="m" data-w="10">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl m">중대</span>감정가와 실제 시세를 따로 확인했다</span>
+          <span class="chk-why">감정평가는 2023~2024년에 이뤄진 경우도 많고, 유찰이 반복되면 감정가 자체가 시세보다 높습니다. 처분가 칸은 감정가가 아니라 실거래·급매 시세로 넣으세요.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="m" data-w="10">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl m">중대</span>잔대금 기한 안에 현금을 준비할 수 있다</span>
+          <span class="chk-why">낙찰가 3,000만원 미만은 매각결정기일부터 <b>7일</b>, 이상은 <b>30일</b> 안에 일시납부입니다. 소액 물건일수록 대금 기한이 짧습니다.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="n" data-w="5">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl n">보통</span>입찰보증금 10%를 현금으로 준비했다</span>
+          <span class="chk-why">공매보증은 공매예정가격의 10%입니다. 물건에 따라 전자보증서·보증금 대체서류가 불가능하니 상세의 ‘입찰방법’을 확인하세요.</span></span>
+        </label>
+      </li>
+      <li class="chk-item" data-lvl="n" data-w="5">
+        <label><input type="checkbox" class="chkbox">
+          <span class="chk-body"><span class="chk-title"><span class="lvl n">보통</span>출구 전략(매도·임대·자가)과 보유세를 계산했다</span>
+          <span class="chk-why">팔 사람이 없으면 안전마진은 종이 위 숫자입니다. 임대 수요·재산세·종합부동산세·양도세까지 보유 기간 기준으로 확인하세요.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <div id="checkVerdict" class="note" style="margin-top:16px">항목을 확인하면 판정이 여기에 표시됩니다.</div>
+</section>
+
+<!-- ================= 4. 사례 ================= -->
+<section class="card" id="cases">
+  <h2>4. 이번 주 실제 온비드 소액 공매 사례</h2>
+  <p class="sub">2026년 12월 16일 13시 온비드 조건검색 화면에서 확인한 그대로입니다(부동산 · 매각 · 최저입찰가 300만~2,000만원 · 유찰 2회 이상). 금액은 원 단위를 만원으로 줄였습니다.</p>
+
+  <div class="tblwrap">
+    <table class="tbl">
+      <thead>
+        <tr><th>물건 (물건관리번호)</th><th class="num">감정가</th><th class="num">최저입찰가</th><th class="num">유찰</th><th>이 물건에서 먼저 볼 것</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>서울 서대문구 홍은동 405-38</b><br>도로 15.7㎡ (지분)<br><small>2023-03192-005 · 압류재산</small></td>
+          <td class="num">3,344만</td>
+          <td class="num">334.5만<br><small>90% 저감</small></td>
+          <td class="num">9회<br><small>45회차</small></td>
+          <td>총 31.4㎡ 중 15.7 지분, 현황이 도로입니다. 가압류 2건·공유자가 등기 주요정보에 있고, 단독 사용·처분이 어렵습니다.</td>
+          <td><button class="exbtn" type="button" data-appr="33441000" data-min="3345000" data-tax="4.6" data-repair="0">계산</button></td>
+        </tr>
+        <tr>
+          <td><b>제주 서귀포시 중문동 2367-1</b><br>삼성홈스테이 제807호 도시형생활주택<br><small>2026-0900-048566 · 기타일반재산</small></td>
+          <td class="num">5,490만</td>
+          <td class="num">4,280만<br><small>22% 저감</small></td>
+          <td class="num">9회<br><small>4회차</small></td>
+          <td>같은 건물 여러 호실이 동시에 유찰 중입니다. 객실형 주거의 임대·관리 실체와 주택 세율(1.1%) 적용 여부를 확인하세요.</td>
+          <td><button class="exbtn" type="button" data-appr="54900000" data-min="42800000" data-tax="1.1" data-repair="2000000">계산</button></td>
+        </tr>
+        <tr>
+          <td><b>전남 해남군 계곡면 성진리 765-1</b><br>답 495㎡<br><small>2023-02840-005 · 압류재산</small></td>
+          <td class="num">891만</td>
+          <td class="num">445.5만<br><small>50% 저감</small></td>
+          <td class="num">5회<br><small>45회차</small></td>
+          <td>농지입니다. 농지취득자격증명이 없으면 매각불허가 될 수 있고, 취득세는 3.4%입니다.</td>
+          <td><button class="exbtn" type="button" data-appr="8910000" data-min="4455000" data-tax="3.4" data-repair="0">계산</button></td>
+        </tr>
+        <tr>
+          <td><b>부산 기장군 철마면 장전리 산180-81</b><br>임야 5,024㎡<br><small>2023-04134-002 · 압류재산</small></td>
+          <td class="num">1억 3,565만</td>
+          <td class="num">1,356.5만<br><small>90% 저감</small></td>
+          <td class="num">9회<br><small>45회차</small></td>
+          <td>넓은 임야가 감정가의 10%까지 내려왔습니다. 개발행위 제한·진입로·경계·공유 지분 여부가 가격의 이유입니다.</td>
+          <td><button class="exbtn" type="button" data-appr="135648000" data-min="13565000" data-tax="4.6" data-repair="0">계산</button></td>
+        </tr>
+        <tr>
+          <td><b>세종 연서면 와촌리 1084-14</b><br>임야 454㎡<br><small>2020-11444-008 · 압류재산</small></td>
+          <td class="num">6,265만</td>
+          <td class="num">626.6만<br><small>90% 저감</small></td>
+          <td class="num">9회<br><small>45회차</small></td>
+          <td>6년 넘게 45회차까지 돌고 있습니다. 90% 저감은 기회가 아니라 ‘아무도 안 산 이유’를 먼저 찾으라는 신호입니다.</td>
+          <td><button class="exbtn" type="button" data-appr="62652000" data-min="6266000" data-tax="4.6" data-repair="0">계산</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note amber">
+    <b>조회 시점 기준입니다.</b> 위 물건들의 입찰마감은 2026-12-16 16:00~17:00로, 지금은 이미 종료·변경됐을 수 있습니다. 사례는 ‘이런 물건이 이 가격에 나온다’는 감각용이고, 실제 물건은 아래 순서로 3분이면 다시 뽑을 수 있습니다.
+  </div>
+
+  <h3>온비드에서 같은 조건 물건 다시 뽑는 순서</h3>
+  <ol class="steps">
+    <li><b>onbid.co.kr</b> 접속 → 물건 → 물건검색 → 조건검색 (로그인 불필요)</li>
+    <li>물건유형 <b>부동산</b> · 처분방식 <b>매각</b> 선택</li>
+    <li>용도에서 <b>토지</b> 또는 <b>주거용건물</b> 선택</li>
+    <li>최저입찰가격 <b>직접입력</b> → 3,000,000 ~ 20,000,000원</li>
+    <li>유찰횟수 <b>직접입력</b> → 2 ~ (비우면 전체)</li>
+    <li>검색 후 목록에서 <b>#유찰 N회</b>·<b>#지분물건</b> 표시와 회차를 확인</li>
+    <li>물건 클릭 → 상세에서 <b>등기열람 · 임대차 정보 · 인도/인수 책임 · 이전 입찰내역 · 공고문</b> 순으로 읽기</li>
+  </ol>
+  <p class="hint" style="font-size:12.5px;margin:10px 0 0">이 조건으로 2026-12-16 조회 시 토지 413건, 주거용(최저입찰가 1,000만~5,000만원) 105건이 나왔습니다. 결과 건수는 매일 바뀝니다.</p>
+</section>
+
+<!-- ================= CTA (중간) ================= -->
+<div class="cta">
+  <span class="tag">매일 아침, 실제 물건으로</span>
+  <h2>온비드 소액 공매 실측 사례 받기</h2>
+  <p>감정가 대비 90% 떨어진 물건이 왜 아무도 안 샀는지, 그 물건의 등기·임대차·공고문에서 무엇이 걸리는지 실제 사례로 계속 정리합니다.</p>
+  <a class="buy" href="https://x.com/heebumk80" target="_blank" rel="noopener">X에서 사례 받기 →</a>
+  <a class="alt" href="https://airichlab.tistory.com" target="_blank" rel="noopener">티스토리에서 계산 사례 글로 보기</a>
+  <a class="alt" href="https://kmong.com/gig/869317" target="_blank" rel="noopener">내 조건으로 물건 필터·엑셀 시트 맞춤 제작 (크몽)</a>
+  <p class="fine">※ 본 페이지와 사례는 공적장부·공개 공고문 기준 참고 자료이며 법률·세무 자문이 아닙니다.</p>
+</div>
+
+<!-- ================= FAQ ================= -->
+<div class="faq">
+  <h2>자주 묻는 질문</h2>
+
+  <details>
+    <summary>온비드 공매는 로그인 없이 물건을 볼 수 있나요?</summary>
+    <p>볼 수 있습니다. 2026년 12월 16일 확인 기준으로 <b>조건검색 목록과 물건 상세</b>가 로그인 없이 열립니다. 목록에서 재산유형·용도·감정평가금액·최저입찰가격·유찰횟수·회차·입찰기간이 보이고, 상세에서는 면적·감정평가기관·임대차 정보·등기사항증명서 주요정보·공고문·이전 입찰내역까지 확인됩니다. 실제 <b>입찰</b>은 회원가입과 전자서명 인증서 등록이 필요하고, 배분요구·채권신고 현황과 공매재산명세서는 입찰서 제출 시작 7일 전부터 공개됩니다.</p>
+  </details>
+
+  <details>
+    <summary>유찰이 여러 번 된 물건은 왜 싸게 나오나요?</summary>
+    <p>회차가 쌓일수록 공매예정가격이 내려가기 때문입니다. 실제 한 물건(2023-03192-005)의 입찰일정은 036회 3,344만원 → 040회 2,006만원 → 043회 1,003만원 → 044회 669만원 → 045회 334만원으로, 뒤로 갈수록 저감 폭이 커집니다. 싸진 이유는 대개 권리·현황·처분 난이도이므로, 값이 싼 것 자체를 기회로 보지 말고 <b>왜 아무도 입찰하지 않았는지</b>를 먼저 확인해야 합니다.</p>
+  </details>
+
+  <details>
+    <summary>낙찰받으면 잔금은 언제까지 내야 하나요?</summary>
+    <p>공매공고문 기준으로 낙찰가격 <b>3,000만원 이상은 매각결정기일부터 30일 이내</b>, <b>3,000만원 미만은 7일 이내</b> 일시납부입니다. 입찰 전 공매예정가격의 <b>10%</b>를 공매보증으로 납부해야 하고, 물건에 따라 전자보증서가 불가능할 수 있습니다. 기한 안에 대금을 내지 못하면 공매보증금은 반환되지 않습니다.</p>
+  </details>
+
+  <details>
+    <summary>임차인 보증금을 낙찰자가 떠안는 경우가 있나요?</summary>
+    <p>있습니다. 공고문은 주거용·상가건물에서 등기사항증명서상 최선순위 권리자보다 먼저 대항요건을 갖춘 임차인이 있으면 매수인이 매수대금과 별도로 <b>임차보증금을 인수</b>할 수 있다고 안내합니다. 임차인이 배분요구 종기까지 배분요구를 하면 배당으로 처리되지만, 하지 않으면 인수될 수 있습니다. 온비드의 임대차 정보 표는 감정평가서·배분요구서 기준이라 누락될 수 있으므로 공매재산명세서와 등기부를 함께 봐야 합니다.</p>
+  </details>
+
+  <details>
+    <summary>지분물건은 무엇이 위험한가요?</summary>
+    <p>공유물의 지분만 사는 것이라 다른 공유자 동의 없이 단독 처분·개발이 어렵고, 공고문상 <b>공유자는 매각결정기일 전까지 우선매수 신청</b>을 할 수 있어 최고가로 입찰해도 매각되지 않을 수 있습니다. 실제로 도로 15.7㎡ 지분(총 31.4㎡의 15.7 지분) 물건이 90% 저감 상태로 45회차까지 유찰되고 있습니다.</p>
+  </details>
+
+  <details>
+    <summary>농지와 임야는 무엇을 준비해야 하나요?</summary>
+    <p>전·답·과수원 같은 <b>농지</b>는 농지법에 따라 농지취득자격증명을 발급받을 수 있는 사람만 소유권이전등기를 받을 수 있고, 공고문도 매각결정기일 전까지 증명서류를 내지 않으면 <b>매각불허</b>가 될 수 있다고 안내합니다. <b>임야</b>는 자격증명은 필요 없지만 취득세가 4.6%이고 개발행위 제한·진입로·경계 확인이 필요합니다. 농지 매매 취득세는 3.4%입니다.</p>
+  </details>
+
+  <details>
+    <summary>안전마진은 어떻게 계산하나요?</summary>
+    <p>안전마진 = 예상 처분가 − (낙찰가 + 취득세 등 + 등기·법무 + 명도 + 수리 + 자금비용 + 매도 비용)입니다. 안전마진율은 예상 처분가로 나눈 값입니다. 여기에 <b>손익분기 낙찰가</b>(마진이 0이 되는 낙찰가)와 <b>목표 마진 최대 입찰가</b>(목표 마진을 지키는 상한)를 함께 보여주므로, 경쟁이 붙을 때 어디서 멈출지 미리 정할 수 있습니다.</p>
+  </details>
+
+  <details>
+    <summary>이 계산기 결과만 보고 입찰해도 되나요?</summary>
+    <p>안 됩니다. 이 도구는 ‘숫자로 1차 거르기’용입니다. 권리(등기·임차인·유치권), 현황(점유·지목·위반건축물), 자격(농지), 자금(7일 vs 30일)은 숫자로 잡히지 않으므로 위 체크리스트와 공매재산명세서·현장 확인을 반드시 거치세요. 본 계산기와 사례는 법률·세무 자문이 아닙니다.</p>
+  </details>
+</div>
+
+<!-- ================= 기준 ================= -->
+<div class="faq">
+  <h2>계산에 쓴 기준값과 출처</h2>
+  <div class="tblwrap">
+    <table class="tbl">
+      <thead><tr><th>항목</th><th>기준</th><th>출처</th></tr></thead>
+      <tbody>
+        <tr><td>입찰보증금</td><td class="num">공매예정가격의 10%</td><td>온비드 공매공고문 · 입찰방법</td></tr>
+        <tr><td>잔대금 기한</td><td class="num">3,000만원 미만 7일 / 이상 30일</td><td>온비드 공매공고문 3항</td></tr>
+        <tr><td>명도 책임</td><td>매수인 부담</td><td>온비드 공매공고문 4항·상세 ‘인도/인수 책임’</td></tr>
+        <tr><td>농지 취득</td><td>농지취득자격증명 필요(미제출 시 매각불허 가능)</td><td>농지법 §8 · 온비드 공고문 16항</td></tr>
+        <tr><td>지분 공유자</td><td>매각결정기일 전 우선매수 신청 가능</td><td>국세징수법 §79 · 온비드 공고문 12항</td></tr>
+        <tr><td>취득세(주택 외)</td><td class="num">4% + 지방교육세 0.4% + 농특세 0.2% = 4.6%</td><td>지방세법 §11·§151, 농어촌특별세법 §5</td></tr>
+        <tr><td>취득세(주택)</td><td class="num">6억↓ 1.1~1.3% / 9억↑ 3.5%</td><td>지방세법 §11 ①8호</td></tr>
+        <tr><td>취득세(농지)</td><td class="num">3% + 0.2% + 0.2% = 3.4%</td><td>지방세법 §11 ①7호 가목</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footlinks" style="margin-top:14px">
+    <a href="https://www.onbid.co.kr/" target="_blank" rel="noopener">온비드 공매 물건검색</a>
+    <a href="https://www.iros.go.kr/" target="_blank" rel="noopener">인터넷등기소</a>
+    <a href="https://www.eum.go.kr/" target="_blank" rel="noopener">토지이음(토지이용계획)</a>
+    <a href="https://www.gov.kr/" target="_blank" rel="noopener">정부24(건축물대장)</a>
+    <a href="https://www.reb.or.kr/" target="_blank" rel="noopener">한국부동산원</a>
+  </div>
+  <p class="disclaimer">기준일 2026년 12월 16일. 온비드 공개 화면과 공매공고문, 지방세법 조문으로 만든 참고용 계산기입니다. 취득세는 감면·조례·주택 수에 따라 달라지고, 공매 조건은 물건·공고 회차마다 다릅니다. 계산 결과와 사례에 대한 법적 책임을 지지 않습니다. 입력한 값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
+</div>
+
+<footer>
+  <div class="footlinks">무료 계산기 11종</div>
+  <div class="toolgrid">
+    <a href="./index.html">월세 세액공제·N잡 3.3% 건보료<small>월세 환급액과 부업 건강보험료</small></a>
+    <a href="./dividend-tax.html">배당 실수령·해외주식 양도세<small>금융소득종합과세·양도세 22%</small></a>
+    <a href="./seller-margin.html">스마트스토어·쿠팡 셀러 마진·부가세<small>수수료 떼고 남는 돈</small></a>
+    <a href="./salary.html">2027 연봉 실수령액·4대보험<small>세전 연봉 → 통장에 찍히는 월급</small></a>
+    <a href="./severance.html">퇴직금·퇴직소득세 실수령<small>평균임금·환산급여·연분연승</small></a>
+    <a href="./unemployment.html">실업급여 수급액·기간<small>소정급여일수 120~270일</small></a>
+    <a href="./loan-dsr.html">주담대 DSR·월 상환액·취득세<small>스트레스 DSR·1~3% 취득세</small></a>
+    <a href="./rent-vs-jeonse.html">전세 vs 월세 손익분기<small>전세대출 이자 vs 월세−세액공제</small></a>
+    <a href="./supplement-check.html">영양제 1일 비용·함량 가성비<small>1,000mg당 단가 비교</small></a>
+    <a href="./auction-safety.html" aria-current="page">경매·공매 안전마진·권리 함정<small>유찰 물건 실속 계산</small></a>
+    <a href="./saju-2027.html">2027 무료 만세력·일간 오행<small>사주 4주와 정미년 세운 맛보기</small></a>
+  </div>
+  <p style="margin-top:14px"><b>만든 곳</b> AI Rich Lab · <a href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">blog.naver.com/heebumk</a> · <a href="https://x.com/heebumk80" target="_blank" rel="noopener">X @heebumk80</a> · <a href="https://airichlab.tistory.com" target="_blank" rel="noopener">티스토리</a> · <a href="https://github.com/heebumk-spec/kr-money-tools" target="_blank" rel="noopener">소스 보기</a></p>
+  <p class="disclaimer">ⓒ 2026 AI Rich Lab. 무료로 배포되는 계산기입니다.</p>
+</footer>
+
+</div>
+
+<script>
+/* ---------- 공통 ---------- */
+function won(n){
+  if (!isFinite(n)) return '—';
+  var neg = n < 0;
+  var s = Math.round(Math.abs(n)).toLocaleString('ko-KR');
+  return (neg ? '-' : '') + s;
+}
+function pct(n, d){
+  if (!isFinite(n)) return '—';
+  return (Math.round(n * 10) / 10).toFixed(1) + '%';
+}
+function num(id){
+  var el = document.getElementById(id);
+  if (!el) return 0;
+  var v = String(el.value).replace(/[^0-9.\-]/g, '');
+  var n = parseFloat(v);
+  return isFinite(n) ? n : 0;
+}
+function setVal(id, n){
+  var el = document.getElementById(id);
+  if (el) el.value = Math.round(n).toLocaleString('ko-KR');
+}
+function fmtInputs(){
+  ['aAppr','aMin','aBid','aSale','aReg','aRepair'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    var v = String(el.value).replace(/[^0-9]/g, '');
+    if (v === '') { el.value = ''; return; }
+    el.value = Number(v).toLocaleString('ko-KR');
+  });
+}
+
+/* ---------- 계산 ---------- */
+function taxRate(){
+  var sel = document.getElementById('aTax').value;
+  if (sel === 'custom') {
+    var c = num('aTaxCustom');
+    return isFinite(c) ? c / 100 : 0;
+  }
+  return parseFloat(sel) / 100;
+}
+
+function calc(o){
+  var C = o.bid;                    // 낙찰가
+  var A = o.appr;                   // 감정가
+  var B = o.minBid;                 // 최저입찰가
+  var D = o.sale;                   // 예상 처분가
+  var t = o.taxRate;
+  var f = o.rate / 100 * o.months / 12;   // 자금비율
+  var m = o.broker / 100;                 // 매도 비율
+  var fixed = o.reg + o.move + o.repair;  // 고정비
+
+  var tax = C * t;
+  var finance = C * f;
+  var sellCost = D * m;
+  var total = C + tax + fixed + finance + sellCost;
+  var margin = D - total;
+  var marginRate = D > 0 ? margin / D * 100 : NaN;
+
+  var bepDen = 1 + t + f;
+  var bep = bepDen !== 0 ? (D * (1 - m) - fixed) / bepDen : NaN;
+  var maxBid = bepDen !== 0 ? (D * (1 - m) * (1 - o.target / 100) - fixed) / bepDen : NaN;
+
+  return {
+    bid: C, appr: A, minBid: B, sale: D,
+    tax: tax, taxRate: t * 100, fixed: fixed, finance: finance, sellCost: sellCost,
+    total: total, margin: margin, marginRate: marginRate,
+    bep: bep, maxBid: maxBid,
+    bidVsAppr: A > 0 ? C / A * 100 : NaN,
+    bidVsMin: B > 0 ? (C / B - 1) * 100 : NaN,
+    fixedDetail: { reg: o.reg, move: o.move, repair: o.repair }
+  };
+}
+
+function readInputs(){
+  return {
+    appr: num('aAppr'),
+    minBid: num('aMin'),
+    bid: num('aBid'),
+    sale: num('aSale'),
+    taxRate: taxRate(),
+    reg: num('aReg'),
+    move: Number(document.getElementById('aMove').value) || 0,
+    repair: num('aRepair'),
+    broker: num('aBroker'),
+    rate: num('aRate'),
+    months: num('aMonth'),
+    target: num('aTarget')
+  };
+}
+
+/* ---------- 체크리스트 ---------- */
+function readChecks(){
+  var items = [].slice.call(document.querySelectorAll('.chk-item'));
+  var total = 0, got = 0, critMiss = [], midMiss = 0;
+  items.forEach(function(li){
+    var w = Number(li.getAttribute('data-w')) || 0;
+    var lvl = li.getAttribute('data-lvl');
+    var box = li.querySelector('.chkbox');
+    total += w;
+    if (box && box.checked) {
+      got += w;
+      li.classList.add('on'); li.classList.remove('off');
+    } else {
+      li.classList.add('off');
+      li.classList.remove('on');
+      if (lvl === 'c') li.classList.add('critical');
+      else li.classList.remove('critical');
+      if (lvl === 'c') critMiss.push(li.querySelector('.chk-title').textContent.replace(/^(치명|중대|보통)\s*/, '').trim());
+      if (lvl === 'm') midMiss++;
+    }
+  });
+  return { total: total, got: got, score: total ? Math.round(got / total * 100) : 0, critMiss: critMiss, midMiss: midMiss };
+}
+
+function verdictOf(r, ck){
+  if (ck.critMiss.length > 0) {
+    return { cls: 'bad', label: '입찰 보류', msg: '치명 항목 ' + ck.critMiss.length + '개가 아직 확인되지 않았습니다. 금액이 좋아도 이 항목이 남아 있으면 실제 비용이 계산 밖에서 발생합니다.' };
+  }
+  if (!isFinite(r.marginRate)) {
+    return { cls: 'mid', label: '입력 부족', msg: '예상 처분가를 넣으면 판정이 나옵니다.' };
+  }
+  if (r.margin < 0) {
+    return { cls: 'bad', label: '손실 구조', msg: '지금 조건으로는 비용이 처분가를 넘습니다. 낙찰가를 낮추거나 예상 처분가를 다시 확인하세요.' };
+  }
+  if (r.marginRate < 10) {
+    return { cls: 'bad', label: '위험', msg: '안전마진율 10% 미만입니다. 소액 공매는 명도·수리에서 예상 밖 비용이 붙기 쉬워 이 구간은 권하지 않습니다.' };
+  }
+  if (ck.midMiss > 0) {
+    return { cls: 'mid', label: '조건부', msg: '중대 항목 ' + ck.midMiss + '개가 남아 있습니다. 그것까지 확인하면 판정이 바뀔 수 있습니다.' };
+  }
+  if (r.marginRate < 15) {
+    return { cls: 'mid', label: '검토 가능(마진 얇음)', msg: '비용을 다 반영하면 15% 미만입니다. 보유 기간이 길어지면 자금비용에 잠식됩니다.' };
+  }
+  return { cls: 'ok', label: '검토 가능', msg: '숫자와 체크리스트를 모두 통과했습니다. 남은 것은 공매재산명세서와 현장 확인입니다.' };
+}
+
+/* ---------- 렌더 ---------- */
+function render(){
+  fmtInputs();
+  var o = readInputs();
+  var r = calc(o);
+  var ck = readChecks();
+  var v = verdictOf(r, ck);
+
+  var cls = v.cls === 'ok' ? 'ok' : (v.cls === 'bad' ? 'warn' : 'mid');
+  var sign = r.margin >= 0 ? '+' : '−';
+  var marginAbs = Math.abs(r.margin);
+
+  var bidRows = [0, 10, 20].map(function(up){
+    var b = r.minBid * (1 + up / 100);
+    var rr = calc(Object.assign({}, o, { bid: b }));
+    var on = Math.abs(b - r.bid) < 1 ? ' class="hi"' : '';
+    return '<tr' + on + '><td>' + won(b) + '원' + (up === 0 ? ' <small>(최저)</small>' : ' <small>(+' + up + '%)</small>') + '</td>' +
+      '<td class="num">' + (rr.margin >= 0 ? '+' : '−') + won(Math.abs(rr.margin)) + '</td>' +
+      '<td class="num">' + pct(rr.marginRate) + '</td></tr>';
+  }).join('');
+
+  var html =
+  '<div class="result ' + cls + '">' +
+    '<span class="verdict ' + (v.cls === 'ok' ? 'ok' : (v.cls === 'bad' ? 'bad' : 'mid')) + '">' + v.label + '</span>' +
+    '<p class="rlabel">세금·비용 다 빼고 실제로 남는 돈 (안전마진)</p>' +
+    '<p class="rnum">' + sign + won(marginAbs) + '<small>원</small></p>' +
+    '<p class="rsub">예상 처분가 ' + won(r.sale) + '원 대비 ' + pct(Math.abs(r.marginRate)) + (r.margin < 0 ? ' 손실' : ' 마진') + ' · 감정가의 ' + pct(r.bidVsAppr) + '에 낙찰 가정</p>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<h2>2. 어디에 얼마가 들어가는지</h2>' +
+    '<p class="sub">' + v.msg + '</p>' +
+    '<ul class="break">' +
+      '<li><span class="k">낙찰가</span><span class="v">' + won(r.bid) + '원</span></li>' +
+      '<li class="sub"><span class="k">최저입찰가 대비</span><span class="v">' + (r.bidVsMin >= 0 ? '+' : '') + pct(r.bidVsMin) + '</span></li>' +
+      '<li><span class="k">취득세 등 (' + (Math.round(r.taxRate * 100) / 100) + '%)</span><span class="v">' + won(r.tax) + '원</span></li>' +
+      '<li><span class="k">등기·법무 · 명도 · 수리</span><span class="v">' + won(r.fixed) + '원</span></li>' +
+      '<li class="sub"><span class="k">등기 ' + won(r.fixedDetail.reg) + ' · 명도 ' + won(r.fixedDetail.move) + ' · 수리 ' + won(r.fixedDetail.repair) + '</span><span class="v"></span></li>' +
+      '<li><span class="k">자금(금융) 비용</span><span class="v">' + won(r.finance) + '원</span></li>' +
+      '<li><span class="k">매도 중개·부대비</span><span class="v">' + won(r.sellCost) + '원</span></li>' +
+      '<li class="total"><span class="k">총 투입</span><span class="v">' + won(r.total) + '원</span></li>' +
+      '<li class="total"><span class="k">예상 처분가 − 총 투입</span><span class="v ' + (r.margin >= 0 ? 'pos' : 'neg') + '">' + (r.margin >= 0 ? '+' : '−') + won(marginAbs) + '원</span></li>' +
+    '</ul>' +
+
+    '<div class="metrics">' +
+      '<div class="metric ' + (r.marginRate >= 15 ? 'ok' : (r.marginRate >= 10 ? 'hit' : 'bad')) + '"><p class="mk">안전마진율</p><p class="mv">' + pct(r.marginRate) + '</p><p class="ms">처분가 대비</p></div>' +
+      '<div class="metric ' + (r.bid <= r.bep ? 'ok' : 'bad') + '"><p class="mk">손익분기 낙찰가</p><p class="mv">' + won(r.bep) + '</p><p class="ms">이 가격 넘으면 이익 0</p></div>' +
+      '<div class="metric"><p class="mk">감정가 대비 낙찰률</p><p class="mv">' + pct(r.bidVsAppr) + '</p><p class="ms">감정 ' + won(r.appr) + '원</p></div>' +
+      '<div class="metric"><p class="mk">목표 ' + (Math.round(o.target * 10) / 10) + '% 최대 입찰가</p><p class="mv">' + won(r.maxBid) + '</p><p class="ms">여기까지만 쓰기</p></div>' +
+    '</div>' +
+
+    '<h3>낙찰가를 올리면 어떻게 되나</h3>' +
+    '<div class="tblwrap"><table class="tbl">' +
+      '<thead><tr><th>낙찰가</th><th class="num">안전마진</th><th class="num">마진율</th></tr></thead>' +
+      '<tbody>' + bidRows + '</tbody></table></div>' +
+    '<p class="note small" style="font-size:12px">최저입찰가 기준 ±0/10/20% 시나리오입니다. 한 칸이라도 마이너스가 나오면 그 가격에서는 사면 안 된다는 뜻입니다.</p>' +
+
+    '<div class="actions">' +
+      '<button class="btn primary" type="button" id="copyBtn">결과 복사</button>' +
+      '<button class="btn" type="button" id="checkJump">체크리스트로 →</button>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="note ' + (ck.critMiss.length ? 'red' : (ck.score >= 90 ? 'green' : 'amber')) + '">' +
+    '<b>체크리스트 점수 ' + ck.score + ' / 100</b> — ' +
+    (ck.critMiss.length
+      ? '치명 항목 ' + ck.critMiss.length + '개 미확인: ' + ck.critMiss.join(' / ')
+      : '치명 항목은 모두 확인됐습니다.' + (ck.midMiss ? ' 중대 항목 ' + ck.midMiss + '개가 남았습니다.' : '')) +
+  '</div>';
+
+  document.getElementById('out').innerHTML = html;
+
+  var fill = document.getElementById('scoreFill');
+  if (fill) fill.style.width = ck.score + '%';
+  var st = document.getElementById('scoreText');
+  if (st) st.textContent = ck.score + ' / 100';
+  var ss = document.getElementById('scoreSub');
+  if (ss) ss.textContent = ck.critMiss.length ? ('치명 ' + ck.critMiss.length + '개 미확인') : (ck.score >= 90 ? '치명 항목 통과' : '중대·보통 항목 확인 중');
+
+  var cv = document.getElementById('checkVerdict');
+  if (cv) {
+    cv.className = 'note ' + (ck.critMiss.length ? 'red' : (v.cls === 'ok' ? 'green' : 'amber'));
+    cv.innerHTML = '<b>' + v.label + '</b> — ' + v.msg;
+  }
+
+  var cb = document.getElementById('copyBtn');
+  if (cb) cb.addEventListener('click', function(){ copyResult(r, ck, v); });
+  var cj = document.getElementById('checkJump');
+  if (cj) cj.addEventListener('click', function(){ document.getElementById('check').scrollIntoView({ behavior: 'smooth' }); });
+}
+
+function copyResult(r, ck, v){
+  var up = function(n, d){ return Math.round(n / d) / 10; };
+  var text = '[경매·공매 안전마진 점검]\n' +
+    '감정가 ' + won(r.appr) + '원 / 최저입찰가 ' + won(r.minBid) + '원 / 낙찰가 ' + won(r.bid) + '원(감정가의 ' + Math.round(r.bidVsAppr) + '%)\n' +
+    '취득세 등 ' + up(r.tax, 10000) + '만 · 등기·명도·수리 ' + up(r.fixed, 10000) + '만 · 금융 ' + up(r.finance, 10000) + '만 · 매도비 ' + up(r.sellCost, 10000) + '만\n' +
+    '총 투입 ' + won(r.total) + '원 → 예상 처분가 ' + won(r.sale) + '원\n' +
+    '안전마진 ' + (r.margin >= 0 ? '+' : '−') + won(Math.abs(r.margin)) + '원 (' + pct(r.marginRate) + ') · 손익분기 낙찰가 ' + won(r.bep) + '원\n' +
+    '체크리스트 ' + ck.score + '/100 · 판정: ' + v.label + '\n' +
+    '* 참고용 계산(법률·세무 자문 아님) · heebumk-spec.github.io/kr-money-tools/auction-safety.html';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ toast('결과를 복사했어요'); }).catch(function(){ alert(text); });
+  } else { alert(text); }
+}
+
+function toast(msg){
+  var t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:99;box-shadow:0 8px 24px -6px rgba(0,0,0,.4)';
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 1600);
+}
+
+/* ---------- 이벤트 ---------- */
+(function init(){
+  document.addEventListener('input', function(e){
+    if (e.target && e.target.closest && e.target.closest('#calc')) render();
+  });
+  document.addEventListener('change', function(e){
+    if (!e.target) return;
+    if (e.target.id === 'aTax') {
+      document.getElementById('taxCustomWrap').style.display = e.target.value === 'custom' ? '' : 'none';
+      render();
+      return;
+    }
+    if (e.target.closest && e.target.closest('#calc')) render();
+  });
+  document.addEventListener('change', function(e){
+    if (e.target && e.target.classList && e.target.classList.contains('chkbox')) render();
+  });
+
+  [].forEach.call(document.querySelectorAll('[data-bid]'), function(btn){
+    btn.addEventListener('click', function(){
+      var min = num('aMin');
+      var mode = btn.getAttribute('data-bid');
+      var v = mode === 'min' ? min : min * (mode === 'p10' ? 1.1 : 1.2);
+      setVal('aBid', v);
+      render();
+    });
+  });
+
+  [].forEach.call(document.querySelectorAll('.exbtn'), function(btn){
+    btn.addEventListener('click', function(){
+      var appr = Number(btn.getAttribute('data-appr'));
+      var min = Number(btn.getAttribute('data-min'));
+      var tax = btn.getAttribute('data-tax');
+      var repair = Number(btn.getAttribute('data-repair') || 0);
+      setVal('aAppr', appr);
+      setVal('aMin', min);
+      setVal('aBid', min);
+      var sel = document.getElementById('aTax');
+      var matched = [].some.call(sel.options, function(op){ return op.value === tax; });
+      sel.value = matched ? tax : 'custom';
+      document.getElementById('taxCustomWrap').style.display = sel.value === 'custom' ? '' : 'none';
+      if (sel.value === 'custom') document.getElementById('aTaxCustom').value = tax;
+      setVal('aRepair', repair);
+      /* 처분가는 감정가의 90%로 임시 세팅(사용자가 실제 시세로 바꿔야 함) */
+      setVal('aSale', Math.round(appr * 0.9 / 10000) * 10000);
+      render();
+      document.getElementById('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

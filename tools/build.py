@@ -28,6 +28,7 @@ TOOLS = [
     ("loan-dsr.html", "DSR·취득세", "주담대 DSR·월 상환액·취득세", "스트레스 DSR·1~3% 취득세"),
     ("rent-vs-jeonse.html", "전세vs월세", "전세 vs 월세 손익분기", "전세대출 이자 vs 월세−세액공제"),
     ("supplement-check.html", "영양제 가성비", "영양제 1일 비용·함량 가성비", "1,000mg당 단가 비교"),
+    ("auction-safety.html", "경매·공매", "경매·공매 안전마진·권리 함정", "유찰 물건 실속 계산"),
     ("saju-2027.html", "2027 만세력", "2027 무료 만세력·일간 오행", "사주 4주와 정미년 세운 맛보기"),
 ]
 
@@ -59,8 +60,8 @@ def nav_html(current: str) -> str:
         cls = ' class="home"' if href == "index.html" else ""
         links.append(f'      <a href="./{href}"{cls}{cur}>{label}</a>')
     return (
-        '<nav class="sitenav" aria-label="무료 계산기 10종 이동">\n'
-        f'  <a class="sitenav-brand" href="./">{BRAND} <span>무료 계산기 10종</span></a>\n'
+        '<nav class="sitenav" aria-label="무료 계산기 11종 이동">\n'
+        f'  <a class="sitenav-brand" href="./">{BRAND} <span>무료 계산기 11종</span></a>\n'
         '  <div class="sitenav-links">\n' + "\n".join(links) + "\n  </div>\n</nav>"
     )
 
@@ -202,7 +203,7 @@ def build_page(meta: dict) -> pathlib.Path:
 
 <div class="faq" style="margin-top:28px">
   <h2>다른 계산기도 써 보세요</h2>
-  <p class="sub" style="margin:0 0 4px">같은 기준으로 만든 무료 계산기 10종입니다. 회원가입 없이 브라우저에서만 계산합니다.</p>
+  <p class="sub" style="margin:0 0 4px">같은 기준으로 만든 무료 계산기 11종입니다. 회원가입 없이 브라우저에서만 계산합니다.</p>
 <!--TOOLGRID-->
 </div>
 

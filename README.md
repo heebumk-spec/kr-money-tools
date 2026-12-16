@@ -16,6 +16,7 @@
 | 8호 | 전세 vs 월세 손익분기 | `rent-vs-jeonse.html` | https://heebumk-spec.github.io/kr-money-tools/rent-vs-jeonse.html |
 | 9호 | 영양제 1일 비용·함량 가성비 | `supplement-check.html` | https://heebumk-spec.github.io/kr-money-tools/supplement-check.html |
 | 10호 | 2027 무료 만세력·일간 오행 | `saju-2027.html` | https://heebumk-spec.github.io/kr-money-tools/saju-2027.html |
+| 11호 | 경매·공매 안전마진 & 권리 함정 체크 | `auction-safety.html` | https://heebumk-spec.github.io/kr-money-tools/auction-safety.html |
 
 ## 1호 · 월세 세액공제 & N잡 3.3% (`index.html`)
 
@@ -135,6 +136,8 @@ bash deploy.sh                # 푸시 후 10개 URL HTTP 200 확인
 **9호** — 1일 비용 = 가격 ÷ (총 정수 ÷ 1일 섭취 정수), 1,000mg당 단가 = 1일 비용 ÷ 1일 섭취 mg × 1,000, 성분별 1일 참고 범위(식약처 기능성 원료 기준 일반화).
 
 **10호** — 일주 JDN 60갑자(2026-12-01 己酉, 1990-05-15 庚辰 검증), 입춘 315°, 월 경계 12절기, 시주 30분 자시, 십성 10종, 2027 정미년.
+
+**11호** — 안전마진 = 예상 처분가 − (낙찰가 + 취득세 등 + 등기·법무 + 명도 + 수리 + 자금비용 + 매도비). 취득세 실효세율 프리셋(주택 1.1~3.5%, 상가·토지·임야 4.6%, 농지 3.4%, 다주택 중과 8.4%). 손익분기 낙찰가 = (처분가×(1−매도비율) − 고정비) ÷ (1+세율+자금비율). 권리 합정 체크리스트 12항목(치명 3·중대 6·보통 2 + 가압류 1) 미확인 가중 감정. 근거: 온비드 공매공고문(보조금 10%, 잔금 3,000만원 기준 7/30일, 명도 매수인 부담, 공유자 우선매수, 농지취득자격증명), 지방세법 §11·§151.
 
 ## 갱신할 때
 
