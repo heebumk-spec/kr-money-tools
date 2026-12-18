@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table2Sheet — Privacy Policy</title>
+<meta name="description" content="Privacy Policy for Table2Sheet, the browser extension that converts HTML tables on web pages into CSV, Excel (.xls) and Markdown. Table data is processed locally in your browser and never uploaded.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://heebumk-spec.github.io/kr-money-tools/table2sheet/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Table2Sheet — Privacy Policy">
+<meta property="og:description" content="What Table2Sheet does with your information: table data stays in your browser; the only network request is the Gumroad license check.">
+<meta property="og:url" content="https://heebumk-spec.github.io/kr-money-tools/table2sheet/privacy.html">
+<meta name="theme-color" content="#0f172a">
+<style>
+  :root { color-scheme: light dark; --bg:#f8fafc; --fg:#0f172a; --muted:#475569; --card:#ffffff; --line:#e2e8f0; --accent:#0f766e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1220; --fg:#e2e8f0; --muted:#94a3b8; --card:#111a2e; --line:#1e293b; --accent:#5eead4; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; line-height:1.7; font-size:16px; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; margin-bottom:12px; }
+  h1 { font-size: 1.9rem; line-height:1.25; margin: 0 0 8px; letter-spacing:-.01em; }
+  .meta { color: var(--muted); font-size: .95rem; margin: 0; }
+  h2 { font-size: 1.2rem; margin: 32px 0 10px; letter-spacing:-.01em; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 1.3em; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); word-break: break-word; }
+  .summary { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 20px 0 4px; }
+  .summary p { margin: 0; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: rgba(127,127,127,.12); padding: 1px 5px; border-radius: 4px; word-break: break-word; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="badge">Table2Sheet</span>
+    <h1>Table2Sheet — Privacy Policy</h1>
+    <p class="meta">Effective date: December 18, 2026</p>
+  </header>
+
+  <p>Table2Sheet ("the extension") is a browser extension that converts HTML tables on web pages into CSV, Excel (.xls) and Markdown. This policy explains what the extension does with your information.</p>
+
+  <section id="summary">
+    <h2>1. Summary</h2>
+    <div class="summary">
+      <p>Table2Sheet processes table data entirely inside your browser. It does not collect, store on our servers, sell, rent or share your personal information, browsing activity or page content. There are no analytics, advertising, telemetry or tracking features.</p>
+    </div>
+  </section>
+
+  <section id="page-content">
+    <h2>2. Page content and table data</h2>
+    <p>When you click the Table2Sheet toolbar icon, the extension reads the HTML tables on the page in your active tab and converts the table you select. This processing happens locally on your device. Table data is never uploaded, transmitted or stored anywhere by the extension.</p>
+  </section>
+
+  <section id="stored-data">
+    <h2>3. Data stored on your device</h2>
+    <p>The extension uses your browser's local storage (<code>chrome.storage.local</code>) only to remember your Pro license status: the license key you entered, the verification date, and the purchaser email and purchase ID returned by Gumroad when the key was verified. This information stays on your device and is removed when you click "Deactivate" in the popup or uninstall the extension.</p>
+  </section>
+
+  <section id="gumroad">
+    <h2>4. License verification with Gumroad</h2>
+    <p>Pro licenses are sold and verified through Gumroad. When you click "Activate" or "Refresh license", the extension sends your license key and the product identifier to Gumroad's license verification API at <a href="https://api.gumroad.com/v2/licenses/verify" rel="noopener noreferrer">https://api.gumroad.com/v2/licenses/verify</a> to confirm that the purchase is valid and not refunded, charged back or disputed. Gumroad receives that request and may process your IP address and the license data under Gumroad's own privacy policy (<a href="https://gumroad.com/privacy" rel="noopener noreferrer">https://gumroad.com/privacy</a>). This is the only network request the extension makes, and it happens only when you ask the extension to verify a license key. We do not operate any server and do not receive or store the verification data.</p>
+  </section>
+
+  <section id="permissions">
+    <h2>5. Permissions and why they are needed</h2>
+    <ul>
+      <li><strong>activeTab</strong> — temporary access to the currently active tab, granted only when you click the toolbar icon, so the extension can read the tables on that page.</li>
+      <li><strong>scripting</strong> — injects the bundled table-reading script into the active tab when you click the icon.</li>
+      <li><strong>clipboardWrite</strong> — places the CSV or Markdown you copy on your clipboard.</li>
+      <li><strong>downloads</strong> — saves CSV, Excel (.xls), Markdown and ZIP files that you export to your Downloads folder.</li>
+      <li><strong>storage</strong> — stores your license status locally on your device as described in section 3.</li>
+      <li><strong>Host permission for <code>https://api.gumroad.com/*</code></strong> — calls Gumroad's license verification endpoint as described in section 4.</li>
+    </ul>
+  </section>
+
+  <section id="sharing">
+    <h2>6. Data sharing and sale</h2>
+    <p>We do not sell, trade, or transfer your information to any third party for advertising, marketing, profiling or any other purpose. The only data sent to a third party is the license verification request to Gumroad described above.</p>
+  </section>
+
+  <section id="choices">
+    <h2>7. Your choices and rights</h2>
+    <p>You can deactivate Pro at any time in the popup ("Deactivate"), which deletes the stored license record from your browser. Uninstalling the extension removes all locally stored data. You can also clear extension data from your browser's settings. For questions about data held by Gumroad in connection with a purchase, please use Gumroad's privacy controls.</p>
+  </section>
+
+  <section id="children">
+    <h2>8. Children's privacy</h2>
+    <p>The extension is not directed to children and does not knowingly collect information from anyone.</p>
+  </section>
+
+  <section id="changes">
+    <h2>9. Changes to this policy</h2>
+    <p>If a future version of the extension changes its data practices, this policy will be updated and the effective date revised, and the new policy will be provided with the updated extension listing.</p>
+  </section>
+
+  <section id="contact">
+    <h2>10. Contact</h2>
+    <p>For privacy questions about Table2Sheet, contact: <a href="mailto:heebumk@gmail.com">heebumk@gmail.com</a></p>
+  </section>
+
+  <footer>Table2Sheet — Table to CSV, Excel, Markdown. This page is the privacy policy referenced by the Table2Sheet browser extension listing.</footer>
+</main>
+</body>
+</html>
