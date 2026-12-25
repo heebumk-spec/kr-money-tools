@@ -1,0 +1,213 @@
+{
+  "name": "Daily AI News Digest -> Telegram (with X draft)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily AI News Digest -> Telegram (+ X draft)\n\n**Quick start**\n1. Create a Telegram bot with @BotFather (free) and copy the bot token.\n2. In n8n: Credentials -> Add credential -> Telegram -> paste the token.\n3. Send any message to your bot, then open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `message.chat.id`.\n4. Open the **Edit Me - Settings** node and paste your chat ID (optionally change feedUrl, digestTitle, maxItems, lookbackHours).\n5. Click **Execute workflow** to test, then toggle **Active**.\n\n**Runs on:** n8n Cloud or self-hosted. No community nodes, no paid AI API key. All nodes are built-in n8n nodes.",
+        "height": 420,
+        "width": 560
+      },
+      "id": "52819561-c44a-4a3f-b0e1-e5f8d073437b",
+      "name": "README - Quick Start",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      },
+      "id": "6df4e8b2-e650-452f-bbcd-d3e62f6c4d32",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        80,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fa6ed1c5-8875-4c44-bcff-cda3a483716a",
+              "name": "telegramChatId",
+              "value": "REPLACE_WITH_YOUR_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "d4ceb95e-f902-4650-8453-c791d8dbb005",
+              "name": "feedUrl",
+              "value": "https://news.google.com/rss/search?q=artificial+intelligence+when:1d&hl=en-US&gl=US&ceid=US:en",
+              "type": "string"
+            },
+            {
+              "id": "e416b58c-051d-409b-a590-ed7817538edc",
+              "name": "digestTitle",
+              "value": "Daily AI Digest",
+              "type": "string"
+            },
+            {
+              "id": "ba097d8b-a9ee-413d-8e96-4c64637e103e",
+              "name": "maxItems",
+              "value": 8,
+              "type": "number"
+            },
+            {
+              "id": "87cd9e39-be2c-4820-8903-cd4910b44ca8",
+              "name": "lookbackHours",
+              "value": 36,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5d546c09-855a-494f-b1ca-cd28ca66568c",
+      "name": "Edit Me - Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.feedUrl }}",
+        "options": {}
+      },
+      "id": "1cce0299-89ba-43e3-9034-567aae92b92c",
+      "name": "RSS - News Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Clean, de-duplicate and rank RSS items.\n// Reads its settings from the \"Edit Me - Settings\" node.\nconst settings = $('Edit Me - Settings').first().json;\nconst maxItems = Number(settings.maxItems) || 8;\nconst lookbackHours = Number(settings.lookbackHours) || 36;\n\nconst input = $input.all();\nconst cutoff = Date.now() - lookbackHours * 3600 * 1000;\nconst seen = new Set();\nconst stories = [];\n\nfunction stripHtml(value) {\n  return String(value || '')\n    .replace(/<[^>]*>/g, ' ')\n    .replace(/&nbsp;/g, ' ')\n    .replace(/&amp;/g, '&')\n    .replace(/&quot;/g, '\"')\n    .replace(/&#39;/g, \"'\")\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nfunction clip(value, max) {\n  if (value.length <= max) return value;\n  return value.slice(0, max - 1).trimEnd() + '\\u2026';\n}\n\nfor (const item of input) {\n  const j = item.json || {};\n  const title = stripHtml(j.title);\n  const link = String(j.link || j.guid || '').trim();\n  if (!title || !link) continue;\n\n  const rawDate = j.isoDate || j.pubDate || j.date || '';\n  const ts = rawDate ? Date.parse(rawDate) : NaN;\n  if (Number.isFinite(ts) && ts < cutoff) continue;\n\n  const key = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\n  if (!key || seen.has(key)) continue;\n  seen.add(key);\n\n  let source = '';\n  if (j.creator) source = stripHtml(j.creator);\n  else if (j.source) source = stripHtml(typeof j.source === 'string' ? j.source : (j.source.title || j.source.name || ''));\n\n  const snippetRaw = stripHtml(j.contentSnippet || j.content || j.summary || '');\n\n  stories.push({\n    title: title,\n    link: link,\n    source: clip(source, 60),\n    published: Number.isFinite(ts) ? new Date(ts).toISOString() : '',\n    snippet: clip(snippetRaw, 200)\n  });\n}\n\nstories.sort((a, b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0));\nconst kept = stories.slice(0, maxItems);\n\nreturn [{ json: { totalFetched: input.length, kept: kept.length, stories: kept } }];\n"
+      },
+      "id": "0faaf06c-50d5-4c12-b72d-fd426030ede0",
+      "name": "Clean & Rank Stories",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build a Telegram-ready HTML digest and a ready-to-post X draft.\nconst settings = $('Edit Me - Settings').first().json;\nconst data = $input.first().json || {};\nconst stories = Array.isArray(data.stories) ? data.stories : [];\n\nfunction esc(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;');\n}\n\nif (stories.length === 0) {\n  const html = '<b>\\ud83d\\udcf0 ' + esc(settings.digestTitle) + '</b>\\n\\nNo fresh stories were found in the selected window. Try raising <b>lookbackHours</b> or changing <b>feedUrl</b> in the Edit Me - Settings node.';\n  return [{ json: { storyCount: 0, telegramHtml: html, xDraft: '' } }];\n}\n\nconst dateLabel = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date());\n\nlet html = '<b>\\ud83d\\udcf0 ' + esc(settings.digestTitle) + ' \\u2014 ' + dateLabel + '</b>\\n';\nhtml += '<i>Top ' + stories.length + ' stories from the last ' + esc(settings.lookbackHours) + 'h</i>\\n\\n';\n\nconst titles = [];\n\nstories.forEach(function (s, index) {\n  html += '<b>' + (index + 1) + '. ' + esc(s.title) + '</b>\\n';\n  if (s.snippet) html += esc(s.snippet) + '\\n';\n  html += '\\ud83d\\udd17 <a href=\"' + esc(s.link) + '\">Read more</a>';\n  if (s.source) html += ' \\u00b7 ' + esc(s.source);\n  html += '\\n\\n';\n  titles.push(s.title);\n});\n\n// X / Twitter draft, kept within 280 characters.\nconst suffix = ' #AI #Automation';\nlet draft = settings.digestTitle + ': ';\nfor (const t of titles) {\n  const candidate = draft + t + ' \\u00b7 ';\n  if ((candidate + suffix).length > 280) break;\n  draft = candidate;\n}\ndraft = draft.replace(/ \\u00b7 $/, '');\nif (draft === settings.digestTitle + ': ') {\n  const room = 280 - suffix.length - settings.digestTitle.length - 2;\n  draft = settings.digestTitle + ': ' + titles[0].slice(0, Math.max(room, 20));\n}\ndraft = draft.slice(0, 280 - suffix.length).trimEnd() + suffix;\n\nhtml += '\\u270d\\ufe0f <b>X post draft</b> (copy &amp; post)\\n<code>' + esc(draft) + '</code>\\n\\n';\nhtml += '\\u2014 <i>AI Rich Lab \\u00b7 n8n</i>';\n\nreturn [{ json: { storyCount: stories.length, telegramHtml: html, xDraft: draft } }];\n"
+      },
+      "id": "65f3613c-bb42-4701-b5e5-1f6c311f47ae",
+      "name": "Build Digest + X Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Edit Me - Settings').first().json.telegramChatId }}",
+        "text": "={{ $json.telegramHtml }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "0c70e04a-e26a-40ac-be8e-aa242a9ee4e4",
+      "name": "Send to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1280,
+        500
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Me - Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Me - Settings": {
+      "main": [
+        [
+          {
+            "node": "RSS - News Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - News Feed": {
+      "main": [
+        [
+          {
+            "node": "Clean & Rank Stories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean & Rank Stories": {
+      "main": [
+        [
+          {
+            "node": "Build Digest + X Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Digest + X Draft": {
+      "main": [
+        [
+          {
+            "node": "Send to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul"
+  },
+  "versionId": "e2dea055-bd87-44ae-aaa4-cc32f5c673e3",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
