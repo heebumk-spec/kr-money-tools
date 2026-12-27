@@ -79,7 +79,7 @@
           "name": "이 페이지 링크로 사면 계산 결과가 달라지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 계산은 입력값만으로 브라우저에서 이루어지며 제휴 여부와 무관합니다. 이 페이지에는 네이버 쇼핑커넥트 제휴 링크가 있고, 구매 시 일정 수익을 받을 수 있다는 사실을 상단과 버튼 옆에 표시했습니다(표시광고법에 따른 대가성 고지)."
+            "text": "아닙니다. 계산은 입력값만으로 브라우저에서 이루어지며 제휴 여부와 무관합니다. 이 페이지에는 네이버 쇼핑커넥트·쿠팡 파트너스 제휴 링크가 있고, 구매 시 일정 수익을 받을 수 있다는 사실을 상단과 추천 리소스 카드 옆에 표시했습니다(표시광고법에 따른 대가성 고지)."
           }
         }
       ]
@@ -336,6 +336,24 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
   .sitenav-links{flex-wrap:wrap;overflow:visible;row-gap:6px}
 }
 
+/* ===== 추천 리소스 · 제휴 도구 (2026-12-27) ===== */
+.affil{margin:22px 0 4px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#f8fafc 0%,#ffffff 64%)}
+.affil-head{margin:0 0 12px}
+.affil-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--accent);margin:0 0 4px}
+.affil h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink);line-height:1.35}
+.affil-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.affil-grid{grid-template-columns:1fr}}
+.affil-card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.04);min-height:44px;transition:border-color .15s,box-shadow .15s}
+.affil-card:hover{border-color:#94a3b8;box-shadow:0 2px 8px rgba(16,24,40,.08);text-decoration:none}
+.affil-badge{align-self:flex-start;font-size:11px;font-weight:800;color:#0f766e;background:#ecfeff;border:1px solid #a5f3fc;border-radius:999px;padding:2px 8px;line-height:1.5}
+.affil-card.is-aff .affil-badge{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.affil-card strong{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.affil-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.affil-cta{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:var(--accent)}
+.affil-card.is-aff .affil-cta{color:#b45309}
+.affil-disc{margin:12px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.affil-disc b{color:var(--ink-2)}
+
 </style>
 </head>
 <body>
@@ -370,7 +388,7 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
 </header>
 
 <div class="notice aff">
-  <b>광고·제휴 고지:</b> 이 페이지에는 네이버 쇼핑커넥트 제휴 링크가 포함되어 있으며, 링크를 통해 구매하면 판매액의 일정 비율을 대가로 받을 수 있습니다. 대가는 계산 결과나 비교 순위에 영향을 주지 않습니다(계산은 입력값으로만 이루어집니다).
+  <b>광고·제휴 고지:</b> 이 페이지에는 네이버 쇼핑커넥트와 쿠팡 파트너스 제휴 링크가 포함되어 있으며, 링크를 통해 구매하면 판매액의 일정 비율을 대가로 받을 수 있습니다. 대가는 계산 결과나 비교 순위에 영향을 주지 않습니다(계산은 입력값으로만 이루어집니다).
 </div>
 
 <div class="notice info">
@@ -465,7 +483,7 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
   <p>'1일 섭취량'과 '함량'을 구분하는 법, 기능성 원료별 기준량, 부형제·첨가물 확인법, 가성비 계산식을 28쪽 PDF로 정리했습니다.</p>
   <a class="buy" href="https://heebumk.gumroad.com/l/supplement-label-decoder-2027" target="_blank" rel="noopener">$12 · PDF로 받기 →</a>
   <a class="alt" href="https://naver.me/5PWLy0KH" target="_blank" rel="noopener">지금 많이 사는 콜라겐 제품 보기 (네이버 쇼핑커넥트)</a>
-  <p class="fine">※ 위 네이버 링크는 제휴(쇼핑커넥트) 링크로, 구매 시 일정 수익을 받을 수 있습니다. 가격·재고는 판매처 기준이며 이 페이지의 계산 결과와 무관합니다. 본 도구·PDF는 참고용 정보이며 의학적 진단·치료를 대신하지 않습니다.</p>
+  <p class="fine">※ 이 페이지의 네이버 쇼핑커넥트·쿠팡 파트너스 링크는 제휴 링크로, 구매 시 일정 수익을 받을 수 있습니다. 가격·재고는 판매처 기준이며 이 페이지의 계산 결과와 무관합니다. 본 도구·PDF는 참고용 정보이며 의학적 진단·치료를 대신하지 않습니다.</p>
 </div>
 
 <div class="faq" style="margin-top:24px">
@@ -480,6 +498,62 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
   </ol>
   <p class="lede-note">함량이 다르면 1일 비용만으로 비교하면 안 됩니다. 반드시 1,000mg당 단가와 1일 섭취량을 함께 보세요. 1일 섭취량이 참고 범위를 크게 넘으면 나눠 먹거나 제품을 바꾸는 편이 좋습니다.</p>
 </div>
+
+<!-- AFFIL-START:kr-money-tools -->
+<section class="affil" id="recommended" aria-labelledby="affil-title" data-affil-active="coupang,naver_connect" data-affil-pending="toss_sharelink,sovrn_iherb">
+  <div class="affil-head">
+    <span class="affil-kicker">추천 리소스 · 제휴 도구</span>
+    <h2 id="affil-title">이 계산기와 함께 쓰면 좋은 것</h2>
+  </div>
+  <div class="affil-grid">
+    <a class="affil-card is-aff" href="https://link.coupang.com/a/jkF6I725fM" target="_blank" rel="noopener sponsored">
+      <span class="affil-badge">쿠팡 파트너스 · 제휴</span>
+      <strong>라이프익스텐션 비타민 D3 1000 IU 소프트젤, 250정</strong>
+      <span class="affil-desc">비타민D 1,000 IU · 250정 · 13,020원(2026-12 확인)</span>
+      <span class="affil-cta">쿠팡에서 보기 →</span>
+    </a>
+    <a class="affil-card is-aff" href="https://link.coupang.com/a/ji0QMH5vFI" target="_blank" rel="noopener sponsored">
+      <span class="affil-badge">쿠팡 파트너스 · 제휴</span>
+      <strong>나우푸드 울트라 오메가 3 (500 EPA·250 DHA) 소프트젤, 180정</strong>
+      <span class="affil-desc">오메가3 · 180정 · 38,370원(2026-12 확인)</span>
+      <span class="affil-cta">쿠팡에서 보기 →</span>
+    </a>
+    <a class="affil-card is-aff" href="https://link.coupang.com/a/jCWchypHt6" target="_blank" rel="noopener sponsored">
+      <span class="affil-badge">쿠팡 파트너스 · 제휴</span>
+      <strong>솔가 마그네슘 비타민B6 포함 타블렛, 100정</strong>
+      <span class="affil-desc">마그네슘 · 100정 · 8,620원(2026-12 확인)</span>
+      <span class="affil-cta">쿠팡에서 보기 →</span>
+    </a>
+    <a class="affil-card is-aff" href="https://link.coupang.com/a/i5J1898bx6" target="_blank" rel="noopener sponsored">
+      <span class="affil-badge">쿠팡 파트너스 · 제휴</span>
+      <strong>저분자 피쉬콜라겐 펩타이드 분말 100% HACCP, 250g</strong>
+      <span class="affil-desc">콜라겐 · 250g · 16,900원(2026-12 확인)</span>
+      <span class="affil-cta">쿠팡에서 보기 →</span>
+    </a>
+    <a class="affil-card is-aff" href="https://link.coupang.com/a/i35avsXPO0" target="_blank" rel="noopener sponsored">
+      <span class="affil-badge">쿠팡 파트너스 · 제휴</span>
+      <strong>종근당건강 락토핏 생유산균 플러스 프로바이오틱스, 200포</strong>
+      <span class="affil-desc">프로바이오틱스 · 200포 · 24,740원(2026-12 확인)</span>
+      <span class="affil-cta">쿠팡에서 보기 →</span>
+    </a>
+    <a class="affil-card is-aff" href="https://link.coupang.com/a/juDlisPPIi" target="_blank" rel="noopener sponsored">
+      <span class="affil-badge">쿠팡 파트너스 · 제휴</span>
+      <strong>얼라이브 원스데일리 포 맨 멀티비타민, 80정</strong>
+      <span class="affil-desc">멀티비타민 · 80정 · 28,670원(2026-12 확인)</span>
+      <span class="affil-cta">쿠팡에서 보기 →</span>
+    </a>
+    <a class="affil-card is-aff" href="https://naver.me/5PWLy0KH" target="_blank" rel="noopener sponsored">
+      <span class="affil-badge">네이버 쇼핑커넥트 · 제휴</span>
+      <strong>지금 많이 사는 콜라겐 제품 보기</strong>
+      <span class="affil-desc">네이버 쇼핑커넥트 링크 · 가격·재고는 판매처 기준.</span>
+      <span class="affil-cta">네이버에서 보기 →</span>
+    </a>
+  </div>
+  <p class="affil-disc"><b>대가성 안내</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡 기준이며 수시로 바뀝니다. 이 페이지에는 네이버 쇼핑커넥트 제휴 링크가 포함되어 있으며, 링크를 통해 구매하면 일정 수익을 받을 수 있습니다.</p>
+  <!-- AFFIL-SLOT-PENDING: toss_sharelink state=pending_url — 승인·발급 후 tools/affiliates.config.json slots.toss_sharelink.url 에 링크를 넣고 python3 tools/build.py -->
+  <!-- AFFIL-SLOT-PENDING: sovrn_iherb state=pending_approval — 승인·발급 후 tools/affiliates.config.json slots.sovrn_iherb.url 에 링크를 넣고 python3 tools/build.py -->
+</section>
+<!-- AFFIL-END -->
 
 <div class="faq" id="faq">
   <h2>자주 묻는 질문</h2>
@@ -497,7 +571,7 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
   </details>
   <details>
     <summary>이 페이지 링크로 사면 계산 결과가 달라지나요?</summary>
-    <p>아닙니다. 계산은 입력값만으로 브라우저에서 이루어지며 제휴 여부와 무관합니다. 이 페이지에는 네이버 쇼핑커넥트 제휴 링크가 있고, 구매 시 일정 수익을 받을 수 있다는 사실을 상단과 버튼 옆에 표시했습니다(표시광고법에 따른 대가성 고지).</p>
+    <p>아닙니다. 계산은 입력값만으로 브라우저에서 이루어지며 제휴 여부와 무관합니다. 이 페이지에는 네이버 쇼핑커넥트·쿠팡 파트너스 제휴 링크가 있고, 구매 시 일정 수익을 받을 수 있다는 사실을 상단과 추천 리소스 카드 옆에 표시했습니다(표시광고법에 따른 대가성 고지).</p>
   </details>
 </div>
 
@@ -515,7 +589,7 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
       <tr><td>비타민C 참고량</td><td>1일 100~1,000mg</td></tr>
       <tr><td>오메가3 참고량</td><td>EPA+DHA 합계 1일 500~2,000mg</td></tr>
       <tr><td>마그네슘 참고량</td><td>1일 300~400mg</td></tr>
-      <tr><td>제휴 고지</td><td>네이버 쇼핑커넥트 링크 포함, 구매 시 수익 발생 가능</td></tr>
+      <tr><td>제휴 고지</td><td>네이버 쇼핑커넥트·쿠팡 파트너스 링크 포함, 구매 시 수익 발생 가능</td></tr>
     </tbody>
   </table></div>
   <p class="disclaimer">기준일 2026년 12월 1일. 참고 섭취량은 식품의약품안전처 건강기능식품 기능성 원료 인정 기준과 한국인 영양소 섭취기준을 일반화한 값입니다. 개인별 필요량은 성별·연령·건강 상태에 따라 다릅니다.</p>

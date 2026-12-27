@@ -282,6 +282,25 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
   .wrap{padding:0 14px 56px}
   .toolgrid{grid-template-columns:1fr}
 }
+/* ===== affil-css-start ===== */
+/* ===== 추천 리소스 · 제휴 도구 (2026-12-27) ===== */
+.affil{margin:22px 0 4px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#f8fafc 0%,#ffffff 64%)}
+.affil-head{margin:0 0 12px}
+.affil-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--accent);margin:0 0 4px}
+.affil h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink);line-height:1.35}
+.affil-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.affil-grid{grid-template-columns:1fr}}
+.affil-card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.04);min-height:44px;transition:border-color .15s,box-shadow .15s}
+.affil-card:hover{border-color:#94a3b8;box-shadow:0 2px 8px rgba(16,24,40,.08);text-decoration:none}
+.affil-badge{align-self:flex-start;font-size:11px;font-weight:800;color:#0f766e;background:#ecfeff;border:1px solid #a5f3fc;border-radius:999px;padding:2px 8px;line-height:1.5}
+.affil-card.is-aff .affil-badge{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.affil-card strong{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.affil-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.affil-cta{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:var(--accent)}
+.affil-card.is-aff .affil-cta{color:#b45309}
+.affil-disc{margin:12px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.affil-disc b{color:var(--ink-2)}
+/* ===== affil-css-end ===== */
 </style>
 </head>
 <body>
@@ -316,7 +335,7 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
   <div class="topcta">
     <a href="https://x.com/heebumk80" target="_blank" rel="noopener">X 실측 사례 →</a>
     <a href="https://airichlab.tistory.com" target="_blank" rel="noopener">티스토리 계산 사례</a>
-    <a href="https://kmong.com/gig/869317" target="_blank" rel="noopener">물건 필터·시트 맞춤 제작</a>
+    <a href="https://kmong.com/gig/929857" target="_blank" rel="noopener">안전마진 점검 엑셀 시트 (크몽)</a>
   </div>
 </header>
 
@@ -620,9 +639,44 @@ footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
   <p>감정가 대비 90% 떨어진 물건이 왜 아무도 안 샀는지, 그 물건의 등기·임대차·공고문에서 무엇이 걸리는지 실제 사례로 계속 정리합니다.</p>
   <a class="buy" href="https://x.com/heebumk80" target="_blank" rel="noopener">X에서 사례 받기 →</a>
   <a class="alt" href="https://airichlab.tistory.com" target="_blank" rel="noopener">티스토리에서 계산 사례 글로 보기</a>
-  <a class="alt" href="https://kmong.com/gig/869317" target="_blank" rel="noopener">내 조건으로 물건 필터·엑셀 시트 맞춤 제작 (크몽)</a>
+  <a class="alt" href="https://kmong.com/gig/929857" target="_blank" rel="noopener">소액경매·온비드 안전마진 점검 엑셀 시트 보기 (크몽, 19,000원~)</a>
   <p class="fine">※ 본 페이지와 사례는 공적장부·공개 공고문 기준 참고 자료이며 법률·세무 자문이 아닙니다.</p>
 </div>
+
+<!-- AFFIL-START:kr-money-tools -->
+<section class="affil" id="recommended" aria-labelledby="affil-title" data-affil-active="" data-affil-pending="">
+  <div class="affil-head">
+    <span class="affil-kicker">추천 리소스</span>
+    <h2 id="affil-title">이 계산기와 함께 쓰면 좋은 것</h2>
+  </div>
+  <div class="affil-grid">
+    <a class="affil-card is-own" href="https://heebumk.gumroad.com/l/auction-safety-margin-tracker" target="_blank" rel="noopener">
+      <span class="affil-badge">엑셀 .xlsx</span>
+      <strong>경매·온비드 안전마진 트래커 (Excel)</strong>
+      <span class="affil-desc">소액 공매 물건을 1차 필터하는 스크리닝 시트(한국어·영문판).</span>
+      <span class="affil-cta">$12 · 보기 →</span>
+    </a>
+    <a class="affil-card is-own" href="https://heebumk.gumroad.com/l/auction-safety-margin-calculator-2027" target="_blank" rel="noopener">
+      <span class="affil-badge">구글 시트·엑셀</span>
+      <strong>2027 경매·공매 권리분석·입찰가·안전마진 통합 계산기</strong>
+      <span class="affil-desc">권리분석과 안전마진·목표마진별 입찰가를 한 시트에서.</span>
+      <span class="affil-cta">$14 · 보기 →</span>
+    </a>
+    <a class="affil-card is-own" href="https://heebumk.gumroad.com/l/real-estate-auction-rights-guide-2027" target="_blank" rel="noopener">
+      <span class="affil-badge">PDF 30쪽</span>
+      <strong>2027 경매·공매 권리분석 가이드</strong>
+      <span class="affil-desc">안전마진·입찰 체크리스트·워크시트 30쪽 PDF.</span>
+      <span class="affil-cta">$12 · 보기 →</span>
+    </a>
+    <a class="affil-card is-own" href="https://kmong.com/gig/929857" target="_blank" rel="noopener">
+      <span class="affil-badge">크몽 · 엑셀 시트</span>
+      <strong>소액경매 온비드 공매 안전마진·권리함정 점검 엑셀 시트</strong>
+      <span class="affil-desc">내 조건 점검용 엑셀 시트. 주문·결제는 크몽에서.</span>
+      <span class="affil-cta">19,000원~ · 크몽에서 보기 →</span>
+    </a>
+  </div>
+</section>
+<!-- AFFIL-END -->
 
 <!-- ================= FAQ ================= -->
 <div class="faq">

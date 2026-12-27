@@ -1,0 +1,17 @@
+/* ===== 추천 리소스 · 제휴 도구 (2026-12-27) ===== */
+.affil{margin:22px 0 4px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#f8fafc 0%,#ffffff 64%)}
+.affil-head{margin:0 0 12px}
+.affil-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--accent);margin:0 0 4px}
+.affil h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink);line-height:1.35}
+.affil-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.affil-grid{grid-template-columns:1fr}}
+.affil-card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.04);min-height:44px;transition:border-color .15s,box-shadow .15s}
+.affil-card:hover{border-color:#94a3b8;box-shadow:0 2px 8px rgba(16,24,40,.08);text-decoration:none}
+.affil-badge{align-self:flex-start;font-size:11px;font-weight:800;color:#0f766e;background:#ecfeff;border:1px solid #a5f3fc;border-radius:999px;padding:2px 8px;line-height:1.5}
+.affil-card.is-aff .affil-badge{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.affil-card strong{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.affil-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.affil-cta{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:var(--accent)}
+.affil-card.is-aff .affil-cta{color:#b45309}
+.affil-disc{margin:12px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.affil-disc b{color:var(--ink-2)}

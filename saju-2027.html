@@ -336,6 +336,24 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
   .sitenav-links{flex-wrap:wrap;overflow:visible;row-gap:6px}
 }
 
+/* ===== 추천 리소스 · 제휴 도구 (2026-12-27) ===== */
+.affil{margin:22px 0 4px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#f8fafc 0%,#ffffff 64%)}
+.affil-head{margin:0 0 12px}
+.affil-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--accent);margin:0 0 4px}
+.affil h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink);line-height:1.35}
+.affil-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.affil-grid{grid-template-columns:1fr}}
+.affil-card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.04);min-height:44px;transition:border-color .15s,box-shadow .15s}
+.affil-card:hover{border-color:#94a3b8;box-shadow:0 2px 8px rgba(16,24,40,.08);text-decoration:none}
+.affil-badge{align-self:flex-start;font-size:11px;font-weight:800;color:#0f766e;background:#ecfeff;border:1px solid #a5f3fc;border-radius:999px;padding:2px 8px;line-height:1.5}
+.affil-card.is-aff .affil-badge{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.affil-card strong{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.affil-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.affil-cta{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:var(--accent)}
+.affil-card.is-aff .affil-cta{color:#b45309}
+.affil-disc{margin:12px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.affil-disc b{color:var(--ink-2)}
+
 </style>
 </head>
 <body>
@@ -413,10 +431,39 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
   <span class="tag">맛보기로 부족하다면</span>
   <h2>심층 사주 리포트 · 1:1 상담</h2>
   <p>이 페이지는 4주와 오행 분포까지만 보여 줍니다. 대운·세운 흐름, 직업·재물·관계 분석, 2027년 월별 흐름까지 정리한 리포트가 필요하면 크몽에서 요청하세요.</p>
-  <a class="buy" href="https://kmong.com/gig/869317" target="_blank" rel="noopener">크몽에서 심층 리포트 요청하기 →</a>
+  <a class="buy" href="https://kmong.com/gig/886869" target="_blank" rel="noopener">크몽에서 심층 리포트 요청하기 →</a>
   <a class="alt" href="https://blog.naver.com/heebumk" target="_blank" rel="noopener">돈·운 관련 글 더 보기 (AI Rich Lab 블로그)</a>
   <p class="fine">※ 사주·명리는 전통 해석이며 미래를 보장하지 않습니다. 투자·의료·법률 결정의 근거로 삼지 마세요.</p>
 </div>
+
+<!-- AFFIL-START:kr-money-tools -->
+<section class="affil" id="recommended" aria-labelledby="affil-title" data-affil-active="" data-affil-pending="">
+  <div class="affil-head">
+    <span class="affil-kicker">추천 리소스</span>
+    <h2 id="affil-title">이 계산기와 함께 쓰면 좋은 것</h2>
+  </div>
+  <div class="affil-grid">
+    <a class="affil-card is-own" href="https://kmong.com/gig/886869" target="_blank" rel="noopener">
+      <span class="affil-badge">크몽 · PDF 리포트</span>
+      <strong>2027 신년운세 사주풀이 PDF 리포트 (재물운·직장운)</strong>
+      <span class="affil-desc">스탠다드 10,000 · 디럭스 20,000 · 프리미엄 30,000원. 주문·결제는 크몽에서.</span>
+      <span class="affil-cta">10,000원~ · 크몽에서 보기 →</span>
+    </a>
+    <a class="affil-card is-own" href="https://airichlab.tistory.com" target="_blank" rel="noopener">
+      <span class="affil-badge">무료 글</span>
+      <strong>AI Rich Lab 티스토리</strong>
+      <span class="affil-desc">사주·만세력 계산 사례를 글로 정리합니다.</span>
+      <span class="affil-cta">무료로 보기 →</span>
+    </a>
+    <a class="affil-card is-own" href="https://x.com/heebumk80" target="_blank" rel="noopener">
+      <span class="affil-badge">무료 글</span>
+      <strong>X @heebumk80</strong>
+      <span class="affil-desc">매일 아침 계산 사례와 실측 기록을 올립니다.</span>
+      <span class="affil-cta">무료로 보기 →</span>
+    </a>
+  </div>
+</section>
+<!-- AFFIL-END -->
 
 <div class="faq" id="faq">
   <h2>자주 묻는 질문</h2>

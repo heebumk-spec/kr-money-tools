@@ -96,6 +96,9 @@
 | `tests/calc_test2.py` | 2·3호 계산 로직 검증 (149건) |
 | `tests/page_check.py` | 10개 페이지 구조·SEO·상호연결·기준값 정적 검사 (478건) |
 | `tests/ui_smoke.py` | 10개 페이지 화면 스크립트 실행 스모크 (43건, dukpy) |
+| `tests/affiliate_check.py` | 추천 리소스·제휴 도구 검사 (220건) — 카드·고지·대기 슬롯·한 줄 토글 |
+| `tools/affiliates.config.json` | 페이지별 추천 리소스 카드 + 제휴 슬롯 설정 (승인 전 슬롯은 `url` 빈 값) |
+| `tools/shared/affil.css` | 추천 리소스 카드 스타일 |
 | `tests/make_og.py` | OG 이미지 재생성 |
 | `deploy.sh` | 푸시 + Pages 확인 스크립트 (10개 URL) |
 
@@ -107,6 +110,7 @@ node tests/node/run.js        # 667 통과 / 0 실패 (수식 오류 0건)
 python3 tests/calc_test.py    # 74 통과 / 0 실패
 python3 tests/calc_test2.py   # 149 통과 / 0 실패
 python3 tests/page_check.py   # 478 통과 / 0 실패
+python3 tests/affiliate_check.py  # 220 통과 / 0 실패 (추천 리소스·제휴)
 python3 tests/ui_smoke.py     # 43 통과 / 0 실패 (dukpy 필요)
 bash deploy.sh                # 푸시 후 10개 URL HTTP 200 확인
 ```
@@ -114,6 +118,16 @@ bash deploy.sh                # 푸시 후 10개 URL HTTP 200 확인
 - `tests/node/run.js`는 **배포 HTML 안의 계산 코어(JS)를 그대로 실행**해 검증합니다. 노출 기준값(4대보험료 공표 사례, 국세청 세율표, 고용보험법 별표, 지방세법 세율, 외부 만세력 일진)과 대조합니다.
 - `tests/page_check.py`는 title·description·canonical·JSON-LD(WebApplication+FAQPage)·10개 내비 링크·sitemap·외부 의존성 0·인라인 핸들러 정의·`getElementById` 대상 id 존재를 검사합니다.
 - `tests/ui_smoke.py`는 DOM 스텁으로 화면 코드를 실행해 예외·NaN·undefined가 없는지 봅니다.
+
+## 추천 리소스 · 제휴 도구 (2026-12-27)
+
+11개 계산기 페이지(`index.html` 포함)의 FAQ 앞에 `<!-- AFFIL-START:kr-money-tools -->` ~ `<!-- AFFIL-END -->` 블록으로 들어갑니다.
+
+- **내 상품·무료 글 카드**: Gumroad 상품(가격은 2026-12-27 확인), 크몽 서비스, 티스토리·X. `rel="noopener"`.
+- **제휴 카드**: 지금 실제로 발급된 링크만 — `supplement-check.html`의 쿠팡 파트너스 링크 6개(`link.coupang.com/a/…`, lptag=AF2020826)와 네이버 쇼핑커넥트(`naver.me/5PWLy0KH`). `rel="noopener sponsored"` + 대가성 고지 문단 자동.
+- **승인 대기 슬롯**(화면에 링크 없음 · HTML 주석만): `tradingview`(배당·양도세, 메인), `toss_sharelink`(메인·연봉·전세vs월세·영양제), `sovrn_iherb`(영양제).
+- **켜는 법(한 줄)**: `tools/affiliates.config.json`의 `slots.<id>.url`에 승인된 링크를 넣고 `python3 tools/build.py` → push. 그러면 그 슬롯이 `data-slot="<id>"` 제휴 카드로 렌더되고 대가성 문구도 자동으로 붙습니다. 빈 값이면 주석(`AFFIL-SLOT-PENDING: <id>`)만 남습니다.
+- 카드 수정·추가는 같은 파일의 `pages.<slug>.cards` / `pages.<slug>.slots`에서. URL은 `https://`만 허용(빌더가 검사).
 
 ## 기준값 (2026년 세법·고시 / 기준일 2026-12-01)
 

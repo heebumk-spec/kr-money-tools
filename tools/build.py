@@ -12,10 +12,21 @@
 import json
 import pathlib
 import re
+from html import escape as html_escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOOLS_DIR = ROOT / "tools"
 PAGES_DIR = TOOLS_DIR / "pages"
+AFFIL_CONFIG_PATH = TOOLS_DIR / "affiliates.config.json"
+AFFIL_CSS_PATH = TOOLS_DIR / "shared" / "affil.css"
+
+# '추천 리소스 · 제휴 도구' 섹션 마커 (재빌드 때 이 사이를 통째로 교체)
+AFFIL_START = "<!-- AFFIL-START:kr-money-tools -->"
+AFFIL_END = "<!-- AFFIL-END -->"
+FAQ_ANCHOR = "<!-- ================= FAQ ==============="
+AFFIL_CSS_START = "/* ===== affil-css-start ===== */"
+AFFIL_CSS_END = "/* ===== affil-css-end ===== */"
+SITEMAP_LASTMOD = "2026-12-27"
 
 # ---- 10종 클러스터 정의 (순서 = 상단 내비게이션 순서) -------------------------------
 TOOLS = [
@@ -101,7 +112,115 @@ def standards_html(rows, note) -> str:
     return "\n".join(parts)
 
 
-def build_page(meta: dict) -> pathlib.Path:
+def load_affil_config() -> dict:
+    return json.loads(AFFIL_CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def affiliate_html(slug: str, cfg: dict) -> str:
+    """페이지별 '추천 리소스 · 제휴 도구' 섹션 HTML.
+
+    - cards: 실제 발급·확인된 URL만 (https 필수). kind=affiliate 는 rel="noopener sponsored"
+      + 대가성 고지 문구를 자동으로 붙인다.
+    - slots: affiliates.config.json 의 slots.<id>.url 이 비어 있으면 링크 없이
+      HTML 주석(AFFIL-SLOT-PENDING)만 남긴다. url 을 채우면 카드가 켜진다.
+    """
+    page = cfg.get("pages", {}).get(slug)
+    if not page:
+        return ""
+    disclosures = cfg.get("disclosures", {})
+    slots = cfg.get("slots", {})
+    cards = []
+    active = []
+    pending = []
+    disc_keys = []
+
+    def card_html(card: dict, cls: str, slot_id: str = "") -> str:
+        href = (card.get("href") or "").strip()
+        if not href.startswith("https://"):
+            raise SystemExit(f"affiliates.config.json: {slug} 카드 URL이 https가 아닙니다: {href!r}")
+        for key in ("badge", "title", "desc", "cta"):
+            if not card.get(key):
+                raise SystemExit(f"affiliates.config.json: {slug} 카드에 {key} 누락: {card.get('title')!r}")
+        rel = "noopener sponsored" if cls == "is-aff" else "noopener"
+        slot_attr = f' data-slot="{html_escape(slot_id)}"' if slot_id else ""
+        return (f'    <a class="affil-card {cls}"{slot_attr} href="{html_escape(href)}" target="_blank" rel="{rel}">\n'
+                f'      <span class="affil-badge">{html_escape(card["badge"])}</span>\n'
+                f'      <strong>{html_escape(card["title"])}</strong>\n'
+                f'      <span class="affil-desc">{html_escape(card["desc"])}</span>\n'
+                f'      <span class="affil-cta">{html_escape(card["cta"])}</span>\n'
+                f'    </a>')
+
+    for card in page.get("cards", []):
+        is_aff = card.get("kind") == "affiliate"
+        cards.append(card_html(card, "is-aff" if is_aff else "is-own"))
+        if is_aff:
+            key = card.get("network") or card.get("disclosure")
+            if key:
+                if key not in active:
+                    active.append(key)
+                if key not in disc_keys:
+                    disc_keys.append(key)
+
+    for slot_id in page.get("slots", []):
+        slot = slots.get(slot_id) or {}
+        url = (slot.get("url") or "").strip()
+        if url:
+            slot_card = dict(slot)
+            slot_card["href"] = url
+            cards.append(card_html(slot_card, "is-aff", slot_id))
+            if slot_id not in active:
+                active.append(slot_id)
+            key = slot.get("disclosure") or slot_id
+            if key not in disc_keys:
+                disc_keys.append(key)
+        else:
+            pending.append(slot_id)
+
+    if not cards:
+        return ""
+
+    kicker = "추천 리소스 · 제휴 도구" if active else "추천 리소스"
+    parts = [
+        AFFIL_START,
+        f'<section class="affil" id="recommended" aria-labelledby="affil-title"'
+        f' data-affil-active="{html_escape(",".join(active))}"'
+        f' data-affil-pending="{html_escape(",".join(pending))}">',
+        '  <div class="affil-head">',
+        f'    <span class="affil-kicker">{kicker}</span>',
+        '    <h2 id="affil-title">이 계산기와 함께 쓰면 좋은 것</h2>',
+        '  </div>',
+        '  <div class="affil-grid">',
+        *cards,
+        '  </div>',
+    ]
+    if disc_keys:
+        sentences = " ".join(disclosures.get(k, "") for k in disc_keys if disclosures.get(k))
+        parts.append(f'  <p class="affil-disc"><b>대가성 안내</b> · {html_escape(sentences)}</p>')
+    for slot_id in pending:
+        slot = slots.get(slot_id) or {}
+        status = slot.get("status", "pending")
+        parts.append(f'  <!-- AFFIL-SLOT-PENDING: {slot_id} state={status} — 승인·발급 후 '
+                     f'tools/affiliates.config.json slots.{slot_id}.url 에 링크를 넣고 python3 tools/build.py -->')
+    parts.append('</section>')
+    parts.append(AFFIL_END)
+    return "\n".join(parts)
+
+
+def inject_affil(html_text: str, slug: str, cfg: dict) -> str:
+    """AFFIL 블록을 있으면 교체, 없으면 FAQ 주석 앞에 삽입."""
+    block = affiliate_html(slug, cfg)
+    if not block:
+        return html_text
+    if AFFIL_START in html_text and AFFIL_END in html_text:
+        return re.sub(re.escape(AFFIL_START) + r"[\s\S]*?" + re.escape(AFFIL_END),
+                      lambda m: block, html_text, count=1)
+    idx = html_text.find(FAQ_ANCHOR)
+    if idx == -1:
+        raise SystemExit(f"{slug}: FAQ 주석 앵커를 찾지 못했습니다")
+    return html_text[:idx] + block + "\n\n" + html_text[idx:]
+
+
+def build_page(meta: dict, cfg: dict, affil_css: str) -> pathlib.Path:
     slug = meta["slug"].replace(".html", "")
     body = (PAGES_DIR / f"{slug}.body.html").read_text(encoding="utf-8")
     core_file = PAGES_DIR / f"{slug}.js"
@@ -116,11 +235,13 @@ def build_page(meta: dict) -> pathlib.Path:
     ui_file = PAGES_DIR / f"{slug}.ui.js"
     if ui_file.exists():
         core = core + "\n/* ---- page UI ---- */\n" + ui_file.read_text(encoding="utf-8")
-    body = body.replace("{{FAQ}}", faq_html(meta["faq"]))
+    affil = affiliate_html(slug, cfg)
+    body = body.replace("{{FAQ}}", (affil + "\n\n" if affil else "") + faq_html(meta["faq"]))
     body = body.replace("{{STANDARDS}}", standards_html(meta["standards"], meta.get("standards_note", "")))
     body = body.replace("{{TOOLGRID}}", toolgrid_html(slug + ".html"))
 
     css = (TOOLS_DIR / "shared" / "base.css").read_text(encoding="utf-8")
+    css = css.rstrip("\n") + "\n\n" + affil_css.strip("\n") + "\n"
     url = SITE + ("" if slug == "index" else slug + ".html")
     faq_ld = {
         "@type": "FAQPage",
@@ -230,10 +351,11 @@ def build_page(meta: dict) -> pathlib.Path:
 CLUSTER_MARK = "/* ===== 10-tool cluster additions"
 
 
-def patch_existing():
-    """기존 3개 페이지의 내비게이션·푸터 링크·공용 CSS를 10종 기준으로 맞춘다."""
+def patch_existing(cfg: dict, affil_css: str):
+    """기존 3개 페이지의 내비게이션·푸터 링크·공용 CSS·추천 리소스를 10종 기준으로 맞춘다."""
     css = (TOOLS_DIR / "shared" / "base.css").read_text(encoding="utf-8")
-    cluster_css = css[css.index(CLUSTER_MARK):]
+    cluster_css = (css[css.index(CLUSTER_MARK):].rstrip("\n") + "\n\n"
+                   + affil_css.strip("\n") + "\n")
     for slug in ("index.html", "dividend-tax.html", "seller-margin.html"):
         path = ROOT / slug
         html = path.read_text(encoding="utf-8")
@@ -241,8 +363,12 @@ def patch_existing():
         new_nav = nav_html(slug)
         html, n1 = re.subn(r'<nav class="sitenav"[\s\S]*?</nav>', new_nav, html, count=1)
         changed = changed or bool(n1)
-        if CLUSTER_MARK not in html:
-            html = html.replace("</style>", cluster_css + "\n</style>", 1)
+        if CLUSTER_MARK in html:
+            html, n3 = re.subn(r'/\* ===== 10-tool cluster additions[\s\S]*?(?=</style>)',
+                               lambda m: cluster_css, html, count=1)
+            changed = changed or bool(n3)
+        else:
+            html = html.replace("</style>", cluster_css + "</style>", 1)
             changed = True
         foot = toolgrid_html(slug)
         if '<div class="toolgrid">' not in html:
@@ -252,9 +378,29 @@ def patch_existing():
         else:
             html, n2 = re.subn(
                 r'<div class="toolgrid">[\s\S]*?</div>', foot, html, count=1)
+        injected = inject_affil(html, slug.replace(".html", ""), cfg)
+        if injected != html:
+            html = injected
+            changed = True
         if n1 or n2 or changed:
             path.write_text(html, encoding="utf-8")
         print(f"  patch {slug}: nav={n1} grid={n2} css={changed}")
+
+
+def patch_standalone(cfg: dict, affil_css: str):
+    """빌더가 만들지 않는 단독 페이지(auction-safety.html)에 추천 리소스 CSS·섹션을 주입한다."""
+    for slug in ("auction-safety",):
+        path = ROOT / f"{slug}.html"
+        html = path.read_text(encoding="utf-8")
+        css_block = (AFFIL_CSS_START + "\n" + affil_css.strip("\n") + "\n" + AFFIL_CSS_END)
+        if AFFIL_CSS_START in html:
+            html = re.sub(re.escape(AFFIL_CSS_START) + r"[\s\S]*?" + re.escape(AFFIL_CSS_END),
+                          lambda m: css_block, html, count=1)
+        else:
+            html = html.replace("</style>", css_block + "\n</style>", 1)
+        html = inject_affil(html, slug, cfg)
+        path.write_text(html, encoding="utf-8")
+        print(f"  patch {slug}.html (standalone)")
 
 
 def write_sitemap():
@@ -264,14 +410,14 @@ def write_sitemap():
         pri = "1.0" if href == "index.html" else "0.9"
         rows.append(f"""  <url>
     <loc>{loc}</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>{SITEMAP_LASTMOD}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>{pri}</priority>
   </url>""")
     for path, pri, freq in APPS:
         rows.append(f"""  <url>
     <loc>{SITE}{path}</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>{SITEMAP_LASTMOD}</lastmod>
     <changefreq>{freq}</changefreq>
     <priority>{pri}</priority>
   </url>""")
@@ -282,14 +428,17 @@ def write_sitemap():
 
 
 def main():
+    cfg = load_affil_config()
+    affil_css = AFFIL_CSS_PATH.read_text(encoding="utf-8")
     built = []
     metas = sorted(PAGES_DIR.glob("*.meta.json"))
     for mp in metas:
         meta = json.loads(mp.read_text(encoding="utf-8"))
-        out = build_page(meta)
+        out = build_page(meta, cfg, affil_css)
         built.append(out.name)
         print(f"  built {out.name}")
-    patch_existing()
+    patch_existing(cfg, affil_css)
+    patch_standalone(cfg, affil_css)
     write_sitemap()
     print(f"완료: {len(built)}개 신규 페이지 + sitemap")
 

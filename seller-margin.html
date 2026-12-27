@@ -324,6 +324,29 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
 .saju-pillar .pe{font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
 .elem-wood{color:#15803d}.elem-fire{color:#b91c1c}.elem-earth{color:#a16207}.elem-metal{color:#4b5563}.elem-water{color:#1d4ed8}
 
+/* 넓은 화면에서는 10종 내비게이션을 줄바꿈해 모두 보이게 */
+@media (min-width:700px){
+  .sitenav{align-items:flex-start}
+  .sitenav-links{flex-wrap:wrap;overflow:visible;row-gap:6px}
+}
+
+/* ===== 추천 리소스 · 제휴 도구 (2026-12-27) ===== */
+.affil{margin:22px 0 4px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#f8fafc 0%,#ffffff 64%)}
+.affil-head{margin:0 0 12px}
+.affil-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--accent);margin:0 0 4px}
+.affil h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink);line-height:1.35}
+.affil-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.affil-grid{grid-template-columns:1fr}}
+.affil-card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.04);min-height:44px;transition:border-color .15s,box-shadow .15s}
+.affil-card:hover{border-color:#94a3b8;box-shadow:0 2px 8px rgba(16,24,40,.08);text-decoration:none}
+.affil-badge{align-self:flex-start;font-size:11px;font-weight:800;color:#0f766e;background:#ecfeff;border:1px solid #a5f3fc;border-radius:999px;padding:2px 8px;line-height:1.5}
+.affil-card.is-aff .affil-badge{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.affil-card strong{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.affil-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.affil-cta{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:var(--accent)}
+.affil-card.is-aff .affil-cta{color:#b45309}
+.affil-disc{margin:12px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.affil-disc b{color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -589,6 +612,41 @@ input[type=date],input[type=time],input[type=number]{font:inherit}
   <a class="alt" href="https://kmong.com/gig/869317" target="_blank" rel="noopener">크몽에서 맞춤 정산 대시보드 보기</a>
   <p class="fine">※ 본 계산기와 템플릿은 참고용이며 세무·회계 자문이 아닙니다. 실제 신고는 홈택스·세무사 확인이 필요합니다.</p>
 </div>
+
+<!-- AFFIL-START:kr-money-tools -->
+<section class="affil" id="recommended" aria-labelledby="affil-title" data-affil-active="" data-affil-pending="">
+  <div class="affil-head">
+    <span class="affil-kicker">추천 리소스</span>
+    <h2 id="affil-title">이 계산기와 함께 쓰면 좋은 것</h2>
+  </div>
+  <div class="affil-grid">
+    <a class="affil-card is-own" href="https://heebumk.gumroad.com/l/sole-prop-freelancer-tax-2027" target="_blank" rel="noopener">
+      <span class="affil-badge">PDF 30쪽</span>
+      <strong>2027 1인사업자·프리랜서 세금 가이드</strong>
+      <span class="affil-desc">부가세·종합소득세·건강보험·3.3% 원천징수를 30쪽으로 정리.</span>
+      <span class="affil-cta">$12 · 보기 →</span>
+    </a>
+    <a class="affil-card is-own" href="https://heebumk.gumroad.com/l/2027-freelancer-ledger" target="_blank" rel="noopener">
+      <span class="affil-badge">구글 시트·엑셀</span>
+      <strong>2027 프리랜서·직장인 가계부</strong>
+      <span class="affil-desc">수입·지출·순이익과 원천징수를 한 장부에 정리.</span>
+      <span class="affil-cta">$15 · 보기 →</span>
+    </a>
+    <a class="affil-card is-own" href="https://kmong.com/gig/888328" target="_blank" rel="noopener">
+      <span class="affil-badge">크몽 · 맞춤 세팅</span>
+      <strong>견적서·거래명세서·청구서 웹 PDF 생성기</strong>
+      <span class="affil-desc">부가세·원천징수 자동 계산과 전자 직인까지. 주문·결제는 크몽에서.</span>
+      <span class="affil-cta">19,000원~ · 크몽에서 보기 →</span>
+    </a>
+    <a class="affil-card is-own" href="https://kmong.com/gig/888347" target="_blank" rel="noopener">
+      <span class="affil-badge">크몽 · 맞춤 세팅</span>
+      <strong>링크인바이오 페이지 QR 포스터 생성 툴</strong>
+      <span class="affil-desc">상품·제휴 링크를 한 페이지에 모으는 링크 허브. 주문·결제는 크몽에서.</span>
+      <span class="affil-cta">19,000원~ · 크몽에서 보기 →</span>
+    </a>
+  </div>
+</section>
+<!-- AFFIL-END -->
 
 <!-- ================= FAQ ================= -->
 <div class="faq">
